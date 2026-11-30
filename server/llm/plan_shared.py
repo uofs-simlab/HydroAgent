@@ -26,7 +26,7 @@ from server.core.plan_rules import (
     sanitize_planner_experiment_dates,
     sort_plan_steps_by_workflow_order,
     drop_model_prohibited_steps,
-    note_prohibited_routing_model,
+    apply_prohibited_config,
     try_restore_local_recovery_plan,
 )
 
@@ -226,6 +226,21 @@ def build_run_plan_schema() -> Dict[str, Any]:
                 ),
                 "items": {"type": "string", "enum": allowed_steps},
             },
+            "prohibited_config": {
+                "type": "object",
+                "additionalProperties": False,
+                "description": (
+                    "Config values the user forbids. routing_model lists forbidden routing models, "
+                    "such as mizuRoute. Use an empty list when routing is allowed."
+                ),
+                "properties": {
+                    "routing_model": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                    },
+                },
+                "required": ["routing_model"],
+            },
             "needs_user_input": {
                 "type": "array",
                 "items": {
@@ -250,7 +265,7 @@ def build_run_plan_schema() -> Dict[str, Any]:
             },
             "notes": {"type": "string"},
         },
-        "required": ["config", "steps", "prohibited_steps", "needs_user_input", "notes"],
+        "required": ["config", "steps", "prohibited_steps", "prohibited_config", "needs_user_input", "notes"],
     }
 
 
@@ -460,7 +475,7 @@ def finalize_run_plan(
         plan["notes"] = f"{base_notes} | {extra}" if base_notes else extra
 
     plan["config"] = _compact_plan_config(cfg)
-    plan = note_prohibited_routing_model(plan, user_request)
+    plan = apply_prohibited_config(plan, user_request)
     return plan
 
 

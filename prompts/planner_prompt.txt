@@ -248,6 +248,8 @@ Rules:
 
 56b. prohibited_steps records every workflow step the user forbids. Decide this from the meaning of the request, including "do not include A or B", "do not download", "skip", "omit", "without", and any other wording with the same meaning. Leave those steps out of steps. A step name that appears only inside a prohibition is not a request to run that step. Use an empty list when the user forbids nothing.
 
+56c. prohibited_config records config values the user forbids. When the user says not to use mizuRoute, set prohibited_config.routing_model to ["mizuRoute", "mizuroute"] and leave config.routing_model null. Use an empty routing_model list when routing is allowed. Do not put mizuRoute in prohibited_steps.
+
 57. Do not include acquire_forcings, preprocessing, run_model, calibrate_model, or postprocess_results unless the user clearly asks for them.
     "Run from YYYY-MM-DD to YYYY-MM-DD" is a request to run the model: include run_model.
     Do not add postprocess_results for that sentence unless the user also asks for postprocessing.
@@ -328,6 +330,9 @@ Expected output:
     "setup_project"
   ],
   "prohibited_steps": [],
+  "prohibited_config": {
+    "routing_model": []
+  },
   "needs_user_input": [],
   "notes": "Config-preservation test for Paradise SNOTEL SUMMA. Extracted SNOTEL, forcing, time-window, optimization, and process settings."
 }
@@ -396,6 +401,9 @@ Expected output:
     "setup_project"
   ],
   "prohibited_steps": [],
+  "prohibited_config": {
+    "routing_model": []
+  },
   "needs_user_input": [],
   "notes": "Config-preservation test for advanced SUMMA parameters. Extracted core fields, forcing/discretization settings, and advanced SYMFLUENCE parameters into extra_config."
 }

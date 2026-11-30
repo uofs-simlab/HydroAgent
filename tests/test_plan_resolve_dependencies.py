@@ -141,7 +141,8 @@ def test_run_from_date_window_adds_run_model_when_plan_stops_at_discretize(tmp_p
     assert "model_specific_preprocessing" in steps
     assert "postprocess_results" not in steps
     assert steps.index("discretize_domain") < steps.index("run_model")
-    assert (out.get("notes") or "").startswith("Prohibited: routing_model mizuRoute.")
+    assert (out.get("prohibited_config") or {}).get("routing_model") == ["mizuRoute", "mizuroute"]
+    assert not (out.get("notes") or "").startswith("Prohibited: routing_model mizuRoute.")
     assert "mizuRoute" not in (out.get("prohibited_steps") or [])
     assert (out.get("config") or {}).get("routing_model") in (None, "")
     assert "run_model" in infer_goal_steps_from_request(PROMPT_008)

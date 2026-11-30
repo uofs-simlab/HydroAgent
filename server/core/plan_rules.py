@@ -21,37 +21,48 @@ def _append_plan_note(out: dict, note: str) -> None:
     out["notes"] = f"{notes} | {note}" if notes else note
 
 
+_MIZUROUTE_PROHIBITED_VALUES = ["mizuRoute", "mizuroute"]
 _MIZUROUTE_PROHIBITION_NOTE = "Prohibited: routing_model mizuRoute."
 
 
-def _prepend_plan_note(out: dict, note: str) -> None:
-    note = _s(note)
-    if not note or not isinstance(out, dict):
-        return
-    notes = _s(out.get("notes"))
-    parts = [part.strip() for part in notes.split("|")] if notes else []
-    parts = [part for part in parts if part and part != note]
-    out["notes"] = " | ".join([note, *parts]) if parts else note
-
-
-def note_prohibited_routing_model(plan: dict, user_request: str = "") -> dict:
-    """Record a forbidden routing model on the first line of notes."""
+def apply_prohibited_config(plan: dict, user_request: str = "") -> dict:
+    """Record forbidden config values the same way references.json does."""
     if not isinstance(plan, dict):
         return plan
     from server.core.ui_config_fields import user_forbids_mizuroute
 
-    if not user_forbids_mizuroute(user_request):
-        return plan
     out = dict(plan)
-    cfg = dict(out.get("config") or {})
-    cfg.pop("routing_model", None)
-    extra = cfg.get("extra_config")
-    if isinstance(extra, dict) and "routing_model" in extra:
-        extra = dict(extra)
-        extra.pop("routing_model", None)
-        cfg["extra_config"] = extra
-    out["config"] = cfg
-    _prepend_plan_note(out, _MIZUROUTE_PROHIBITION_NOTE)
+    raw = out.get("prohibited_config")
+    banned = dict(raw) if isinstance(raw, dict) else {}
+    routing = banned.get("routing_model") or []
+    if isinstance(routing, str):
+        routing = [routing]
+    routing = [item.strip() for item in routing if isinstance(item, str) and item.strip()]
+
+    if user_forbids_mizuroute(user_request):
+        for value in _MIZUROUTE_PROHIBITED_VALUES:
+            if value not in routing:
+                routing.append(value)
+        cfg = dict(out.get("config") or {})
+        cfg.pop("routing_model", None)
+        extra = cfg.get("extra_config")
+        if isinstance(extra, dict) and "routing_model" in extra:
+            extra = dict(extra)
+            extra.pop("routing_model", None)
+            cfg["extra_config"] = extra
+        out["config"] = cfg
+
+    if routing:
+        banned["routing_model"] = routing
+    else:
+        banned.pop("routing_model", None)
+    out["prohibited_config"] = banned
+
+    notes = _s(out.get("notes"))
+    if _MIZUROUTE_PROHIBITION_NOTE in notes:
+        parts = [part.strip() for part in notes.split("|")]
+        parts = [part for part in parts if part and part != _MIZUROUTE_PROHIBITION_NOTE]
+        out["notes"] = " | ".join(parts)
     return out
 
 
@@ -1585,7 +1596,7 @@ def resolve_plan_step_dependencies(
             new_plan,
             "Restored requested steps omitted by the model: " + ", ".join(restored) + ".",
         )
-    new_plan = note_prohibited_routing_model(new_plan, user_request)
+    new_plan = apply_prohibited_config(new_plan, user_request)
     return new_plan
 
 
