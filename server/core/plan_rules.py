@@ -21,8 +21,23 @@ def _append_plan_note(out: dict, note: str) -> None:
     out["notes"] = f"{notes} | {note}" if notes else note
 
 
-_MIZUROUTE_PROHIBITED_VALUES = ["mizuRoute", "mizuroute"]
+_MIZUROUTE_CANONICAL = "mizuRoute"
 _MIZUROUTE_PROHIBITION_NOTE = "Prohibited: routing_model mizuRoute."
+
+
+def _routing_prohibitions(values: list[str]) -> list[str]:
+    """Keep one spelling of mizuRoute in the plan."""
+    found: list[str] = []
+    saw_mizu = False
+    for item in values:
+        if item.casefold() == "mizuroute":
+            if not saw_mizu:
+                found.append(_MIZUROUTE_CANONICAL)
+                saw_mizu = True
+            continue
+        if item not in found:
+            found.append(item)
+    return found
 
 
 def apply_prohibited_config(plan: dict, user_request: str = "") -> dict:
@@ -37,12 +52,12 @@ def apply_prohibited_config(plan: dict, user_request: str = "") -> dict:
     routing = banned.get("routing_model") or []
     if isinstance(routing, str):
         routing = [routing]
-    routing = [item.strip() for item in routing if isinstance(item, str) and item.strip()]
+    routing = _routing_prohibitions(
+        [item.strip() for item in routing if isinstance(item, str) and item.strip()]
+    )
 
-    if user_forbids_mizuroute(user_request):
-        for value in _MIZUROUTE_PROHIBITED_VALUES:
-            if value not in routing:
-                routing.append(value)
+    if user_forbids_mizuroute(user_request) and _MIZUROUTE_CANONICAL not in routing:
+        routing.append(_MIZUROUTE_CANONICAL)
         cfg = dict(out.get("config") or {})
         cfg.pop("routing_model", None)
         extra = cfg.get("extra_config")
