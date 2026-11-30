@@ -9,8 +9,11 @@ Put the 25 requests in benchmarking/inputs/prompts.json and the manual
 reference plans in benchmarking/inputs/references.json. Each run writes a new
 directory under benchmarking/results/ and leaves earlier runs untouched.
 
-This calls the provider adapters directly. It does not prepend LangPrompt
-examples and it does not apply Streamlit session overrides before config.yaml.
+This follows Generate plan with an empty Input tab. The model receives the
+prompt plus the empty "Optional UI inputs" block from cleared_form_planner_request.
+Library examples stay off. After the model returns, prepare_displayed_plan and
+resolve_plan_step_dependencies are the same functions Generate plan uses, and
+resolved_plan.json is the plan the screen stores.
 """
 
 from __future__ import annotations
@@ -23,7 +26,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from server.capabilities.load_catalog import load_catalog
-from server.core.plan_rules import default_symfluence_data_dir, resolve_plan_step_dependencies
+from server.core.plan_rules import (
+    cleared_form_planner_request,
+    default_symfluence_data_dir,
+    prepare_displayed_plan,
+    resolve_plan_step_dependencies,
+)
 from server.llm.plan_shared import finalize_run_plan
 from server.llm.stage_capture import capture_stages
 
@@ -100,9 +108,10 @@ def evaluate_one(
     reference: dict | None,
 ) -> dict:
     out_dir.mkdir(parents=True, exist_ok=False)
+    planner_request = cleared_form_planner_request(prompt["text"])
     _write_text(
         out_dir / "prompt.txt",
-        f"id: {prompt['id']}\ncategory: {prompt['category']}\nprovider: {provider_name}\nmodel: {model}\n\n{prompt['text']}\n",
+        f"id: {prompt['id']}\ncategory: {prompt['category']}\nprovider: {provider_name}\nmodel: {model}\n\n{planner_request}",
     )
     parsed = None
     normalized = None
@@ -111,12 +120,17 @@ def evaluate_one(
     try:
         with capture_stages() as capture:
             held_capture = capture
-            normalized = provider.generate_run_plan(model=model, user_request=prompt["text"])
+            finalized = provider.generate_run_plan(model=model, user_request=planner_request)
             parsed = capture.parsed_plan
         if held_capture is not None:
             _write_text(out_dir / "raw_response.txt", held_capture.raw_text())
         if not isinstance(parsed, dict):
             raise RuntimeError("Provider returned a plan without a captured parsed dictionary.")
+        normalized = prepare_displayed_plan(
+            finalized,
+            prompt["text"],
+            data_dir=data_dir,
+        )
         write_json(out_dir / "parsed_plan.json", parsed)
         write_json(out_dir / "normalized_plan.json", normalized)
         resolved = resolve_plan_step_dependencies(

@@ -25,6 +25,8 @@ from server.core.plan_rules import (
     request_requests_validation_dry_run_only,
     sanitize_planner_experiment_dates,
     sort_plan_steps_by_workflow_order,
+    drop_model_prohibited_steps,
+    note_prohibited_routing_model,
     try_restore_local_recovery_plan,
 )
 
@@ -216,6 +218,14 @@ def build_run_plan_schema() -> Dict[str, Any]:
                 "items": {"type": "string", "enum": allowed_steps},
                 "minItems": 1,
             },
+            "prohibited_steps": {
+                "type": "array",
+                "description": (
+                    "Workflow steps the user forbids, decided from the meaning of the request. "
+                    "Empty when nothing is forbidden. A step named only inside a prohibition belongs here and must not appear in steps."
+                ),
+                "items": {"type": "string", "enum": allowed_steps},
+            },
             "needs_user_input": {
                 "type": "array",
                 "items": {
@@ -240,7 +250,7 @@ def build_run_plan_schema() -> Dict[str, Any]:
             },
             "notes": {"type": "string"},
         },
-        "required": ["config", "steps", "needs_user_input", "notes"],
+        "required": ["config", "steps", "prohibited_steps", "needs_user_input", "notes"],
     }
 
 
@@ -429,6 +439,7 @@ def finalize_run_plan(
         plan["steps"] = ordered_steps
 
     plan["steps"] = _apply_negative_step_constraints(plan.get("steps", []), user_request)
+    plan = drop_model_prohibited_steps(plan, user_request)
 
     extracted_fields = []
     for k in [
@@ -449,6 +460,7 @@ def finalize_run_plan(
         plan["notes"] = f"{base_notes} | {extra}" if base_notes else extra
 
     plan["config"] = _compact_plan_config(cfg)
+    plan = note_prohibited_routing_model(plan, user_request)
     return plan
 
 

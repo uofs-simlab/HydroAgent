@@ -110,7 +110,6 @@
       "requested_config": {
         "domain_name": "Bow_at_Banff_semi_distributed",
         "experiment_id": "semi_distributed_run_1",
-        "hydrological_model": "SUMMA",
         "data_access": "local",
         "experiment_time_start": "2004-01-05 01:00",
         "experiment_time_end": "2004-01-19 23:00"
@@ -124,7 +123,9 @@
         "acquire_attributes",
         "acquire_forcings"
       ],
-      "needs_user_input": []
+      "needs_user_input": [
+        "hydrological_model"
+      ]
     },
     "007": {
       "requested_config": {

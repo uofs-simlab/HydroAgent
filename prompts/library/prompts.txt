@@ -379,3 +379,25 @@ Run SUMMA for the Bow River basin from 2025 to 2026. Use semi-distributed deline
 
 25:
 Run a SUMMA simulation.
+
+26:
+Create a lumped SUMMA setup for domain Bow_lumped with experiment lumped_001 at pour point 51.35/-116.02. Do not use mizuRoute. Run from 2010-01-01 to 2010-12-31 with lumped routing and parameter regionalization.
+
+27:
+Run a SUMMA simulation
+
+28:
+Set up a hydrology workflow. Use BOWRiver3 as domain name, experiment semi_distributed_run_1, pour point 51.35/-116.02, and run the model from 2004-01-05 to 2004-01-19.
+
+29:
+Domain BowRiver_nodl experiment nodl_001, pour point 51.35/-116.02, dates 2004-01-05 to 2004-01-19. Do not download attributes or forcings. Run the model and postprocess results.
+
+30:
+Reuse existing local SYMFLUENCE data for domain Bow_at_Banff_lumped with experiment lumped_local_1. Do not include acquire_attributes or acquire_forcings. Run model-specific preprocessing and postprocess_results for 2004-01-05 to 2004-01-19. Do not run the model.
+
+31:
+Create a lumped SUMMA setup for domain Bow_lumped with experiment lumped_001 at pour point 51.35/-116.02. Do not use mizuRoute. Run from 2010-01-01 to 2010-12-31 with lumped routing and parameter regionalization."
+    },
+
+32:
+Create a lumped SUMMA setup for domain Bow_lumped with experiment lumped_001 at pour point 51.35/-116.02. Do not use mizuRoute. Run from 2010-01-01 to 2010-12-31 with lumped routing and parameter regionalization."

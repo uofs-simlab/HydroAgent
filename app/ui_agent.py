@@ -153,6 +153,8 @@ from server.core.plan_rules import (
     extract_explicit_domain_name_from_request,
     extract_station_id_from_request,
     resolve_station_id_from_plan,
+    cleared_form_planner_request,
+    finish_displayed_plan,
     infer_goal_steps_from_request,
     is_weak_domain_name,
     apply_user_provided_domain_name,
@@ -4631,7 +4633,7 @@ def run_cmd_stream(cmd: list[str], cwd: Path, output_box, log_path: Path | None 
 def augment_request_with_ui(nl: str) -> str:
     from server.core.plan_rules import UI_DEFAULT_EXPERIMENT_END, UI_DEFAULT_EXPERIMENT_START
 
-    lines = [s(nl), "", "Optional UI inputs (use ONLY if non-empty):"]
+    lines = [cleared_form_planner_request(nl).rstrip("\n")]
 
     if s(st.session_state.domain_name):
         lines.append(f"- domain_name: {s(st.session_state.domain_name)}")
@@ -4823,14 +4825,14 @@ def run_generate_plan_from_nl_request() -> None:
                 model=model,
                 user_request=planner_request,
             )
-        plan = preserve_explicit_config_fields_from_prompt(plan, st.session_state.nl_request)
         convo = conversation_text_for_plan_rules() or s(st.session_state.nl_request)
-        plan = normalize_local_workflow_plan(
+        plan = finish_displayed_plan(
             plan,
             convo,
+            catalog=load_catalog(),
             data_dir=SYMFLUENCE_DATA_DIR,
+            prompt_text=s(st.session_state.nl_request),
         )
-        plan = resolve_requested_plan_dependencies(plan, convo)
 
         if not isinstance(plan, dict):
             raise RuntimeError(f"Planner returned non-dict: {type(plan)}")

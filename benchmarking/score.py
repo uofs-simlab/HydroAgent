@@ -15,8 +15,9 @@ PAPER_MODELS = {
 }
 IDENTIFICATION = (
     "Scores follow the paper criteria in section 4.3. "
-    "The top-level provider numbers use normalized_plan.json, the plan returned after finalize_run_plan(). "
-    "resolved_plan uses resolved_plan.json, the plan after catalog dependency resolution, which is the plan the UI stores. "
+    "The model receives the benchmark sentence plus an empty Optional UI inputs block, with library examples off. "
+    "Top-level numbers use normalized_plan.json, the plan after prepare_displayed_plan, which is the same normalization Generate plan runs before catalog resolution. "
+    "resolved_plan.json is the plan after resolve_plan_step_dependencies, which is the plan Generate plan stores. "
     "parsed_plan repeats the same criteria on the JSON extracted from the provider, before correction. "
     "This run is a new evaluation and is not a reconstruction of the published 84–88% table."
 )

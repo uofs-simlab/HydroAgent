@@ -2,6 +2,7 @@ from __future__ import annotations
 # Layout note: minor UI spacing tweaks.
 
 import re
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +19,40 @@ def _append_plan_note(out: dict, note: str) -> None:
     if note in notes:
         return
     out["notes"] = f"{notes} | {note}" if notes else note
+
+
+_MIZUROUTE_PROHIBITION_NOTE = "Prohibited: routing_model mizuRoute."
+
+
+def _prepend_plan_note(out: dict, note: str) -> None:
+    note = _s(note)
+    if not note or not isinstance(out, dict):
+        return
+    notes = _s(out.get("notes"))
+    parts = [part.strip() for part in notes.split("|")] if notes else []
+    parts = [part for part in parts if part and part != note]
+    out["notes"] = " | ".join([note, *parts]) if parts else note
+
+
+def note_prohibited_routing_model(plan: dict, user_request: str = "") -> dict:
+    """Record a forbidden routing model on the first line of notes."""
+    if not isinstance(plan, dict):
+        return plan
+    from server.core.ui_config_fields import user_forbids_mizuroute
+
+    if not user_forbids_mizuroute(user_request):
+        return plan
+    out = dict(plan)
+    cfg = dict(out.get("config") or {})
+    cfg.pop("routing_model", None)
+    extra = cfg.get("extra_config")
+    if isinstance(extra, dict) and "routing_model" in extra:
+        extra = dict(extra)
+        extra.pop("routing_model", None)
+        cfg["extra_config"] = extra
+    out["config"] = cfg
+    _prepend_plan_note(out, _MIZUROUTE_PROHIBITION_NOTE)
+    return out
 
 
 def plan_user_required_steps(plan: dict) -> set[str]:
@@ -1032,6 +1067,7 @@ _DOWNLOAD_STEP_FORBID_PHRASES: dict[str, tuple[str, ...]] = {
         "omit acquire_attributes",
         "do not download new attributes",
         "do not download attributes",
+        "do not download attributes or forcings",
         "no acquire_attributes",
     ),
     "acquire_forcings": (
@@ -1045,6 +1081,7 @@ _DOWNLOAD_STEP_FORBID_PHRASES: dict[str, tuple[str, ...]] = {
         "do not download new forcing",
         "do not download forcing",
         "do not download forcings",
+        "do not download attributes or forcings",
         "no acquire_forcings",
         "do not download era5",
         "only run acquire_forcings if",
@@ -1110,6 +1147,47 @@ def user_requires_fresh_cloud_workflow(user_request: str, cfg: dict | None = Non
         if any(phrase in text for phrase in ("from scratch", "do not reuse", "data_access: cloud", "cloud data access")):
             return True
     return False
+
+
+def prohibited_steps_from_plan(plan: dict | None) -> list[str]:
+    """Step names the model recorded as forbidden. Unknown names are dropped."""
+    if not isinstance(plan, dict) or "prohibited_steps" not in plan:
+        return []
+    raw = plan.get("prohibited_steps")
+    if isinstance(raw, str):
+        raw = [raw]
+    if not isinstance(raw, list):
+        return []
+    allowed = set(WORKFLOW_STEP_NAMES)
+    found: list[str] = []
+    for item in raw:
+        name = _s(item)
+        if name in allowed and name not in found:
+            found.append(name)
+    return found
+
+
+def drop_model_prohibited_steps(plan: dict, user_request: str = "") -> dict:
+    """Remove prohibited steps and record the bans the model left empty."""
+    if not isinstance(plan, dict):
+        return plan
+    banned = effective_prohibited_steps(plan, user_request)
+    if "prohibited_steps" not in plan and not banned:
+        return plan
+    out = dict(plan)
+    out["prohibited_steps"] = banned
+    if not banned:
+        return out
+    steps = list(out.get("steps") or [])
+    removed = [step for step in steps if step in set(banned)]
+    if not removed:
+        return out
+    out["steps"] = [step for step in steps if step not in set(banned)]
+    _append_plan_note(
+        out,
+        "Kept prohibited steps out of the workflow: " + ", ".join(removed) + ".",
+    )
+    return out
 
 
 def user_forbids_download_step(user_request: str, step: str) -> bool:
@@ -1421,13 +1499,29 @@ def resolve_plan_step_dependencies(
         data_dir=data_dir,
         skip_workflow_step_restore=False,
     )
+    new_plan = drop_model_prohibited_steps(new_plan, user_request)
+    banned = set(prohibited_steps_from_plan(new_plan))
 
     steps = list(new_plan.get("steps") or [])
-    goal_steps = [step for step in steps if step not in ("validate_config", "dry_run")]
+    original_steps = list(steps)
+    goal_steps = [step for step in steps if step not in ("validate_config", "dry_run") and step not in banned]
     if not goal_steps:
-        goal_steps = infer_goal_steps_from_request(user_request)
+        goal_steps = [
+            step
+            for step in infer_goal_steps_from_request(user_request)
+            if step not in banned
+        ]
         if not goal_steps and re.search(r"\bsumma\b", user_request, flags=re.IGNORECASE):
-            goal_steps = ["run_model"]
+            if "run_model" not in banned:
+                goal_steps = ["run_model"]
+    else:
+        # The model already named some workflow steps. Keep those, and put back
+        # steps the prompt clearly asks for. Loose guesses such as "SUMMA workflow"
+        # stay in the empty-plan branch above. Steps the model recorded in
+        # prohibited_steps stay out, even when the prompt names them.
+        for step in explicit_requested_steps(user_request, prohibited=banned):
+            if step not in goal_steps and step not in ("validate_config", "dry_run"):
+                goal_steps.append(step)
 
     if goal_steps:
         resolved_steps: list[str] = []
@@ -1449,6 +1543,8 @@ def resolve_plan_step_dependencies(
         if "dry_run" not in (plan.get("steps") or []):
             resolved_steps = [step for step in resolved_steps if step != "dry_run"]
 
+    if banned:
+        resolved_steps = [step for step in resolved_steps if step not in banned]
     new_plan["steps"] = resolved_steps
     new_plan = recompute_plan_needs_from_catalog(
         new_plan,
@@ -1478,6 +1574,18 @@ def resolve_plan_step_dependencies(
         data_dir=data_dir,
         skip_workflow_step_restore=True,
     )
+    new_plan = drop_model_prohibited_steps(new_plan, user_request)
+    restored = [
+        step
+        for step in explicit_requested_steps(user_request, prohibited=banned)
+        if step not in original_steps and step in (new_plan.get("steps") or [])
+    ]
+    if restored:
+        _append_plan_note(
+            new_plan,
+            "Restored requested steps omitted by the model: " + ", ".join(restored) + ".",
+        )
+    new_plan = note_prohibited_routing_model(new_plan, user_request)
     return new_plan
 
 
@@ -2062,6 +2170,16 @@ def _user_forbids_step_inference(user_request: str, step_keyword: str) -> bool:
     return any(re.search(p, text) for p in neg)
 
 
+_RUN_FROM_DATE_RE = re.compile(r"\brun\s+from\s+\d{4}-\d{2}-\d{2}\b", re.IGNORECASE)
+
+
+def request_asks_run_from_date_window(user_request: str) -> bool:
+    """True for 'Run from YYYY-MM-DD ...' unless the user forbids a model run."""
+    if request_forbids_run_model(user_request):
+        return False
+    return bool(_RUN_FROM_DATE_RE.search(_s(user_request)))
+
+
 def request_forbids_run_model(user_request: str) -> bool:
     return (
         _user_forbids_step_inference(user_request, "run the model")
@@ -2084,6 +2202,38 @@ def request_forbids_postprocess(user_request: str) -> bool:
         or _user_forbids_step_inference(user_request, "postprocessing")
         or _user_forbids_step_inference(user_request, "post-process")
     )
+
+
+def steps_forbidden_in_request(user_request: str) -> list[str]:
+    """Steps a negation in the prompt applies to, without a fixed sentence list."""
+    found: list[str] = []
+
+    def add(step: str) -> None:
+        if step not in found:
+            found.append(step)
+
+    for step in WORKFLOW_STEP_NAMES:
+        if _user_forbids_step_inference(user_request, step):
+            add(step)
+    if request_forbids_run_model(user_request):
+        add("run_model")
+    if request_forbids_calibrate(user_request):
+        add("calibrate_model")
+    if request_forbids_postprocess(user_request):
+        add("postprocess_results")
+    for step in ("acquire_attributes", "acquire_forcings", "process_observed_data"):
+        if user_forbids_download_step(user_request, step):
+            add(step)
+    return found
+
+
+def effective_prohibited_steps(plan: dict | None, user_request: str = "") -> list[str]:
+    """Model bans plus steps the prompt negates when the model leaves the list empty."""
+    found = prohibited_steps_from_plan(plan)
+    for step in steps_forbidden_in_request(user_request):
+        if step not in found:
+            found.append(step)
+    return found
 
 
 def request_requests_validation_dry_run_only(user_request: str) -> bool:
@@ -2129,6 +2279,114 @@ def apply_explicit_step_constraints(plan: dict, user_request: str = "") -> dict:
     return out
 
 
+def explicit_requested_steps(
+    user_request: str,
+    prohibited: Iterable[str] | None = None,
+) -> list[str]:
+    """Steps the prompt clearly asks for.
+
+    These are safe to add when the model already returned other workflow steps.
+    Broader guesses, such as treating every "SUMMA workflow" as a model run, stay
+    in infer_goal_steps_from_request and apply only to an empty plan.
+    Steps in prohibited are the model's semantic bans and are never restored.
+    """
+    if request_requests_validation_dry_run_only(user_request):
+        return ["validate_config", "dry_run"]
+
+    text = _s(user_request).lower()
+    if not text:
+        return []
+
+    banned = {step for step in (prohibited or []) if isinstance(step, str)}
+    forbids_model = request_forbids_run_model(user_request)
+    forbids_calibrate = request_forbids_calibrate(user_request)
+    forbids_postprocess = request_forbids_postprocess(user_request)
+    goals: list[str] = []
+
+    def add(step: str) -> None:
+        if step in banned or step in goals:
+            return
+        goals.append(step)
+
+    if not forbids_model and (
+        re.search(r"\brun\s+(?:the\s+)?model\b", text)
+        or re.search(r"\bmodel\s+run\b", text)
+        or re.search(r"\brun\s+from\s+\d{4}-\d{2}-\d{2}\b", text)
+        or re.search(r"\brun\s+(?:a\s+|the\s+)?summa\b", text)
+    ):
+        add("run_model")
+
+    if not forbids_calibrate and (
+        re.search(r"\bcalibrat(?:e|ion)\s+(?:the\s+)?model\b", text)
+        or re.search(r"\binclude\s+calibrate_model\b", text)
+    ):
+        add("calibrate_model")
+
+    if not forbids_postprocess and re.search(
+        r"\b(?:include\s+)?postprocess(?:ing|_results)?\b", text
+    ) and not re.search(
+        r"\b(?:do\s+not|don'?t|without|skip|omit|exclude|no)\b.{0,20}\bpostprocess",
+        text,
+    ):
+        add("postprocess_results")
+
+    if re.search(r"\bpreprocess", text):
+        add("model_agnostic_preprocessing")
+        add("model_specific_preprocessing")
+        add("discretize_domain")
+
+    if re.search(r"\bsetup\b", text):
+        add("setup_project")
+
+    if (
+        re.search(r"\bgenerate\s+the\s+domain\b", text)
+        or re.search(r"\bdefine\s+domain\b", text)
+        or re.search(r"\bdelineat", text)
+    ):
+        add("define_domain")
+
+    if "define_domain" in goals and not _user_forbids_step_inference(
+        user_request, "create_pour_point"
+    ):
+        add("create_pour_point")
+
+    if re.search(r"\bforcings?\b", text) and not user_forbids_download_step(
+        user_request, "acquire_forcings"
+    ):
+        add("acquire_forcings")
+
+    if (
+        re.search(r"\bacquire\s+attribute", text)
+        or re.search(r"\bdownload\s+attribute", text)
+        or re.search(r"\battributes\s+and\b", text)
+    ) and not user_forbids_download_step(user_request, "acquire_attributes"):
+        add("acquire_attributes")
+
+    for step in extract_steps_from_request(user_request, WORKFLOW_STEP_NAMES):
+        if step == "run_model" and forbids_model:
+            continue
+        if step == "calibrate_model" and forbids_calibrate:
+            continue
+        if step == "postprocess_results" and forbids_postprocess:
+            continue
+        if step in ("acquire_attributes", "acquire_forcings") and user_forbids_download_step(
+            user_request, step
+        ):
+            continue
+        if step == "dry_run":
+            add(step)
+            continue
+        add(step)
+
+    if forbids_model:
+        goals = [step for step in goals if step not in ("run_model", "calibrate_model")]
+    if forbids_calibrate:
+        goals = [step for step in goals if step != "calibrate_model"]
+    if forbids_postprocess:
+        goals = [step for step in goals if step != "postprocess_results"]
+    return goals
+
+
 def infer_goal_steps_from_request(user_request: str) -> list[str]:
     """Infer high-level workflow goals from natural-language hydrology prompts."""
     text = _s(user_request).lower()
@@ -2157,6 +2415,7 @@ def infer_goal_steps_from_request(user_request: str) -> list[str]:
         or re.search(r"\bmodel\s+run\b", text)
         or re.search(r"\b(?:and|then)\s+(?:the\s+)?model\b", text)
         or re.search(r"\brun\s+summa\b", text)
+        or re.search(r"\brun\s+from\s+\d{4}-\d{2}-\d{2}\b", text)
         or re.search(r"\bsumma\s+workflow\b", text)
         or (
             re.search(r"\bworkflow\b", text)
@@ -2239,3 +2498,53 @@ def infer_goal_steps_from_request(user_request: str) -> list[str]:
         goals = [g for g in goals if g != "postprocess_results"]
 
     return goals
+
+
+def cleared_form_planner_request(user_request: str) -> str:
+    """Text Generate plan sends to the model when the Input tab is empty."""
+    text = _s(user_request).strip()
+    return f"{text}\n\nOptional UI inputs (use ONLY if non-empty):\n"
+
+
+def prepare_displayed_plan(
+    plan: dict,
+    user_request: str,
+    *,
+    data_dir: str | Path | None = None,
+    prompt_text: str | None = None,
+) -> dict:
+    """Field preservation and normalization Generate plan runs before catalog resolution."""
+    from server.core.ui_config_fields import (
+        apply_comprehensive_chat_config_edits,
+        apply_prompt_literal_config_edits,
+    )
+
+    if not isinstance(plan, dict):
+        return plan
+    literal_source = user_request if prompt_text is None else prompt_text
+    out = apply_prompt_literal_config_edits(dict(plan), literal_source)
+    out = apply_comprehensive_chat_config_edits(out, literal_source)
+    return normalize_local_workflow_plan(out, user_request, data_dir=data_dir)
+
+
+def finish_displayed_plan(
+    plan: dict,
+    user_request: str,
+    *,
+    catalog: dict,
+    data_dir: str | Path | None = None,
+    prompt_text: str | None = None,
+) -> dict:
+    """Plan stored by Generate plan: prompt rules, then catalog resolution."""
+    prepared = prepare_displayed_plan(
+        plan,
+        user_request,
+        data_dir=data_dir,
+        prompt_text=prompt_text,
+    )
+    return resolve_plan_step_dependencies(
+        prepared,
+        user_request,
+        catalog=catalog,
+        data_dir=data_dir,
+    )
