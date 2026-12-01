@@ -221,12 +221,33 @@ def finalize_symfluence_config(cfg: Dict[str, Any], spec: Dict[str, Any] | None 
     return cfg
 
 
+def strip_prohibited_yaml_values(
+    cfg: Dict[str, Any],
+    prohibited_config: Dict[str, Any] | None,
+) -> Dict[str, Any]:
+    """Drop template defaults the resolved plan recorded as forbidden."""
+    if not isinstance(cfg, dict) or not isinstance(prohibited_config, dict):
+        return cfg
+    banned = prohibited_config.get("routing_model") or []
+    if isinstance(banned, str):
+        banned = [banned]
+    banned_names = {str(item).strip().casefold() for item in banned if str(item).strip()}
+    if not banned_names:
+        return cfg
+    current = cfg.get("ROUTING_MODEL")
+    if current is not None and str(current).strip().casefold() in banned_names:
+        cfg.pop("ROUTING_MODEL", None)
+    return cfg
+
+
 def render_config_from_spec(
     spec_dict: Dict[str, Any],
     template_path: Path,
     out_path: Path,
+    prohibited_config: Dict[str, Any] | None = None,
 ) -> Path:
     template = load_yaml(template_path)
     cfg = apply_spec_to_template(template, spec_dict)
+    cfg = strip_prohibited_yaml_values(cfg, prohibited_config)
     dump_yaml(cfg, out_path)
     return out_path

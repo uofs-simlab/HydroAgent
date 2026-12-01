@@ -26,4 +26,10 @@ def spec_from_plan(plan: dict[str, Any]) -> dict[str, Any]:
 def write_executable_config(plan: dict[str, Any], out_path: Path) -> Path:
     if not TEMPLATE_PATH.is_file():
         raise FileNotFoundError(f"Missing SYMFLUENCE template: {TEMPLATE_PATH}")
-    return render_config_from_spec(spec_from_plan(plan), TEMPLATE_PATH, out_path)
+    prohibited = plan.get("prohibited_config") if isinstance(plan, dict) else None
+    return render_config_from_spec(
+        spec_from_plan(plan),
+        TEMPLATE_PATH,
+        out_path,
+        prohibited_config=prohibited if isinstance(prohibited, dict) else None,
+    )

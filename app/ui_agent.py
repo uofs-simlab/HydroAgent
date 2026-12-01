@@ -6803,7 +6803,12 @@ def build_real_run_files_from_state() -> tuple[Path, Path, dict, dict]:
     real_outdir = RUNS_DIR / st.session_state.run_folder
     real_outdir.mkdir(parents=True, exist_ok=True)
     real_out_yaml = real_outdir / "config.yaml"
-    render_config_from_spec(real_spec_dict, TEMPLATE_PATH, real_out_yaml)
+    render_config_from_spec(
+        real_spec_dict,
+        TEMPLATE_PATH,
+        real_out_yaml,
+        prohibited_config=(st.session_state.run_plan or {}).get("prohibited_config"),
+    )
 
     real_cfg = load_yaml(real_out_yaml)
     real_cfg = clean_cfg_for_safe_run(real_cfg)
@@ -7375,7 +7380,12 @@ def sync_preview_artifacts() -> None:
     preview_dir = PREVIEW_DIR
     preview_dir.mkdir(parents=True, exist_ok=True)
     preview_yaml = preview_dir / "config_preview.yaml"
-    render_config_from_spec(spec_dict, TEMPLATE_PATH, preview_yaml)
+    render_config_from_spec(
+        spec_dict,
+        TEMPLATE_PATH,
+        preview_yaml,
+        prohibited_config=(st.session_state.get("run_plan") or {}).get("prohibited_config"),
+    )
     
     cfg = load_yaml(preview_yaml)
     cfg = clean_cfg_for_safe_run(cfg)
@@ -7707,7 +7717,12 @@ if st.session_state.execute_plan and st.session_state.run_plan:
     outdir = RUNS_DIR / st.session_state.run_folder
     outdir.mkdir(parents=True, exist_ok=True)
     out_yaml = outdir / "config.yaml"
-    render_config_from_spec(spec_dict, TEMPLATE_PATH, out_yaml)
+    render_config_from_spec(
+        spec_dict,
+        TEMPLATE_PATH,
+        out_yaml,
+        prohibited_config=(plan or {}).get("prohibited_config"),
+    )
     cfg = load_yaml(out_yaml)
     cfg = clean_cfg_for_safe_run(cfg)
 
