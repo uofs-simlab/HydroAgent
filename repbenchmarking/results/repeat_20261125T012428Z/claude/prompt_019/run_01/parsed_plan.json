@@ -1,0 +1,33 @@
+{
+  "config": {
+    "domain_name": "Ghost_lumped",
+    "experiment_id": "ghost_l_01",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": "51.20/-114.90",
+    "bounding_box_coords": null,
+    "domain_def": "lumped",
+    "experiment_time_start": "2011-01-01 01:00",
+    "experiment_time_end": "2011-12-31 23:00",
+    "discretization": "GRUs",
+    "extra_config": {
+      "ROUTING_DELINEATION": "lumped",
+      "PARAMETER_REGIONALIZATION": "lumped"
+    }
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain",
+    "process_observed_data",
+    "acquire_forcings",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model",
+    "postprocess_results"
+  ],
+  "needs_user_input": [],
+  "notes": "Lumped basin SUMMA workflow for Ghost_lumped. domain_def lumped maps to discretization GRUs with ROUTING_DELINEATION and PARAMETER_REGIONALIZATION set to lumped in extra_config. routing_model omitted since mizuRoute explicitly excluded. bounding_box_coords left null since acquire_attributes/acquire_forcings use the pour point for a lumped basin; user may need to supply a bounding box if cloud data acquisition requires one."
+}

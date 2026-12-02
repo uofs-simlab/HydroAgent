@@ -1,0 +1,32 @@
+{
+  "config": {
+    "domain_name": "Bow_at_Banff_semi_distributed",
+    "experiment_id": "semi_distributed_run_1",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "model_specific_preprocessing",
+    "run_model",
+    "postprocess_results"
+  ],
+  "prohibited_steps": [
+    "acquire_attributes",
+    "acquire_forcings",
+    "define_domain",
+    "discretize_domain"
+  ],
+  "prohibited_config": {
+    "routing_model": []
+  },
+  "needs_user_input": [
+    "pour_point_coords"
+  ],
+  "notes": "Reusing existing local SYMFLUENCE data for Bow_at_Banff_semi_distributed; per rule 46d, define_domain and discretize_domain are omitted since data is already present and downloads are explicitly disallowed. Extracted domain_name, experiment_id, and time window (2004-01-05 to 2004-01-19). pour_point_coords not provided, flagged for user input though not required for the requested steps."
+}

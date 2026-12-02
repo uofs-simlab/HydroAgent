@@ -1,0 +1,28 @@
+{
+  "config": {
+    "domain_name": "Highwood_elev",
+    "experiment_id": "hw_elev_1",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": "50.55/-114.40",
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2005-05-01 01:00",
+    "experiment_time_end": "2005-05-31 23:00",
+    "discretization": "elevation",
+    "extra_config": {
+      "ELEVATION_BAND_SIZE": 200
+    }
+  },
+  "steps": [
+    "setup_project",
+    "discretize_domain"
+  ],
+  "prohibited_steps": [
+    "run_model"
+  ],
+  "prohibited_config": {
+    "routing_model": []
+  },
+  "needs_user_input": [],
+  "notes": "Elevation-distributed SUMMA plan for Highwood_elev. Set discretization to elevation with ELEVATION_BAND_SIZE 200 in extra_config. Limited steps to setup_project and discretize_domain per user request, excluding run_model. bounding_box_coords left null since no acquire_attributes/acquire_forcings requested."
+}

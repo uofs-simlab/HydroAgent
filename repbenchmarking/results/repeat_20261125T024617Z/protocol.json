@@ -1,0 +1,59 @@
+{
+  "experiment": "repeated_trials",
+  "repeats_per_prompt": 3,
+  "providers": {
+    "openai": {
+      "requested_model": "gpt-5-mini",
+      "temperature": null,
+      "temperature_note": "Temperature is omitted for model names that start with gpt-5. Other OpenAI models in this adapter use 0.2.",
+      "sampling": {
+        "reasoning_effort": "low"
+      },
+      "max_output_tokens": 2500,
+      "structured_output": {
+        "first_attempt": "json_schema",
+        "schema_name": "symfluence_run_plan",
+        "fallback": "A second call without json_schema asks for one JSON object when the first response does not parse."
+      }
+    },
+    "gemini": {
+      "requested_model": "gemini-3.6-flash",
+      "temperature": null,
+      "temperature_note": "Temperature, top_p, top_k, and candidate_count are omitted. Gemini 3.6 Flash rejects those sampling parameters.",
+      "sampling": {
+        "thinking_level": "medium"
+      },
+      "max_output_tokens": 8192,
+      "structured_output": {
+        "first_attempt": "response_mime_type application/json plus response_json_schema",
+        "fallback": "A second call keeps application/json and drops response_json_schema. A short budget is retried at 8192 tokens."
+      }
+    },
+    "claude": {
+      "requested_model": "claude-sonnet-5",
+      "temperature": null,
+      "temperature_note": "Temperature is omitted. Claude Sonnet 5 rejects non-default temperature, top_p, and top_k.",
+      "sampling": {
+        "thinking": "disabled"
+      },
+      "max_output_tokens": 8192,
+      "structured_output": {
+        "first_attempt": "output_config.format json_schema",
+        "fallback": "A second call drops json_schema. Temperature 0.2 is sent only when the model accepts it. A short budget is retried at 8192 tokens."
+      }
+    }
+  },
+  "inputs": {
+    "prompts": "/Users/hivagheisari/Desktop/secondHydro/HydroAgent/benchmarking/inputs/prompts.json",
+    "prompts_sha256": "562aaa3ce74fe2c9baeffe31cb6f6310e335938fda831f0e3d70268cc4fa1d76",
+    "references": "/Users/hivagheisari/Desktop/secondHydro/HydroAgent/benchmarking/inputs/references.json",
+    "references_sha256": "f5bbb34753369d7bc660f3b2d2efc8f2f4b46c691aaab90be11a275b3efa204f",
+    "planner_prompt": "/Users/hivagheisari/Desktop/secondHydro/HydroAgent/prompts/planner_prompt.txt",
+    "planner_prompt_sha256": "88b199d956038184b5b432b83689bddf63c449be84c0222a94385469b3e17d43"
+  },
+  "sdk_versions": {
+    "openai": "1.109.1",
+    "gemini": "2.10.0",
+    "claude": "0.115.1"
+  }
+}

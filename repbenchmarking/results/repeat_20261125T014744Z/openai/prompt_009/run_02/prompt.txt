@@ -1,0 +1,6 @@
+id: 009
+category: dry_run
+provider: openai
+model: gpt-5-mini
+
+Validate the configuration and run a dry run setup for domain TestBasin, experiment dry_001, pour point 50.50/-114.50, experiment window 2001-01-01 to 2001-01-10. Do not run the model.

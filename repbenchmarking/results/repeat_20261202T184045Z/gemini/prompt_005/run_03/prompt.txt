@@ -1,0 +1,8 @@
+id: 005
+category: complete_workflow
+provider: gemini
+model: gemini-3.6-flash
+
+Build a SUMMA domain called ParadiseValley for experiment pv_001. Bounding box 51.76/-116.55/50.95/-115.50. Download attributes and ERA5 forcings from the cloud, then run preprocessing and the model for 2018-06-01 to 2019-05-31.
+
+Optional UI inputs (use ONLY if non-empty):

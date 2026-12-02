@@ -1,0 +1,37 @@
+{
+  "config": {
+    "domain_name": "Bow_at_Banff_semi_distributed",
+    "experiment_id": "semi_distributed_run_1",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "extra_config": {
+      "DELINEATION_METHOD": "stream_threshold",
+      "STREAM_THRESHOLD": 5000,
+      "MIN_HRU_SIZE": 0,
+      "MIN_GRU_SIZE": 0,
+      "DATA_ACCESS": "LOCAL",
+      "domain_name_confirmed": true
+    },
+    "data_access": "local"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "define_domain",
+    "discretize_domain",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model",
+    "postprocess_results"
+  ],
+  "needs_user_input": [
+    "bounding_box_coords",
+    "pour_point_coords"
+  ],
+  "notes": "Run using existing local SYMFLUENCE data for Bow_at_Banff_semi_distributed (no attribute or forcing downloads). Defaulted hydrological_model to SUMMA and domain_def to delineate. Included semi-distributed defaults in extra_config (DELINEATION_METHOD, STREAM_THRESHOLD, MIN_HRU_SIZE, MIN_GRU_SIZE) and marked DATA_ACCESS as LOCAL. Time window set to 2004-01-05 01:00 through 2004-01-19 23:00. Steps: model-specific preprocessing \u2192 run_model \u2192 postprocess_results. | Missing pour_point_coords. Workflow steps preserved for local-data reuse. | Inserted discretize_domain before preprocessing (HRU/GRU shapefiles required). | Extracted fields: domain_name, experiment_id, hydrological_model, experiment_time_start, experiment_time_end | Dependencies resolved from SYMFLUENCE operation catalog. | Removed download steps per user request: acquire_attributes, acquire_forcings. | Restored requested steps omitted by the model: model_agnostic_preprocessing."
+}

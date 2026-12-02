@@ -1,0 +1,8 @@
+id: 017
+category: local_reuse
+provider: openai
+model: gpt-5-mini
+
+Reuse existing local SYMFLUENCE data for domain Bow_at_Banff_lumped with experiment lumped_local_1. Do not include acquire_attributes or acquire_forcings. Run model-specific preprocessing and postprocess_results for 2004-01-05 to 2004-01-19. Do not run the model.
+
+Optional UI inputs (use ONLY if non-empty):

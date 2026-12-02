@@ -1,0 +1,30 @@
+{
+  "config": {
+    "domain_name": "US_TestBasin",
+    "experiment_id": "us_001",
+    "pour_point_coords": "40.01/-105.27",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2014-10-01 01:00",
+    "experiment_time_end": "2015-09-30 23:00",
+    "extra_config": {
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "cloud"
+    },
+    "data_access": "cloud"
+  },
+  "steps": [
+    "setup_project",
+    "discretize_domain",
+    "run_model",
+    "postprocess_results",
+    "acquire_attributes"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {},
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "SUMMA run for domain US_TestBasin (experiment us_001). Extracted pour point 40.01/-105.27, time window 2014-10-01 to 2015-09-30 (times defaulted to 01:00/23:00). User requested setup, run_model, and postprocess_results. Streamflow provider noted as USGS (no station id provided). | Inserted discretize_domain before preprocessing (HRU/GRU shapefiles required). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end | DATA_ACCESS set to cloud for online attribute/forcing acquisition. | Local DEM missing for US_TestBasin; using online acquisition (DATA_ACCESS cloud)."
+}

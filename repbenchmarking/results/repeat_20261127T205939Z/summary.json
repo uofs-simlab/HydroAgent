@@ -1,0 +1,23 @@
+{
+  "providers": {
+    "openai": {
+      "n_prompts": 0,
+      "n_repeats": 0,
+      "n_completed_calls": 0,
+      "n_failed_calls": 75,
+      "exact_match_rate_by_repeat": [],
+      "exact_match_rate_mean": null,
+      "exact_match_rate_std": null,
+      "n_prompts_that_varied": 0,
+      "per_prompt": []
+    }
+  },
+  "provider_differences": [],
+  "caution": "Three replicates describe stability for these prompts, models, and author-written references. They do not estimate a general provider ranking.",
+  "identification": "Repeated-trial evaluation of the same prompts, providers, and reference specifications. Each prompt is called more than once. This is not the original one-call provider table.",
+  "run_dir": "/Users/hivagheisari/Desktop/secondHydro/HydroAgent/repbenchmarking/results/repeat_20261127T205939Z",
+  "repeats": 3,
+  "models": {
+    "openai": "gpt-5-mini"
+  }
+}

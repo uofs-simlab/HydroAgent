@@ -1,0 +1,21 @@
+{
+  "config": {
+    "domain_name": "SmokeTest",
+    "experiment_id": "smoke_01",
+    "pour_point_coords": "49.00/-114.00",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2001-01-01 01:00",
+    "experiment_time_end": "2001-01-03 23:00",
+    "extra_config": {
+      "domain_name_confirmed": true
+    }
+  },
+  "steps": [
+    "validate_config",
+    "dry_run"
+  ],
+  "needs_user_input": [],
+  "notes": "Smoke test plan: validate configuration and perform a dry run for domain 'SmokeTest' (experiment smoke_01). Extracted pour point (49.00/-114.00), time window (2001-01-01 01:00 to 2001-01-03 23:00), defaulted hydrological_model to SUMMA and domain_def to delineate. Skipping model run, calibration, and postprocessing as requested. | Restricted steps to validate_config and dry_run per user request. | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end | Dependencies resolved from SYMFLUENCE operation catalog."
+}

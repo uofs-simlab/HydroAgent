@@ -1,0 +1,48 @@
+{
+  "config": {
+    "domain_name": null,
+    "experiment_id": "banff_try_1",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": null,
+    "experiment_time_end": null,
+    "spinup_period": null,
+    "calibration_period": null,
+    "evaluation_period": null,
+    "forcing_dataset": "ERA5",
+    "discretization": null,
+    "routing_model": null,
+    "DOWNLOAD_SNOTEL": null,
+    "SNOTEL_STATION": null,
+    "observations_path": null,
+    "optimization_target": null,
+    "optimization_metric": null,
+    "calibration_timestep": null,
+    "iterative_optimization_algorithm": null,
+    "iterations": null,
+    "POPULATION_SIZE": null,
+    "params_to_calibrate": null,
+    "NUM_PROCESSES": null,
+    "MPI_PROCESSES": null,
+    "extra_config": null
+  },
+  "steps": [
+    "setup_project",
+    "acquire_forcings",
+    "run_model"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {
+    "routing_model": []
+  },
+  "needs_user_input": [
+    "domain_name",
+    "pour_point_coords",
+    "bounding_box_coords",
+    "experiment_time_start",
+    "experiment_time_end"
+  ],
+  "notes": "Run SUMMA request for Banff with ERA5 forcing and experiment_id banff_try_1. Extracted hydrological_model=SUMMA and forcing_dataset=ERA5. Missing domain_name, pour_point_coords, bounding_box_coords, and exact experiment_time_start/experiment_time_end (user gave only years), so those are requested before acquisition and model run."
+}

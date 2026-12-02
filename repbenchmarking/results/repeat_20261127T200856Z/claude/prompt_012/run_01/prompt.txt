@@ -1,0 +1,8 @@
+id: 012
+category: complete_workflow
+provider: claude
+model: claude-sonnet-5
+
+Run a semi-distributed SUMMA workflow named CascadeCreek for experiment cc_2021. Pour point 51.10/-115.20. Use ERA5, GRUs, and run from 2021-06-01 to 2022-05-31. Include preprocessing and postprocessing.
+
+Optional UI inputs (use ONLY if non-empty):

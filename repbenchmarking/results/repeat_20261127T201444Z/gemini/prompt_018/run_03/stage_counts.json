@@ -1,0 +1,37 @@
+{
+  "prompt_id": "018",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "scored_plan": "normalized",
+  "schema_validity": true,
+  "configuration_accuracy": 1.0,
+  "step_precision": 0.6666666666666666,
+  "step_recall": 0.5,
+  "step_order_validity": false,
+  "missing_input_detection": false,
+  "constraint_compliance": true,
+  "data_access_intent": true,
+  "exact_plan_match": false,
+  "parsed_plan": {
+    "schema_validity": true,
+    "configuration_accuracy": 1.0,
+    "step_precision": 0.6666666666666666,
+    "step_recall": 0.5,
+    "step_order_validity": false,
+    "missing_input_detection": false,
+    "constraint_compliance": true,
+    "data_access_intent": true,
+    "exact_plan_match": false
+  },
+  "resolved_plan": {
+    "schema_validity": true,
+    "configuration_accuracy": 1.0,
+    "step_precision": 0.36363636363636365,
+    "step_recall": 1.0,
+    "step_order_validity": true,
+    "missing_input_detection": false,
+    "constraint_compliance": true,
+    "data_access_intent": true,
+    "exact_plan_match": false
+  }
+}

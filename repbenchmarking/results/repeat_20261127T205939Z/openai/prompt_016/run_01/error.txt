@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/Users/hivagheisari/Desktop/secondHydro/HydroAgent/benchmarking/run_evaluation.py", line 123, in evaluate_one
+    finalized = provider.generate_run_plan(model=model, user_request=planner_request)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hivagheisari/Desktop/secondHydro/HydroAgent/server/llm/openai_provider.py", line 213, in generate_run_plan
+    plan = self._call_json_schema(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hivagheisari/Desktop/secondHydro/HydroAgent/server/llm/openai_provider.py", line 107, in _call_json_schema
+    resp = self.client.responses.create(**payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.12/site-packages/openai/resources/responses/responses.py", line 828, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.12/site-packages/openai/_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.12/site-packages/openai/_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - {'error': {'code': 'invalid_api_key', 'message': 'Incorrect API key provided: /Users/h**********************************************ocal. You can find your API key at https://platform.openai.com/account/api-keys.', 'param': None, 'type': 'invalid_request_error'}}

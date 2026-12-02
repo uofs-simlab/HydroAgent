@@ -1,0 +1,46 @@
+{
+  "config": {
+    "domain_name": "Kananaskis_cal",
+    "experiment_id": "kan_cal_02",
+    "pour_point_coords": "51.00/-115.10",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": null,
+    "experiment_time_end": null,
+    "spinup_period": null,
+    "calibration_period": "2012-01-01 to 2012-12-31",
+    "evaluation_period": "2013-01-01 to 2013-06-30",
+    "forcing_dataset": null,
+    "discretization": null,
+    "routing_model": null,
+    "DOWNLOAD_SNOTEL": null,
+    "SNOTEL_STATION": null,
+    "observations_path": null,
+    "optimization_target": null,
+    "optimization_metric": "KGE",
+    "calibration_timestep": null,
+    "iterative_optimization_algorithm": "DE",
+    "iterations": 25,
+    "POPULATION_SIZE": null,
+    "params_to_calibrate": null,
+    "NUM_PROCESSES": null,
+    "MPI_PROCESSES": null,
+    "extra_config": null
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "calibrate_model"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {
+    "routing_model": []
+  },
+  "needs_user_input": [
+    "experiment_time_start",
+    "experiment_time_end"
+  ],
+  "notes": "Calibrate SUMMA for domain Kananaskis_cal (experiment kan_cal_02). Extracted pour point, calibration and evaluation periods, and calibration settings (KGE, DE, 25 iterations). experiment_time_start and experiment_time_end are missing and required to run; included in needs_user_input."
+}

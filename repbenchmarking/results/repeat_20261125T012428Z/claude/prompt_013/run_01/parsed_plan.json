@@ -1,0 +1,32 @@
+{
+  "config": {
+    "domain_name": "RedDeer_Basin",
+    "experiment_id": "rd_001",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2019-01-01 01:00",
+    "experiment_time_end": "2020-12-31 23:00",
+    "routing_model": "mizuRoute"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain",
+    "process_observed_data",
+    "acquire_forcings",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model",
+    "postprocess_results"
+  ],
+  "needs_user_input": [
+    "pour_point_coords",
+    "bounding_box_coords"
+  ],
+  "notes": "Extracted domain_name RedDeer_Basin, experiment_id rd_001, hydrological_model SUMMA, domain_def delineate, routing_model mizuRoute, and experiment time window 2019-01-01 01:00 to 2020-12-31 23:00. pour_point_coords and bounding_box_coords are required for delineation and attribute/forcing acquisition but were not provided; create_pour_point and acquire_attributes/define_domain steps are included per the delineate request pending those coordinates."
+}

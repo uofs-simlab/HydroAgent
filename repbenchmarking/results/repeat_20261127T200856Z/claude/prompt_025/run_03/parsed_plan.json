@@ -1,0 +1,18 @@
+{
+  "config": {
+    "domain_name": "SmokeTest",
+    "experiment_id": "smoke_01",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": "49.00/-114.00",
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2001-01-01 01:00",
+    "experiment_time_end": "2001-01-03 23:00"
+  },
+  "steps": [
+    "validate_config",
+    "dry_run"
+  ],
+  "needs_user_input": [],
+  "notes": "User explicitly requested only validate_config and dry_run for domain SmokeTest, experiment smoke_01. Extracted pour point and time window; model run, calibration, and postprocessing excluded per request."
+}

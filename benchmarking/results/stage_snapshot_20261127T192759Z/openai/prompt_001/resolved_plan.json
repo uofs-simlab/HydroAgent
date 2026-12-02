@@ -1,0 +1,35 @@
+{
+  "config": {
+    "domain_name": "BowRiver3",
+    "experiment_id": "exp001",
+    "pour_point_coords": "51.3500000/-116.0200000",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2020-01-01 01:00",
+    "experiment_time_end": "2020-12-31 23:00",
+    "extra_config": {
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "cloud"
+    },
+    "data_access": "cloud"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain",
+    "acquire_forcings",
+    "model_agnostic_preprocessing",
+    "build_model_ready_store",
+    "model_specific_preprocessing",
+    "run_model",
+    "postprocess_results"
+  ],
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "Create SUMMA workflow for domain BowRiver3 (exp001). Extracted domain_name, experiment_id, pour_point_coords, domain_def=delineate, and experiment time window. acquire_attributes and acquire_forcings are included so bounding_box_coords is required and is missing. | Missing required inputs: bounding_box_coords. Workflow steps preserved; provide a bounding box before cloud acquisition. | DATA_ACCESS set to cloud for online attribute/forcing acquisition. | Local DEM missing for BowRiver3; using online acquisition (DATA_ACCESS cloud). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end | Dependencies resolved from SYMFLUENCE operation catalog."
+}

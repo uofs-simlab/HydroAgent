@@ -1,0 +1,20 @@
+{
+  "config": {
+    "domain_name": "BowRiver_nodl",
+    "experiment_id": "nodl_001",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00"
+  },
+  "steps": [
+    "setup_project",
+    "discretize_domain",
+    "run_model",
+    "postprocess_results"
+  ],
+  "needs_user_input": [],
+  "notes": "Run model + postprocess for domain BowRiver_nodl (experiment nodl_001). User requested no downloads of attributes or forcings (using local data). Extracted pour point, date range, domain_name; hydrological_model defaulted to SUMMA and domain_def defaulted to 'delineate'. Bounding box left null because acquire/download steps were omitted. | Inserted discretize_domain before preprocessing (HRU/GRU shapefiles required). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end"
+}

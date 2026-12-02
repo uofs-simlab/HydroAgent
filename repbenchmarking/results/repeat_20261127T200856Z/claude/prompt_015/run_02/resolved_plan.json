@@ -1,0 +1,33 @@
+{
+  "config": {
+    "domain_name": "SprayLakes",
+    "experiment_id": "spray_run_3",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": "51.05/-115.40",
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2008-03-01 01:00",
+    "experiment_time_end": "2008-03-15 23:00",
+    "extra_config": {
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "cloud"
+    },
+    "data_access": "cloud"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain",
+    "acquire_forcings",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model"
+  ],
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "Extracted domain_name (SprayLakes), experiment_id (spray_run_3), pour_point_coords, and experiment time window. domain_def defaulted to delineate, hydrological_model defaulted to SUMMA. Included create_pour_point and define_domain since delineation with pour point was requested. Run_model included since user requested running the model over a date range; postprocessing and calibration omitted as not requested. | Inserted acquire_attributes before define_domain (DEM/attributes required for delineation). | DATA_ACCESS set to cloud for online attribute/forcing acquisition. | Local DEM missing for SprayLakes; using online acquisition (DATA_ACCESS cloud). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end | Dependencies resolved from SYMFLUENCE operation catalog."
+}

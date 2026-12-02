@@ -1,0 +1,35 @@
+{
+  "config": {
+    "domain_name": "Ghost_lumped",
+    "experiment_id": "ghost_l_01",
+    "pour_point_coords": "51.20/-114.90",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "lumped",
+    "experiment_time_start": "2011-01-01 01:00",
+    "experiment_time_end": "2011-12-31 23:00",
+    "discretization": "GRUs",
+    "extra_config": {
+      "ROUTING_DELINEATION": "lumped",
+      "PARAMETER_REGIONALIZATION": "lumped",
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "cloud"
+    },
+    "data_access": "cloud"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain",
+    "model_agnostic_preprocessing",
+    "build_model_ready_store",
+    "model_specific_preprocessing"
+  ],
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "Lumped-basin SUMMA workflow for Ghost_lumped. Extracted domain_name, experiment_id, pour_point, times, domain_def=lumped, discretization=GRUs, and set ROUTING_DELINEATION and PARAMETER_REGIONALIZATION to 'lumped'. bounding_box_coords required for attribute acquisition. | Missing required inputs: bounding_box_coords. Workflow steps preserved; provide a bounding box before cloud acquisition. | DATA_ACCESS set to cloud for online attribute/forcing acquisition. | Local DEM missing for Ghost_lumped; using online acquisition (DATA_ACCESS cloud). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end"
+}

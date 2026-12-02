@@ -1,0 +1,6 @@
+id: 006
+category: local_reuse
+provider: openai
+model: gpt-5-mini
+
+Use existing local SYMFLUENCE data for domain Bow_at_Banff_semi_distributed with experiment semi_distributed_run_1. Do not download attributes or forcings. Run model-specific preprocessing, run the model, and postprocess results for 2004-01-05 to 2004-01-19.

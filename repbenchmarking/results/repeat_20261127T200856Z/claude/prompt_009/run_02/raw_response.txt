@@ -1,0 +1,36 @@
+===== FALLBACK_CALL =====
+{
+  "id": "msg_011ChU3K5XWepJrR6u989j2x",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\n  \"config\": {\n    \"domain_name\": \"TestBasin\",\n    \"experiment_id\": \"dry_001\",\n    \"hydrological_model\": \"SUMMA\",\n    \"pour_point_coords\": \"50.50/-114.50\",\n    \"bounding_box_coords\": null,\n    \"domain_def\": \"delineate\",\n    \"experiment_time_start\": \"2001-01-01 01:00\",\n    \"experiment_time_end\": \"2001-01-10 23:00\"\n  },\n  \"steps\": [\n    \"validate_config\",\n    \"dry_run\"\n  ],\n  \"needs_user_input\": [],\n  \"notes\": \"User explicitly requested validate_config and a dry run only, with run_model excluded. Extracted domain_name, experiment_id, pour_point_coords, and experiment time window; bounding_box_coords left null since no download steps were requested.\"\n}",
+      "type": "text"
+    }
+  ],
+  "model": "claude-sonnet-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 7333,
+    "output_tokens": 276,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

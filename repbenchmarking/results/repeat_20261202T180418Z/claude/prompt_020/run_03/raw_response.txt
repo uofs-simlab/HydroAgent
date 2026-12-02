@@ -1,0 +1,36 @@
+===== FALLBACK_CALL =====
+{
+  "id": "msg_011ChdM4Qx2FtqLhkL8xzL5x",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\n  \"config\": {\n    \"domain_name\": \"Highwood_elev\",\n    \"experiment_id\": \"hw_elev_1\",\n    \"hydrological_model\": \"SUMMA\",\n    \"pour_point_coords\": \"50.55/-114.40\",\n    \"bounding_box_coords\": null,\n    \"domain_def\": \"delineate\",\n    \"experiment_time_start\": \"2005-05-01 01:00\",\n    \"experiment_time_end\": \"2005-05-31 23:00\",\n    \"discretization\": \"elevation\",\n    \"extra_config\": {\n      \"ELEVATION_BAND_SIZE\": 200\n    }\n  },\n  \"steps\": [\n    \"setup_project\",\n    \"discretize_domain\"\n  ],\n  \"prohibited_steps\": [\n    \"run_model\"\n  ],\n  \"prohibited_config\": {\n    \"routing_model\": []\n  },\n  \"needs_user_input\": [],\n  \"notes\": \"Elevation-distributed SUMMA plan for Highwood_elev. Extracted domain_name, experiment_id, pour_point_coords, discretization (elevation), and ELEVATION_BAND_SIZE 200 into extra_config. Limited steps to setup_project and discretize_domain per request; run_model excluded. bounding_box_coords left null since acquire_attributes/acquire_forcings were not requested.\"\n}",
+      "type": "text"
+    }
+  ],
+  "model": "claude-sonnet-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 7677,
+    "output_tokens": 437,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

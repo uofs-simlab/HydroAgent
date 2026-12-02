@@ -1,0 +1,22 @@
+{
+  "config": {
+    "domain_name": "QuickTest",
+    "experiment_id": "qt_001",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": null,
+    "experiment_time_end": null
+  },
+  "steps": [
+    "validate_config",
+    "setup_project"
+  ],
+  "needs_user_input": [
+    "pour_point_coords",
+    "experiment_time_start",
+    "experiment_time_end"
+  ],
+  "notes": "Domain and experiment ID provided; defaulted hydrological_model to SUMMA and domain_def to delineate. Missing pour_point_coords and experiment time window prevent running domain/model steps, so only validate_config and setup_project are included."
+}

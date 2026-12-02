@@ -1,0 +1,8 @@
+id: 008
+category: specialized
+provider: gemini
+model: gemini-3.6-flash
+
+Create a lumped SUMMA setup for domain Bow_lumped with experiment lumped_001 at pour point 51.35/-116.02. Do not use mizuRoute. Run from 2010-01-01 to 2010-12-31 with lumped routing and parameter regionalization.
+
+Optional UI inputs (use ONLY if non-empty):

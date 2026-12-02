@@ -1,0 +1,23 @@
+{
+  "config": {
+    "domain_name": null,
+    "experiment_id": "exp_001",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": null,
+    "experiment_time_end": null
+  },
+  "steps": [
+    "validate_config",
+    "setup_project"
+  ],
+  "needs_user_input": [
+    "domain_name",
+    "pour_point_coords",
+    "experiment_time_start",
+    "experiment_time_end"
+  ],
+  "notes": "User requested a SUMMA simulation but did not provide required core fields (domain_name, pour_point_coords, experiment time window). Cannot safely proceed to run_model without these. Defaulted hydrological_model to SUMMA and domain_def to delineate per rules; experiment_id defaulted to exp_001. Listed missing required fields in needs_user_input and limited steps to validate_config and setup_project until they are provided."
+}

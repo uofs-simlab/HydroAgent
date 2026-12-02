@@ -1,0 +1,21 @@
+{
+  "config": {
+    "domain_name": "QuickTest",
+    "experiment_id": "qt_001",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": null,
+    "experiment_time_end": null,
+    "extra_config": {
+      "domain_name_confirmed": true
+    }
+  },
+  "steps": [
+    "validate_config",
+    "setup_project"
+  ],
+  "needs_user_input": [],
+  "notes": "Extracted fields: domain_name, experiment_id, hydrological_model | Dependencies resolved from SYMFLUENCE operation catalog."
+}

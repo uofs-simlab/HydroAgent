@@ -1,0 +1,31 @@
+{
+  "config": {
+    "domain_name": "ParadiseValley",
+    "experiment_id": "pv_001",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": null,
+    "bounding_box_coords": "51.76/-116.55/50.95/-115.50",
+    "domain_def": "delineate",
+    "experiment_time_start": "2018-06-01 01:00",
+    "experiment_time_end": "2019-05-31 23:00",
+    "forcing_dataset": "ERA5",
+    "extra_config": {
+      "data_access": "cloud"
+    }
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain",
+    "acquire_forcings",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model"
+  ],
+  "needs_user_input": [
+    "pour_point_coords"
+  ],
+  "notes": "Extracted domain_name ParadiseValley, experiment_id pv_001, SUMMA model, bounding box, ERA5 forcing, and experiment time window 2018-06-01 to 2019-05-31. Cloud-based attribute and forcing acquisition requested, so data_access set to cloud and define_domain/discretize_domain included per rule 34c/46e. pour_point_coords was not provided and is required for create_pour_point/define_domain, so it is flagged in needs_user_input; create_pour_point step omitted until coordinates are supplied."
+}

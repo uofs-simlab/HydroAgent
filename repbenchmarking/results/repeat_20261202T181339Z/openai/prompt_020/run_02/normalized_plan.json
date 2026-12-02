@@ -1,0 +1,32 @@
+{
+  "config": {
+    "domain_name": "Highwood_elev",
+    "experiment_id": "hw_elev_1",
+    "pour_point_coords": "50.55/-114.40",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2005-05-01 01:00",
+    "experiment_time_end": "2005-05-31 23:00",
+    "discretization": "elevation",
+    "extra_config": {
+      "ELEVATION_BAND_SIZE": 200,
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "cloud"
+    },
+    "data_access": "cloud"
+  },
+  "steps": [
+    "setup_project",
+    "acquire_attributes",
+    "discretize_domain"
+  ],
+  "prohibited_steps": [
+    "run_model"
+  ],
+  "prohibited_config": {},
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "Elevation-distributed SUMMA plan for Highwood_elev (hw_elev_1). Extracted pour point, time window (dates converted to times), discretization=elevation, and ELEVATION_BAND_SIZE=200. User requested only setup_project and discretize_domain; run_model was not requested. | DATA_ACCESS set to cloud for online attribute/forcing acquisition. | Local DEM missing for Highwood_elev; using online acquisition (DATA_ACCESS cloud). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end"
+}

@@ -1,0 +1,28 @@
+{
+  "provider": "openai",
+  "requested_model": "gpt-5-mini",
+  "response_model": null,
+  "sdk_version": "1.109.1",
+  "repeat_index": 3,
+  "repeats": 3,
+  "prompt_id": "007",
+  "temperature": null,
+  "sampling": {
+    "reasoning_effort": "low"
+  },
+  "structured_output": {
+    "first_attempt": "json_schema",
+    "schema_name": "symfluence_run_plan",
+    "fallback": "A second call without json_schema asks for one JSON object when the first response does not parse."
+  },
+  "max_output_tokens": 2500,
+  "prompt_sha256": "562aaa3ce74fe2c9baeffe31cb6f6310e335938fda831f0e3d70268cc4fa1d76",
+  "reference_sha256": "b110aeecb5e3d97019a1b88f8dc1d3258aad835af685fde14c6a9aa5cbb23e79",
+  "planner_prompt_sha256": "1b313a9a79f40d0206edf7710dcff6497a74e6285812db8c209b14d9225a2e9a",
+  "attempts": [],
+  "fallback_used": false,
+  "completed": false,
+  "error": "Error code: 401 - {'error': {'code': 'invalid_api_key', 'message': 'Incorrect API key provided: /Users/h**********************************************ocal. You can find your API key at https://platform.openai.com/account/api-keys.', 'param': None, 'type': 'invalid_request_error'}}",
+  "exact_plan_match": null,
+  "final_score": null
+}

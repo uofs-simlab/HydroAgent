@@ -1,0 +1,8 @@
+id: 007
+category: calibration
+provider: gemini
+model: gemini-3.6-flash
+
+Calibrate SUMMA for domain BowRiver_cal with experiment cal_001. Pour point 51.35/-116.02. Calibration period 2004-01-05 to 2004-01-19, evaluation period 2004-01-20 to 2004-01-31. Use DE algorithm, KGE metric, 50 iterations, and include calibrate_model in the workflow.
+
+Optional UI inputs (use ONLY if non-empty):

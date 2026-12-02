@@ -1,0 +1,6 @@
+id: 011
+category: complete_workflow
+provider: openai
+model: gpt-5-mini
+
+Create a SUMMA plan with domain_name=ElbowRiver_v2, experiment_id=exp_elbow_01, pour point 50.95/-114.55, and experiment window 2015-01-01 to 2015-12-31. Include setup_project, acquire_attributes, define_domain, and run_model.

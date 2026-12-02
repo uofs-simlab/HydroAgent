@@ -1,0 +1,32 @@
+{
+  "config": {
+    "domain_name": "MoraineLake",
+    "experiment_id": "ml_full_01",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": "51.33/-116.18",
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2016-01-01 01:00",
+    "experiment_time_end": "2016-01-31 23:00"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "acquire_attributes",
+    "define_domain",
+    "acquire_forcings",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model",
+    "postprocess_results"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {
+    "routing_model": []
+  },
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "Workflow for MoraineLake domain with explicit user-specified step order including acquire_attributes and acquire_forcings, which requires bounding_box_coords; not provided by user, so flagged in needs_user_input. Pour point, domain name, experiment id, and time window extracted directly from request. domain_def defaulted to delineate since acquire_attributes/define_domain are requested without explicit domain_def type."
+}

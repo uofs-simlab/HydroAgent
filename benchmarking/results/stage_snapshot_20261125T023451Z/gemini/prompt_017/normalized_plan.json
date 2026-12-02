@@ -1,0 +1,28 @@
+{
+  "config": {
+    "domain_name": "Bow_at_Banff_lumped",
+    "experiment_id": "lumped_local_1",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "lumped",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "discretization": "GRUs",
+    "extra_config": {
+      "ROUTING_DELINEATION": "lumped",
+      "PARAMETER_REGIONALIZATION": "lumped",
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "LOCAL"
+    },
+    "data_access": "local"
+  },
+  "steps": [
+    "model_specific_preprocessing",
+    "postprocess_results"
+  ],
+  "needs_user_input": [
+    "pour_point_coords"
+  ],
+  "notes": "Workflow set up for local domain Bow_at_Banff_lumped with experiment lumped_local_1. Includes model_specific_preprocessing and postprocess_results without data acquisition or model execution. pour_point_coords is missing. | Missing pour_point_coords. Workflow steps preserved for local-data reuse. | Extracted fields: domain_name, experiment_id, hydrological_model, experiment_time_start, experiment_time_end"
+}

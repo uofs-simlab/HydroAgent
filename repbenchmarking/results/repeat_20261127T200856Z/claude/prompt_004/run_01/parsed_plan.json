@@ -1,0 +1,24 @@
+{
+  "config": {
+    "domain_name": "BOWRiver3",
+    "experiment_id": "semi_distributed_run_1",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "define_domain",
+    "discretize_domain",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model"
+  ],
+  "needs_user_input": [],
+  "notes": "Extracted domain_name (BOWRiver3), experiment_id (semi_distributed_run_1), pour_point_coords, and time window from the request. Defaulted hydrological_model to SUMMA and domain_def to delineate since not specified. Included create_pour_point and define_domain since delineation was requested with pour point coordinates. bounding_box_coords left null since no acquire_attributes/acquire_forcings cloud download was requested. Included run_model since the user asked to run the model over a specific date range."
+}

@@ -1,0 +1,65 @@
+{
+  "provider": "gemini",
+  "requested_model": "gemini-3.6-flash",
+  "response_model": null,
+  "sdk_version": "2.10.0",
+  "repeat_index": 1,
+  "repeats": 3,
+  "prompt_id": "025",
+  "temperature": null,
+  "sampling": {
+    "thinking_level": "medium"
+  },
+  "structured_output": {
+    "first_attempt": "response_mime_type application/json plus response_json_schema",
+    "fallback": "A second call keeps application/json and drops response_json_schema. A short budget is retried at 8192 tokens."
+  },
+  "max_output_tokens": 8192,
+  "prompt_sha256": "562aaa3ce74fe2c9baeffe31cb6f6310e335938fda831f0e3d70268cc4fa1d76",
+  "reference_sha256": "f5bbb34753369d7bc660f3b2d2efc8f2f4b46c691aaab90be11a275b3efa204f",
+  "planner_prompt_sha256": "88b199d956038184b5b432b83689bddf63c449be84c0222a94385469b3e17d43",
+  "attempts": [
+    "SCHEMA_CALL"
+  ],
+  "fallback_used": false,
+  "completed": true,
+  "error": null,
+  "exact_plan_match": false,
+  "final_score": {
+    "prompt_id": "025",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "scored_plan": "normalized",
+    "schema_validity": true,
+    "configuration_accuracy": 1.0,
+    "step_precision": 1.0,
+    "step_recall": 1.0,
+    "step_order_validity": true,
+    "missing_input_detection": false,
+    "constraint_compliance": true,
+    "data_access_intent": true,
+    "exact_plan_match": false,
+    "parsed_plan": {
+      "schema_validity": true,
+      "configuration_accuracy": 1.0,
+      "step_precision": 1.0,
+      "step_recall": 1.0,
+      "step_order_validity": true,
+      "missing_input_detection": false,
+      "constraint_compliance": true,
+      "data_access_intent": true,
+      "exact_plan_match": false
+    },
+    "resolved_plan": {
+      "schema_validity": true,
+      "configuration_accuracy": 1.0,
+      "step_precision": 1.0,
+      "step_recall": 1.0,
+      "step_order_validity": true,
+      "missing_input_detection": false,
+      "constraint_compliance": true,
+      "data_access_intent": true,
+      "exact_plan_match": false
+    }
+  }
+}

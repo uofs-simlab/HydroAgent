@@ -1,0 +1,37 @@
+{
+  "config": {
+    "domain_name": "SmokeTest",
+    "experiment_id": "smoke_01",
+    "pour_point_coords": "49.00/-114.00",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2001-01-01 01:00",
+    "experiment_time_end": "2001-01-03 23:00",
+    "spinup_period": null,
+    "calibration_period": null,
+    "evaluation_period": null,
+    "forcing_dataset": null,
+    "discretization": null,
+    "routing_model": null,
+    "DOWNLOAD_SNOTEL": null,
+    "SNOTEL_STATION": null,
+    "observations_path": null,
+    "optimization_target": null,
+    "optimization_metric": null,
+    "calibration_timestep": null,
+    "iterative_optimization_algorithm": null,
+    "iterations": null,
+    "POPULATION_SIZE": null,
+    "params_to_calibrate": null,
+    "NUM_PROCESSES": null,
+    "MPI_PROCESSES": null,
+    "extra_config": null
+  },
+  "steps": [
+    "validate_config",
+    "dry_run"
+  ],
+  "needs_user_input": [],
+  "notes": "Minimal smoke test: validate_config + dry_run for domain SmokeTest (experiment smoke_01). Extracted pour point and time window; hydrological_model defaulted to SUMMA and domain_def defaulted to delineate. Bounding box not required for this dry run and left null."
+}

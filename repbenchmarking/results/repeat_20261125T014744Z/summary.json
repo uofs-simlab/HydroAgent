@@ -1,0 +1,203 @@
+{
+  "providers": {
+    "openai": {
+      "n_prompts": 25,
+      "n_repeats": 3,
+      "n_completed_calls": 75,
+      "n_failed_calls": 0,
+      "exact_match_rate_by_repeat": [
+        0.24,
+        0.24,
+        0.16
+      ],
+      "exact_match_rate_mean": 0.21333333333333335,
+      "exact_match_rate_std": 0.04618802153517005,
+      "n_prompts_that_varied": 3,
+      "per_prompt": [
+        {
+          "prompt_id": "001",
+          "matches": 3,
+          "n": 3,
+          "rate": 1.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "002",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "003",
+          "matches": 2,
+          "n": 3,
+          "rate": 0.6666666666666666,
+          "varied": true
+        },
+        {
+          "prompt_id": "004",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "005",
+          "matches": 3,
+          "n": 3,
+          "rate": 1.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "006",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "007",
+          "matches": 1,
+          "n": 3,
+          "rate": 0.3333333333333333,
+          "varied": true
+        },
+        {
+          "prompt_id": "008",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "009",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "010",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "011",
+          "matches": 3,
+          "n": 3,
+          "rate": 1.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "012",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "013",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "014",
+          "matches": 1,
+          "n": 3,
+          "rate": 0.3333333333333333,
+          "varied": true
+        },
+        {
+          "prompt_id": "015",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "016",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "017",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "018",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "019",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "020",
+          "matches": 3,
+          "n": 3,
+          "rate": 1.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "021",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "022",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "023",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "024",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        },
+        {
+          "prompt_id": "025",
+          "matches": 0,
+          "n": 3,
+          "rate": 0.0,
+          "varied": false
+        }
+      ]
+    }
+  },
+  "provider_differences": [],
+  "caution": "Three replicates describe stability for these prompts, models, and author-written references. They do not estimate a general provider ranking.",
+  "identification": "Repeated-trial evaluation of the same prompts, providers, and reference specifications. Each prompt is called more than once. This is not the original one-call provider table.",
+  "run_dir": "/Users/hivagheisari/Desktop/secondHydro/HydroAgent/repbenchmarking/results/repeat_20261125T014744Z",
+  "repeats": 3,
+  "models": {
+    "openai": "gpt-5-mini"
+  }
+}

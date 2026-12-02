@@ -1,0 +1,24 @@
+{
+  "config": {
+    "domain_name": "CloudOnly_Basin",
+    "experiment_id": "co_001",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": null,
+    "bounding_box_coords": "52.10/-116.20/51.40/-115.10",
+    "domain_def": "delineate",
+    "experiment_time_start": "2017-01-01 01:00",
+    "experiment_time_end": "2017-06-30 23:00"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain",
+    "acquire_forcings"
+  ],
+  "needs_user_input": [
+    "pour_point_coords"
+  ],
+  "notes": "Cloud-based attribute and forcing acquisition for CloudOnly_Basin over 2017-01-01 to 2017-06-30. Bounding box extracted. Domain_def defaulted to delineate, which requires pour_point_coords, so this is flagged in needs_user_input and create_pour_point/define_domain preconditions are not fully satisfiable yet. User explicitly excluded run_model and calibrate_model."
+}

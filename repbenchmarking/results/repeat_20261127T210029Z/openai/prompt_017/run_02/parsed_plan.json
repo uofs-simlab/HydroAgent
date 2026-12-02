@@ -1,0 +1,42 @@
+{
+  "config": {
+    "domain_name": "Bow_at_Banff_lumped",
+    "experiment_id": "lumped_local_1",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "lumped",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "spinup_period": null,
+    "calibration_period": null,
+    "evaluation_period": null,
+    "forcing_dataset": null,
+    "discretization": "GRUs",
+    "routing_model": null,
+    "DOWNLOAD_SNOTEL": null,
+    "SNOTEL_STATION": null,
+    "observations_path": null,
+    "optimization_target": null,
+    "optimization_metric": null,
+    "calibration_timestep": null,
+    "iterative_optimization_algorithm": null,
+    "iterations": null,
+    "POPULATION_SIZE": null,
+    "params_to_calibrate": null,
+    "NUM_PROCESSES": null,
+    "MPI_PROCESSES": null,
+    "extra_config": {
+      "ROUTING_DELINEATION": "lumped",
+      "PARAMETER_REGIONALIZATION": "lumped"
+    }
+  },
+  "steps": [
+    "model_specific_preprocessing",
+    "postprocess_results"
+  ],
+  "needs_user_input": [
+    "pour_point_coords"
+  ],
+  "notes": "Re-use local SYMFLUENCE data for domain Bow_at_Banff_lumped. Preserved domain and experiment IDs; set time window 2004-01-05 to 2004-01-19. Omitted acquire_attributes and acquire_forcings per request, omitted run_model. Set discretization to GRUs and added ROUTING_DELINEATION and PARAMETER_REGIONALIZATION=lumped in extra_config. pour_point_coords is required from the user."
+}

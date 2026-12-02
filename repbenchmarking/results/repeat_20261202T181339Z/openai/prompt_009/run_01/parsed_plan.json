@@ -1,0 +1,42 @@
+{
+  "config": {
+    "domain_name": "TestBasin",
+    "experiment_id": "dry_001",
+    "pour_point_coords": "50.50/-114.50",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2001-01-01 01:00",
+    "experiment_time_end": "2001-01-10 23:00",
+    "spinup_period": null,
+    "calibration_period": null,
+    "evaluation_period": null,
+    "forcing_dataset": null,
+    "discretization": null,
+    "routing_model": null,
+    "DOWNLOAD_SNOTEL": null,
+    "SNOTEL_STATION": null,
+    "observations_path": null,
+    "optimization_target": null,
+    "optimization_metric": null,
+    "calibration_timestep": null,
+    "iterative_optimization_algorithm": null,
+    "iterations": null,
+    "POPULATION_SIZE": null,
+    "params_to_calibrate": null,
+    "NUM_PROCESSES": null,
+    "MPI_PROCESSES": null,
+    "extra_config": null
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "dry_run"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {
+    "routing_model": []
+  },
+  "needs_user_input": [],
+  "notes": "Validate and perform a dry-run setup for TestBasin (dry_001). Extracted domain_name, pour_point, SUMMA model (default), domain_def defaulted to delineate, and experiment time window (dates converted to times). The user requested not to run the model."
+}

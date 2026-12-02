@@ -1,0 +1,27 @@
+{
+  "config": {
+    "domain_name": "Bow_at_Banff_lumped",
+    "experiment_id": "lumped_local_1",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "domain_def": "lumped",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "discretization": "GRUs",
+    "extra_config": {
+      "ROUTING_DELINEATION": "lumped",
+      "PARAMETER_REGIONALIZATION": "lumped"
+    }
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "model_specific_preprocessing",
+    "postprocess_results"
+  ],
+  "needs_user_input": [
+    "pour_point_coords"
+  ],
+  "notes": "Reusing existing local SYMFLUENCE data for Bow_at_Banff_lumped; omitted acquire_attributes, acquire_forcings, define_domain, and discretize_domain per rules 46d/56. Lumped domain_def maps to GRUs discretization with lumped routing/parameter regionalization in extra_config per rule 46f. run_model excluded as explicitly requested. pour_point_coords not provided, flagged for user input."
+}

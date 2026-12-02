@@ -1,0 +1,29 @@
+{
+  "config": {
+    "domain_name": "Kananaskis_cal",
+    "experiment_id": "kan_cal_02",
+    "pour_point_coords": "51.00/-115.10",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2012-01-01 01:00",
+    "experiment_time_end": "2012-12-31 23:00",
+    "calibration_period": "2012-01-01, 2012-12-31",
+    "evaluation_period": "2013-01-01, 2013-06-30",
+    "optimization_metric": "KGE",
+    "iterative_optimization_algorithm": "DE",
+    "iterations": 25,
+    "extra_config": {
+      "domain_name_confirmed": true
+    }
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "calibrate_model"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {},
+  "needs_user_input": [],
+  "notes": "Configured model calibration for domain Kananaskis_cal using DE algorithm with 25 iterations and KGE metric. | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end"
+}

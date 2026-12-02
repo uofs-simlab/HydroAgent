@@ -1,0 +1,35 @@
+{
+  "config": {
+    "domain_name": "ParadiseValley",
+    "experiment_id": "pv_001",
+    "pour_point_coords": null,
+    "bounding_box_coords": "51.76/-116.55/50.95/-115.50",
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2018-06-01 01:00",
+    "experiment_time_end": "2019-05-31 23:00",
+    "forcing_dataset": "ERA5",
+    "extra_config": {
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "cloud"
+    },
+    "data_access": "cloud"
+  },
+  "steps": [
+    "setup_project",
+    "create_pour_point",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain",
+    "acquire_forcings",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {},
+  "needs_user_input": [
+    "pour_point_coords"
+  ],
+  "notes": "Missing required inputs: pour_point_coords. The requested workflow steps are kept until those values are provided. | Inserted create_pour_point before define_domain (pour-point shapefile required for delineation). | DATA_ACCESS set to cloud for online attribute/forcing acquisition. | Local DEM missing for ParadiseValley; using online acquisition (DATA_ACCESS cloud). | Extracted fields: domain_name, experiment_id, hydrological_model, bounding_box_coords, experiment_time_start, experiment_time_end"
+}

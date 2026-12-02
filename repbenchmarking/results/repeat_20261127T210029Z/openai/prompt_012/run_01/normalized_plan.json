@@ -1,0 +1,40 @@
+{
+  "config": {
+    "domain_name": "CascadeCreek",
+    "experiment_id": "cc_2021",
+    "pour_point_coords": "51.10/-115.20",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "subset",
+    "experiment_time_start": "2021-06-01 01:00",
+    "experiment_time_end": "2022-05-31 23:00",
+    "forcing_dataset": "ERA5",
+    "discretization": "GRUs",
+    "extra_config": {
+      "DELINEATION_METHOD": "stream_threshold",
+      "STREAM_THRESHOLD": 5000,
+      "MIN_HRU_SIZE": 0,
+      "MIN_GRU_SIZE": 0,
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "cloud"
+    },
+    "data_access": "cloud"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain",
+    "model_agnostic_preprocessing",
+    "build_model_ready_store",
+    "model_specific_preprocessing",
+    "run_model",
+    "postprocess_results"
+  ],
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "Semi-distributed SUMMA run for domain CascadeCreek (experiment cc_2021). Extracted pour point, ERA5 forcing, GRUs discretization, and time window. Included semi-distributed default delineation extra_config. bounding_box_coords is required because acquire_attributes is included. | Missing required inputs: bounding_box_coords. Workflow steps preserved; provide a bounding box before cloud acquisition. | DATA_ACCESS set to cloud for online attribute/forcing acquisition. | Local DEM missing for CascadeCreek; using online acquisition (DATA_ACCESS cloud). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end"
+}

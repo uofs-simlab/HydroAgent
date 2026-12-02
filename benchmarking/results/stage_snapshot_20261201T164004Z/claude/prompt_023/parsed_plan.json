@@ -1,0 +1,27 @@
+{
+  "config": {
+    "domain_name": null,
+    "experiment_id": "banff_try_1",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2010-01-01 01:00",
+    "experiment_time_end": "2011-12-31 23:00",
+    "forcing_dataset": "ERA5"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "run_model"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {
+    "routing_model": []
+  },
+  "needs_user_input": [
+    "domain_name",
+    "pour_point_coords"
+  ],
+  "notes": "Request to run SUMMA for Banff with ERA5 forcing and experiment_id banff_try_1 over 2010-2011. domain_name and pour_point_coords were not explicitly provided (river name alone cannot be used to infer domain_name), so these are flagged for user input. bounding_box_coords not required since no acquire_attributes/acquire_forcings step requested."
+}

@@ -1,0 +1,32 @@
+{
+  "config": {
+    "domain_name": "BOWRiver3",
+    "experiment_id": "semi_distributed_run_1",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "extra_config": {
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "cloud"
+    },
+    "data_access": "cloud"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain",
+    "run_model"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {},
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "Set up domain BOWRiver3 with experiment semi_distributed_run_1 and pour point 51.35/-116.02, delineating the domain and running SUMMA from 2004-01-05 to 2004-01-19. No bounding box was provided since no acquire_attributes/acquire_forcings steps were requested; default model SUMMA and domain_def delineate applied. | Inserted acquire_attributes before define_domain (DEM/attributes required for delineation). | DATA_ACCESS set to cloud for online attribute/forcing acquisition. | Local DEM missing for BOWRiver3; using online acquisition (DATA_ACCESS cloud). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end"
+}

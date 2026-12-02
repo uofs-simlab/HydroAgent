@@ -1,0 +1,33 @@
+{
+  "config": {
+    "domain_name": "US_TestBasin",
+    "experiment_id": "us_001",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": "40.01/-105.27",
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2014-10-01 01:00",
+    "experiment_time_end": "2015-09-30 23:00",
+    "extra_config": {
+      "STREAMFLOW_DATA_PROVIDER": "USGS"
+    }
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "define_domain",
+    "discretize_domain",
+    "process_observed_data",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model",
+    "postprocess_results"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {
+    "routing_model": []
+  },
+  "needs_user_input": [],
+  "notes": "SUMMA workflow for US_TestBasin with pour point 40.01/-105.27, experiment us_001, run window 2014-10-01 to 2015-09-30. Streamflow provider USGS preserved in extra_config. Delineation requested via create_pour_point and define_domain since pour point was provided; bounding_box_coords left null as no acquire_attributes/acquire_forcings step was explicitly requested beyond standard preprocessing flow, though domain delineation will proceed using pour point. Steps include setup, full preprocessing, model run, and postprocessing per request."
+}

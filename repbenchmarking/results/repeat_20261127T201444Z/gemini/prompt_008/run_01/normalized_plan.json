@@ -1,0 +1,26 @@
+{
+  "config": {
+    "domain_name": "Bow_lumped",
+    "experiment_id": "lumped_001",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "lumped",
+    "experiment_time_start": "2010-01-01 01:00",
+    "experiment_time_end": "2010-12-31 23:00",
+    "discretization": "GRUs",
+    "extra_config": {
+      "ROUTING_DELINEATION": "lumped",
+      "PARAMETER_REGIONALIZATION": "lumped",
+      "domain_name_confirmed": true
+    }
+  },
+  "steps": [
+    "setup_project",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model"
+  ],
+  "needs_user_input": [],
+  "notes": "Created lumped SUMMA workflow plan without mizuRoute routing model. | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end"
+}

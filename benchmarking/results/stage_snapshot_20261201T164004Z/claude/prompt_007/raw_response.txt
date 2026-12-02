@@ -1,0 +1,36 @@
+===== FALLBACK_CALL =====
+{
+  "id": "msg_011ChbLX7Zszu9K8tUU84Y5H",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\n  \"config\": {\n    \"domain_name\": \"BowRiver_cal\",\n    \"experiment_id\": \"cal_001\",\n    \"hydrological_model\": \"SUMMA\",\n    \"pour_point_coords\": \"51.35/-116.02\",\n    \"bounding_box_coords\": null,\n    \"domain_def\": \"delineate\",\n    \"experiment_time_start\": null,\n    \"experiment_time_end\": null,\n    \"calibration_period\": \"2004-01-05, 2004-01-19\",\n    \"evaluation_period\": \"2004-01-20, 2004-01-31\",\n    \"optimization_metric\": \"KGE\",\n    \"iterative_optimization_algorithm\": \"DE\",\n    \"iterations\": 50\n  },\n  \"steps\": [\n    \"validate_config\",\n    \"setup_project\",\n    \"create_pour_point\",\n    \"acquire_attributes\",\n    \"define_domain\",\n    \"discretize_domain\",\n    \"process_observed_data\",\n    \"acquire_forcings\",\n    \"model_agnostic_preprocessing\",\n    \"model_specific_preprocessing\",\n    \"run_model\",\n    \"calibrate_model\"\n  ],\n  \"prohibited_steps\": [],\n  \"prohibited_config\": {\n    \"routing_model\": []\n  },\n  \"needs_user_input\": [\n    \"experiment_time_start\",\n    \"experiment_time_end\",\n    \"bounding_box_coords\"\n  ],\n  \"notes\": \"Calibration workflow for SUMMA domain BowRiver_cal. Extracted pour point, calibration/evaluation periods, DE algorithm, KGE metric, and 50 iterations. experiment_time_start/end and bounding_box_coords were not provided; bounding_box_coords is required since acquire_attributes/acquire_forcings are included.\"\n}",
+      "type": "text"
+    }
+  ],
+  "model": "claude-sonnet-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 7696,
+    "output_tokens": 575,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

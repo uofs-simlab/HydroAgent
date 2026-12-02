@@ -1,0 +1,41 @@
+{
+  "config": {
+    "domain_name": "BowRiver_cal",
+    "experiment_id": "cal_001",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "calibration_period": "2004-01-05, 2004-01-19",
+    "evaluation_period": "2004-01-20, 2004-01-31",
+    "iterative_optimization_algorithm": "DE",
+    "optimization_metric": "KGE",
+    "iterations": 50,
+    "extra_config": {
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "cloud"
+    },
+    "data_access": "cloud"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain",
+    "acquire_forcings",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model",
+    "calibrate_model"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {},
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "Calibration workflow for BowRiver_cal using SUMMA. Extracted pour point, calibration/evaluation periods, DE algorithm, KGE metric, and 50 iterations. experiment_time_start and experiment_time_end were not provided and are required; domain_def defaulted to delineate since pour_point_coords was given, so create_pour_point, define_domain, and discretize_domain were included ahead of calibrate_model. | Inserted acquire_attributes before define_domain (DEM/attributes required for delineation). | DATA_ACCESS set to cloud for online attribute/forcing acquisition. | Local DEM missing for BowRiver_cal; using online acquisition (DATA_ACCESS cloud). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end | Dependencies resolved from SYMFLUENCE operation catalog."
+}

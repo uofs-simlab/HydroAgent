@@ -1,0 +1,36 @@
+===== FALLBACK_CALL =====
+{
+  "id": "msg_011ChdM3QJJVBwQrcUqvoA3m",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\n  \"config\": {\n    \"domain_name\": \"Ghost_lumped\",\n    \"experiment_id\": \"ghost_l_01\",\n    \"hydrological_model\": \"SUMMA\",\n    \"pour_point_coords\": \"51.20/-114.90\",\n    \"bounding_box_coords\": null,\n    \"domain_def\": \"lumped\",\n    \"experiment_time_start\": \"2011-01-01 01:00\",\n    \"experiment_time_end\": \"2011-12-31 23:00\",\n    \"discretization\": \"GRUs\",\n    \"extra_config\": {\n      \"ROUTING_DELINEATION\": \"lumped\",\n      \"PARAMETER_REGIONALIZATION\": \"lumped\"\n    }\n  },\n  \"steps\": [\n    \"validate_config\",\n    \"setup_project\",\n    \"create_pour_point\",\n    \"define_domain\",\n    \"discretize_domain\",\n    \"model_agnostic_preprocessing\",\n    \"model_specific_preprocessing\",\n    \"run_model\"\n  ],\n  \"prohibited_steps\": [],\n  \"prohibited_config\": {\n    \"routing_model\": [\"mizuRoute\"]\n  },\n  \"needs_user_input\": [],\n  \"notes\": \"Lumped basin SUMMA workflow for Ghost_lumped using pour point only (no bounding box needed for lumped delineation). discretization set to GRUs per rule 46f since 'lumped' describes routing/parameter regionalization, not DOMAIN_DISCRETIZATION. routing_model omitted and mizuRoute explicitly prohibited since the user said not to use it. ROUTING_DELINEATION and PARAMETER_REGIONALIZATION set to lumped in extra_config. Time window set from provided dates with default times.\"\n}",
+      "type": "text"
+    }
+  ],
+  "model": "claude-sonnet-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 7675,
+    "output_tokens": 569,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

@@ -1,0 +1,31 @@
+{
+  "config": {
+    "domain_name": "Bow_at_Banff_semi_distributed",
+    "experiment_id": "semi_distributed_run_1",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "discretization": "GRUs",
+    "extra_config": {
+      "domain_name_confirmed": true
+    }
+  },
+  "steps": [
+    "discretize_domain",
+    "model_specific_preprocessing",
+    "run_model",
+    "postprocess_results"
+  ],
+  "prohibited_steps": [
+    "acquire_attributes",
+    "acquire_forcings"
+  ],
+  "prohibited_config": {},
+  "needs_user_input": [
+    "pour_point_coords"
+  ],
+  "notes": "Missing required inputs: pour_point_coords. The requested workflow steps are kept until those values are provided. | Inserted discretize_domain before preprocessing (HRU/GRU shapefiles required). | Extracted fields: domain_name, experiment_id, hydrological_model, experiment_time_start, experiment_time_end"
+}

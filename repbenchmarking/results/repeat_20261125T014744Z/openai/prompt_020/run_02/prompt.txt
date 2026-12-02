@@ -1,0 +1,6 @@
+id: 020
+category: specialized
+provider: openai
+model: gpt-5-mini
+
+Create an elevation-distributed SUMMA plan for domain Highwood_elev experiment hw_elev_1. Pour point 50.55/-114.40, discretization elevation, elevation band size 200 m, from 2005-05-01 to 2005-05-31. Setup and discretize_domain only; do not run the model.

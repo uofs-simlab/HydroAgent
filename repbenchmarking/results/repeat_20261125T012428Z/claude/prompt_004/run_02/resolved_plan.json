@@ -1,0 +1,35 @@
+{
+  "config": {
+    "domain_name": "BOWRiver3",
+    "experiment_id": "semi_distributed_run_1",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "extra_config": {
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "cloud"
+    },
+    "data_access": "cloud"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain",
+    "process_observed_data",
+    "acquire_forcings",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model",
+    "postprocess_results"
+  ],
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "Standard hydrology workflow for BOWRiver3 using SUMMA (default model). Extracted domain_name, experiment_id, pour_point_coords, and experiment time window. Domain_def defaulted to delineate, requiring create_pour_point before define_domain. bounding_box_coords left null since acquire_attributes/acquire_forcings use cloud data_access by default but no explicit bbox was provided by user; added to config as null per rules, though needed for those cloud steps - user should supply bounding_box_coords if cloud download requires it. | Missing required inputs: bounding_box_coords. Workflow steps preserved; provide a bounding box before cloud acquisition. | DATA_ACCESS set to cloud for online attribute/forcing acquisition. | Local DEM missing for BOWRiver3; using online acquisition (DATA_ACCESS cloud). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end | Dependencies resolved from SYMFLUENCE operation catalog."
+}

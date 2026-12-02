@@ -1,0 +1,29 @@
+{
+  "config": {
+    "domain_name": "ElbowRiver_v2",
+    "experiment_id": "exp_elbow_01",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": "50.95/-114.55",
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2015-01-01 01:00",
+    "experiment_time_end": "2015-12-31 23:00",
+    "extra_config": {
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "cloud"
+    },
+    "data_access": "cloud"
+  },
+  "steps": [
+    "setup_project",
+    "create_pour_point",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain",
+    "run_model"
+  ],
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "SUMMA plan for ElbowRiver_v2 with delineated domain. Core fields (domain_name, experiment_id, pour_point_coords, experiment window) extracted. acquire_attributes requires bounding_box_coords, which was not provided, so it is flagged in needs_user_input. create_pour_point added before define_domain since domain_def is delineate with pour point provided. | Missing required inputs: bounding_box_coords. Workflow steps preserved; provide a bounding box before cloud acquisition. | DATA_ACCESS set to cloud for online attribute/forcing acquisition. | Local DEM missing for ElbowRiver_v2; using online acquisition (DATA_ACCESS cloud). | Inserted discretize_domain before preprocessing (HRU/GRU shapefiles required). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end"
+}

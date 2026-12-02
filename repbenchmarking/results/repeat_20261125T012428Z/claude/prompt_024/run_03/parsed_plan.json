@@ -1,0 +1,18 @@
+{
+  "config": {
+    "domain_name": "BowRiver_nodl",
+    "experiment_id": "nodl_001",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00"
+  },
+  "steps": [
+    "run_model",
+    "postprocess_results"
+  ],
+  "needs_user_input": [],
+  "notes": "User requested not to download attributes or forcings, so acquire_attributes, define_domain, discretize_domain, and acquire_forcings were omitted, leaving bounding_box_coords null. Extracted domain_name, experiment_id, pour_point_coords, and experiment time window. Only run_model and postprocess_results included per request."
+}

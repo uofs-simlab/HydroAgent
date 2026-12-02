@@ -1,0 +1,23 @@
+{
+  "config": {
+    "domain_name": "QuickTest",
+    "experiment_id": "qt_001",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": null,
+    "experiment_time_end": null
+  },
+  "steps": [],
+  "prohibited_steps": [],
+  "prohibited_config": {
+    "routing_model": []
+  },
+  "needs_user_input": [
+    "pour_point_coords",
+    "experiment_time_start",
+    "experiment_time_end"
+  ],
+  "notes": "Extracted domain_name (QuickTest), experiment_id (qt_001), and hydrological_model (SUMMA). Missing pour_point_coords and experiment time window prevent building a concrete workflow; these are listed in needs_user_input. No workflow steps were added until required fields are supplied."
+}

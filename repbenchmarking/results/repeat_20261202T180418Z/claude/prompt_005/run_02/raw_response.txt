@@ -1,0 +1,36 @@
+===== FALLBACK_CALL =====
+{
+  "id": "msg_011ChdLo56zudmXS8eYgZCMV",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\n  \"config\": {\n    \"domain_name\": \"ParadiseValley\",\n    \"experiment_id\": \"pv_001\",\n    \"hydrological_model\": \"SUMMA\",\n    \"pour_point_coords\": null,\n    \"bounding_box_coords\": \"51.76/-116.55/50.95/-115.50\",\n    \"domain_def\": \"delineate\",\n    \"experiment_time_start\": \"2018-06-01 01:00\",\n    \"experiment_time_end\": \"2019-05-31 23:00\",\n    \"forcing_dataset\": \"ERA5\",\n    \"extra_config\": {\n      \"DATA_ACCESS\": \"cloud\"\n    }\n  },\n  \"steps\": [\n    \"validate_config\",\n    \"setup_project\",\n    \"acquire_attributes\",\n    \"define_domain\",\n    \"discretize_domain\",\n    \"acquire_forcings\",\n    \"model_agnostic_preprocessing\",\n    \"model_specific_preprocessing\",\n    \"run_model\"\n  ],\n  \"prohibited_steps\": [],\n  \"prohibited_config\": {\n    \"routing_model\": []\n  },\n  \"needs_user_input\": [\n    \"pour_point_coords\"\n  ],\n  \"notes\": \"Built from-scratch cloud SUMMA workflow for ParadiseValley domain with ERA5 forcings over the given bounding box. Included acquire_attributes, define_domain, discretize_domain, acquire_forcings, preprocessing, and run_model since the user requested a full pipeline from attribute/forcing download through model run. pour_point_coords was not provided and is required for define_domain delineation, so it is flagged in needs_user_input; domain_def defaulted to delineate per rules.\"\n}",
+      "type": "text"
+    }
+  ],
+  "model": "claude-sonnet-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 7671,
+    "output_tokens": 548,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

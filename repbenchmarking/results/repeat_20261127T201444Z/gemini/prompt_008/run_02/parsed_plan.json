@@ -1,0 +1,42 @@
+{
+  "config": {
+    "domain_name": "Bow_lumped",
+    "experiment_id": "lumped_001",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "lumped",
+    "experiment_time_start": "2010-01-01 01:00",
+    "experiment_time_end": "2010-12-31 23:00",
+    "spinup_period": null,
+    "calibration_period": null,
+    "evaluation_period": null,
+    "forcing_dataset": null,
+    "discretization": "GRUs",
+    "routing_model": null,
+    "DOWNLOAD_SNOTEL": null,
+    "SNOTEL_STATION": null,
+    "observations_path": null,
+    "optimization_target": null,
+    "optimization_metric": null,
+    "calibration_timestep": null,
+    "iterative_optimization_algorithm": null,
+    "iterations": null,
+    "POPULATION_SIZE": null,
+    "params_to_calibrate": null,
+    "NUM_PROCESSES": null,
+    "MPI_PROCESSES": null,
+    "extra_config": {}
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "define_domain",
+    "discretize_domain",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model"
+  ],
+  "needs_user_input": [],
+  "notes": "Configured lumped SUMMA setup for domain Bow_lumped with GRUs discretization, lumped routing, and parameter regionalization."
+}

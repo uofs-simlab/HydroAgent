@@ -1,0 +1,8 @@
+id: 022
+category: complete_workflow
+provider: claude
+model: claude-sonnet-5
+
+SUMMA workflow for domain US_TestBasin experiment us_001 at pour point 40.01/-105.27. Streamflow data provider USGS. Run from 2014-10-01 to 2015-09-30. Include setup, model run, and postprocessing.
+
+Optional UI inputs (use ONLY if non-empty):

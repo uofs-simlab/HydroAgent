@@ -1,0 +1,20 @@
+{
+  "config": {
+    "domain_name": null,
+    "experiment_id": "exp_001",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": null,
+    "experiment_time_end": null
+  },
+  "steps": [],
+  "needs_user_input": [
+    "domain_name",
+    "pour_point_coords",
+    "experiment_time_start",
+    "experiment_time_end"
+  ],
+  "notes": "User requested a SUMMA simulation but provided no domain, pour point, or time window. Defaulted hydrological_model to SUMMA, experiment_id to exp_001, and domain_def to delineate. Cannot safely produce a workflow step list until required fields are supplied."
+}

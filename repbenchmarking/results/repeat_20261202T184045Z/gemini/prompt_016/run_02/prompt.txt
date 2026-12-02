@@ -1,0 +1,8 @@
+id: 016
+category: negative_constraint
+provider: gemini
+model: gemini-3.6-flash
+
+For domain CloudOnly_Basin experiment co_001, bounding box 52.10/-116.20/51.40/-115.10, download attributes and forcings from the cloud for 2017-01-01 to 2017-06-30. Do not run the model and do not calibrate.
+
+Optional UI inputs (use ONLY if non-empty):

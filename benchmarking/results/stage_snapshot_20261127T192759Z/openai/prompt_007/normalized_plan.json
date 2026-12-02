@@ -1,0 +1,28 @@
+{
+  "config": {
+    "domain_name": "BowRiver_cal",
+    "experiment_id": "cal_001",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "calibration_period": "2004-01-05 01:00, 2004-01-19 23:00",
+    "evaluation_period": "2004-01-20 01:00, 2004-01-31 23:00",
+    "optimization_metric": "KGE",
+    "iterative_optimization_algorithm": "DE",
+    "iterations": 50,
+    "extra_config": {
+      "domain_name_confirmed": true
+    }
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "calibrate_model"
+  ],
+  "needs_user_input": [],
+  "notes": "Calibration run for SUMMA on domain BowRiver_cal. Extracted domain_name, pour_point, calibration and evaluation periods (converted to start/end times), DE algorithm, KGE metric, and 50 iterations. experiment_time_start and experiment_time_end are missing and required to run the workflow. | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end"
+}

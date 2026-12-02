@@ -1,0 +1,44 @@
+{
+  "config": {
+    "domain_name": "Highwood_elev",
+    "experiment_id": "hw_elev_1",
+    "pour_point_coords": "50.55/-114.40",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2005-05-01 01:00",
+    "experiment_time_end": "2005-05-31 23:00",
+    "spinup_period": null,
+    "calibration_period": null,
+    "evaluation_period": null,
+    "forcing_dataset": null,
+    "discretization": "elevation",
+    "routing_model": null,
+    "DOWNLOAD_SNOTEL": null,
+    "SNOTEL_STATION": null,
+    "observations_path": null,
+    "optimization_target": null,
+    "optimization_metric": null,
+    "calibration_timestep": null,
+    "iterative_optimization_algorithm": null,
+    "iterations": null,
+    "POPULATION_SIZE": null,
+    "params_to_calibrate": null,
+    "NUM_PROCESSES": null,
+    "MPI_PROCESSES": null,
+    "extra_config": {
+      "ELEVATION_BAND_SIZE": 200
+    }
+  },
+  "steps": [
+    "setup_project",
+    "create_pour_point",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain"
+  ],
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "Elevation-distributed SUMMA plan for Highwood_elev (hw_elev_1). Extracted core fields: pour point, time window, discretization=elevation, and requested elevation band size (200 m). acquire_attributes is included so bounding_box_coords is required."
+}

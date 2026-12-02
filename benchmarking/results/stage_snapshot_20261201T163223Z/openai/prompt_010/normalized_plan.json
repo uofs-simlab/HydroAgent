@@ -1,0 +1,30 @@
+{
+  "config": {
+    "domain_name": "Bow_elevation",
+    "experiment_id": "elev_001",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "discretization": "elevation",
+    "extra_config": {
+      "DOMAIN_DISCRETIZATION": "elevation",
+      "ELEVATION_BAND_SIZE": 400,
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "LOCAL"
+    },
+    "data_access": "local"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "acquire_attributes",
+    "discretize_domain"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {},
+  "needs_user_input": [],
+  "notes": "Elevation-distributed SUMMA plan for domain Bow_elevation (experiment elev_001). Extracted pour point, date window (converted to full datetime), set discretization to elevation and ELEVATION_BAND_SIZE=400. User requested reuse of existing semi-distributed shapefiles, so define_domain and acquire_attributes are omitted and only discretize_domain is included. | Local DEM missing for Bow_elevation; using online acquisition (DATA_ACCESS cloud). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end"
+}

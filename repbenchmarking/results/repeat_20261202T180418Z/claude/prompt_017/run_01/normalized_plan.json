@@ -1,0 +1,38 @@
+{
+  "config": {
+    "domain_name": "Bow_at_Banff_lumped",
+    "experiment_id": "lumped_local_1",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "domain_def": "lumped",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "discretization": "GRUs",
+    "extra_config": {
+      "ROUTING_DELINEATION": "lumped",
+      "PARAMETER_REGIONALIZATION": "lumped",
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "LOCAL"
+    },
+    "data_access": "local"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "model_specific_preprocessing",
+    "postprocess_results"
+  ],
+  "prohibited_steps": [
+    "acquire_attributes",
+    "acquire_forcings",
+    "define_domain",
+    "discretize_domain",
+    "run_model"
+  ],
+  "prohibited_config": {},
+  "needs_user_input": [
+    "pour_point_coords"
+  ],
+  "notes": "Reusing existing local SYMFLUENCE data for Bow_at_Banff_lumped; skipped acquire_attributes, acquire_forcings, define_domain, and discretize_domain per rule 46d/56. Lumped domain maps to discretization GRUs with ROUTING_DELINEATION and PARAMETER_REGIONALIZATION set to lumped in extra_config (rule 46f). run_model explicitly excluded; model_specific_preprocessing and postprocess_results included for the requested 2004-01-05 to 2004-01-19 window. pour_point_coords not provided, flagged in needs_user_input. | Missing pour_point_coords. Workflow steps preserved for local-data reuse. | Extracted fields: domain_name, experiment_id, hydrological_model, experiment_time_start, experiment_time_end"
+}

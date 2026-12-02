@@ -1,0 +1,8 @@
+id: 010
+category: specialized
+provider: claude
+model: claude-sonnet-5
+
+Set up an elevation-distributed SUMMA workflow for domain Bow_elevation with experiment elev_001. Pour point 51.35/-116.02, discretization elevation, elevation band size 400 m, dates 2004-01-05 to 2004-01-19. Reuse existing semi-distributed catchment shapefiles where possible.
+
+Optional UI inputs (use ONLY if non-empty):

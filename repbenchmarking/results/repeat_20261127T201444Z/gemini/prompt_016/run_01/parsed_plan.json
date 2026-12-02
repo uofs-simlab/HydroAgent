@@ -1,0 +1,40 @@
+{
+  "config": {
+    "domain_name": "CloudOnly_Basin",
+    "experiment_id": "co_001",
+    "pour_point_coords": null,
+    "bounding_box_coords": "52.10/-116.20/51.40/-115.10",
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2017-01-01 01:00",
+    "experiment_time_end": "2017-06-30 23:00",
+    "spinup_period": null,
+    "calibration_period": null,
+    "evaluation_period": null,
+    "forcing_dataset": null,
+    "discretization": null,
+    "routing_model": null,
+    "DOWNLOAD_SNOTEL": null,
+    "SNOTEL_STATION": null,
+    "observations_path": null,
+    "optimization_target": null,
+    "optimization_metric": null,
+    "calibration_timestep": null,
+    "iterative_optimization_algorithm": null,
+    "iterations": null,
+    "POPULATION_SIZE": null,
+    "params_to_calibrate": null,
+    "NUM_PROCESSES": null,
+    "MPI_PROCESSES": null,
+    "extra_config": null
+  },
+  "steps": [
+    "setup_project",
+    "acquire_attributes",
+    "acquire_forcings"
+  ],
+  "needs_user_input": [
+    "pour_point_coords"
+  ],
+  "notes": "Configured data acquisition workflow to download attributes and forcings for CloudOnly_Basin. Added pour_point_coords to needs_user_input as it is required."
+}

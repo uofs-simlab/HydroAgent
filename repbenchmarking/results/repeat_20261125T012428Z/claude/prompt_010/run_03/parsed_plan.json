@@ -1,0 +1,25 @@
+{
+  "config": {
+    "domain_name": "Bow_elevation",
+    "experiment_id": "elev_001",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "discretization": "elevation",
+    "extra_config": {
+      "ELEVATION_BAND_SIZE": 400,
+      "CATCHMENT_SHP_NAME": "Bow_elevation_HRUs_elevation.shp"
+    }
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "discretize_domain"
+  ],
+  "needs_user_input": [],
+  "notes": "Elevation-distributed SUMMA workflow for domain Bow_elevation reusing existing semi-distributed catchment shapefiles. Set discretization to elevation with ELEVATION_BAND_SIZE 400 and a derived CATCHMENT_SHP_NAME in extra_config. define_domain omitted since artifacts are reused from the semi-distributed domain; only discretize_domain is run. Extracted pour point and experiment time window from the request."
+}

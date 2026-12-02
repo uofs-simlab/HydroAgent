@@ -1,0 +1,23 @@
+{
+  "config": {
+    "domain_name": "Bow_at_Banff_semi_distributed",
+    "experiment_id": "semi_distributed_run_1",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "model_specific_preprocessing",
+    "run_model",
+    "postprocess_results"
+  ],
+  "needs_user_input": [
+    "pour_point_coords"
+  ],
+  "notes": "User specified reuse of existing local SYMFLUENCE data for domain Bow_at_Banff_semi_distributed, so acquire_attributes, acquire_forcings, define_domain, and discretize_domain were omitted per rules 46d/56/57. Extracted domain_name, experiment_id, and time window. pour_point_coords was not provided and is required for core config, so flagged in needs_user_input. bounding_box_coords not required since no acquisition steps are included."
+}

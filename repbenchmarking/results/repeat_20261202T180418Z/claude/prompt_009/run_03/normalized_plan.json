@@ -1,0 +1,25 @@
+{
+  "config": {
+    "domain_name": "TestBasin",
+    "experiment_id": "dry_001",
+    "hydrological_model": "SUMMA",
+    "pour_point_coords": "50.50/-114.50",
+    "bounding_box_coords": null,
+    "domain_def": "delineate",
+    "experiment_time_start": "2001-01-01 01:00",
+    "experiment_time_end": "2001-01-10 23:00",
+    "extra_config": {
+      "domain_name_confirmed": true
+    }
+  },
+  "steps": [
+    "validate_config",
+    "setup_project"
+  ],
+  "prohibited_steps": [
+    "run_model"
+  ],
+  "prohibited_config": {},
+  "needs_user_input": [],
+  "notes": "User explicitly requested only a validate_config and dry_run workflow for domain TestBasin, experiment dry_001, with pour point and experiment time window extracted. run_model explicitly excluded. | Workflow steps inferred from user prompt. | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end"
+}

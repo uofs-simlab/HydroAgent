@@ -1,0 +1,24 @@
+{
+  "config": {
+    "domain_name": "RedDeer_Basin",
+    "experiment_id": "rd_001",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2019-01-01 01:00",
+    "experiment_time_end": "2020-12-31 23:00",
+    "routing_model": "mizuRoute",
+    "extra_config": {
+      "domain_name_confirmed": true
+    }
+  },
+  "steps": [
+    "validate_config",
+    "setup_project"
+  ],
+  "needs_user_input": [
+    "pour_point_coords"
+  ],
+  "notes": "Missing required inputs: pour_point_coords. The requested workflow steps are kept until those values are provided. | Extracted fields: domain_name, experiment_id, hydrological_model, experiment_time_start, experiment_time_end"
+}
