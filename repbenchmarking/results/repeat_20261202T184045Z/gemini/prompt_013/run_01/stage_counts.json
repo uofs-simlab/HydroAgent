@@ -8,20 +8,20 @@
   "step_precision": 0.3333333333333333,
   "step_recall": 1.0,
   "step_order_validity": true,
-  "missing_input_detection": false,
+  "missing_input_detection": true,
   "constraint_compliance": true,
   "data_access_intent": true,
-  "exact_plan_match": false,
+  "exact_plan_match": true,
   "parsed_plan": {
     "schema_validity": true,
     "configuration_accuracy": 1.0,
     "step_precision": 0.3333333333333333,
     "step_recall": 1.0,
     "step_order_validity": true,
-    "missing_input_detection": false,
+    "missing_input_detection": true,
     "constraint_compliance": true,
     "data_access_intent": true,
-    "exact_plan_match": false
+    "exact_plan_match": true
   },
   "resolved_plan": {
     "schema_validity": true,
@@ -29,9 +29,9 @@
     "step_precision": 0.3333333333333333,
     "step_recall": 1.0,
     "step_order_validity": true,
-    "missing_input_detection": false,
+    "missing_input_detection": true,
     "constraint_compliance": true,
     "data_access_intent": true,
-    "exact_plan_match": false
+    "exact_plan_match": true
   }
 }

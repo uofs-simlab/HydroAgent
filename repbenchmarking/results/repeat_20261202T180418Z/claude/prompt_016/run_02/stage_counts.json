@@ -8,7 +8,7 @@
   "step_precision": 0.5,
   "step_recall": 1.0,
   "step_order_validity": true,
-  "missing_input_detection": false,
+  "missing_input_detection": true,
   "constraint_compliance": true,
   "data_access_intent": false,
   "exact_plan_match": false,
@@ -18,7 +18,7 @@
     "step_precision": 0.5,
     "step_recall": 1.0,
     "step_order_validity": true,
-    "missing_input_detection": false,
+    "missing_input_detection": true,
     "constraint_compliance": true,
     "data_access_intent": false,
     "exact_plan_match": false
