@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Prompt 7",
+    "source": "prompts.txt#7",
+    "score": 0.753989593028036,
+    "body": "Prepare a SUMMA run for paradise.\n\nUse domain_name paradise.\nUse experiment_id test_1.\nUse pour_point_coords 46.78/-121.75.\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nOnly run validate_config and setup_project.",
+    "sent_to_model": true,
+    "excluded_as_self_match": false,
+    "below_threshold": false,
+    "matched_steps": [
+      "setup_project"
+    ],
+    "matched_prohibitions": [],
+    "conflicts": [],
+    "usable_portion": "Agreed requested steps: setup_project."
+  },
+  {
+    "title": "Prompt 4",
+    "source": "prompts.txt#4",
+    "score": 0.7438191189293747,
+    "body": "Run SUMMA preprocessing for Bow River.\nConfiguration:\n- Domain name: Bow_River\n- Experiment ID: exp_010\n- Pour point: 51.35/-116.02\n- Domain definition method: delineate\n- Time range: 2004-01-01 01:00 to 2004-01-10 23:00\nOnly perform these steps:\n- validate_config\n- setup_project\n- create_pour_point\n- acquire_attributes\n- define_domain\n- discretize_domain\n- model_agnostic_preprocessing",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true,
+    "matched_steps": [
+      "setup_project",
+      "acquire_attributes",
+      "define_domain",
+      "run_model"
+    ],
+    "matched_prohibitions": [],
+    "conflicts": [],
+    "usable_portion": "Agreed requested steps: setup_project, acquire_attributes, define_domain, run_model."
+  },
+  {
+    "title": "Prompt 6",
+    "source": "prompts.txt#6",
+    "score": 0.7435027941107456,
+    "body": "Run SUMMA preprocessing for Bow River.\n\nConfiguration:\n- Domain name: Bow_River\n- Experiment ID: exp_010\n- Pour point: 51.35/-116.02\n- Domain definition method: delineate\n- Time range: 2004-01-01 01:00 to 2004-01-10 23:00\n\nOnly perform these steps:\n- validate_config\n- setup_project\n- create_pour_point\n- acquire_attributes\n- define_domain\n- discretize_domain\n- model_agnostic_preprocessing\n- model_specific_preprocessing\n\nDo NOT run the model.\nReturn ONLY valid JSON with:\n- config\n- steps\n- needs_user_input\n- notes",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true,
+    "matched_steps": [
+      "setup_project",
+      "acquire_attributes",
+      "define_domain"
+    ],
+    "matched_prohibitions": [],
+    "conflicts": [
+      "run_model"
+    ],
+    "usable_portion": "Agreed requested steps: setup_project, acquire_attributes, define_domain."
+  },
+  {
+    "title": "Prompt 1",
+    "source": "prompts.txt#1",
+    "score": 0.7319977276101054,
+    "body": "Run SUMMA for Bow River from 2004-01-01 01:00 to 2004-01-10 23:00 with experiment id exp_001. The pour point is already selected. Only perform setup and preprocessing, no model run.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true,
+    "matched_steps": [
+      "setup_project"
+    ],
+    "matched_prohibitions": [],
+    "conflicts": [
+      "run_model"
+    ],
+    "usable_portion": "Agreed requested steps: setup_project."
+  },
+  {
+    "title": "Prompt 8",
+    "source": "prompts.txt#8",
+    "score": 0.7246724363353981,
+    "body": "Prepare a point-scale SUMMA setup for Paradise.\n\nUse domain_name paradise.\nUse experiment_id test_2.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nOnly run validate_config and setup_project.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true,
+    "matched_steps": [
+      "setup_project"
+    ],
+    "matched_prohibitions": [],
+    "conflicts": [],
+    "usable_portion": "Agreed requested steps: setup_project."
+  }
+]

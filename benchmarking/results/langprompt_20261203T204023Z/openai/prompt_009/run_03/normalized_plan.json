@@ -1,0 +1,26 @@
+{
+  "config": {
+    "domain_name": "TestBasin",
+    "experiment_id": "dry_001",
+    "pour_point_coords": "50.50/-114.50",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2001-01-01 01:00",
+    "experiment_time_end": "2001-01-10 23:00",
+    "extra_config": {
+      "domain_name_confirmed": true
+    }
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "dry_run"
+  ],
+  "prohibited_steps": [
+    "run_model"
+  ],
+  "prohibited_config": {},
+  "needs_user_input": [],
+  "notes": "Validate-and-dry-run for domain TestBasin (experiment dry_001). Extracted pour_point, time window (dates converted to start 01:00 / end 23:00), defaulted hydrological_model to SUMMA and domain_def to delineate. User requested not to run the model; no bounding box or additional forcing/obs downloads were requested. | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end"
+}

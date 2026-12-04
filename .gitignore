@@ -7,10 +7,10 @@ __pycache__/
 .pytest_cache/
 runs/*
 !runs/.gitkeep
-benchmarking/results/*
+#benchmarking/results/*
 !benchmarking/results/.gitkeep
 benchmarking/ui_terminal_run_record.md
-repbenchmarking/results/*
+#repbenchmarking/results/*
 !repbenchmarking/results/.gitkeep
 .streamlit/secrets.toml
 figures/

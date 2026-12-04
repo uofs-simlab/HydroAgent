@@ -1,0 +1,15 @@
+Similar past workflow requests from the prompt library.
+Each example lists only the requested steps and prohibitions that agree with the user request below.
+Ignore every other step in the past request.
+
+Example 1 (similarity 0.79):
+Agreed requested steps: run_model.
+
+Example 2 (similarity 0.79):
+Agreed requested steps: run_model.
+
+---
+User request:
+Run SUMMA for the Bow River basin from 2025 to 2026. Use semi-distributed delineation with GRUs and ERA5 forcing. Experiment id exp001.
+
+Optional UI inputs (use ONLY if non-empty):

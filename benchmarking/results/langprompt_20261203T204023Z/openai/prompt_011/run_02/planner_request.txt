@@ -1,0 +1,12 @@
+Similar past workflow requests from the prompt library.
+Each example lists only the requested steps and prohibitions that agree with the user request below.
+Ignore every other step in the past request.
+
+Example 1 (similarity 0.75):
+Agreed requested steps: setup_project.
+
+---
+User request:
+Create a SUMMA plan with domain_name=ElbowRiver_v2, experiment_id=exp_elbow_01, pour point 50.95/-114.55, and experiment window 2015-01-01 to 2015-12-31. Include setup_project, acquire_attributes, define_domain, and run_model.
+
+Optional UI inputs (use ONLY if non-empty):

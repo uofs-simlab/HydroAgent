@@ -1,0 +1,51 @@
+Similar past workflow requests from the prompt library (reference only; follow the user request below):
+
+Example 1 (similarity 0.80):
+Run SUMMA preprocessing for Bow River.
+Configuration:
+- Domain name: Bow_River
+- Experiment ID: exp_010
+- Pour point: 51.35/-116.02
+- Domain definition method: delineate
+- Time range: 2004-01-01 01:00 to 2004-01-10 23:00
+Only perform these steps:
+- validate_config
+- setup_project
+- create_pour_point
+- acquire_attributes
+- define_domain
+- discretize_domain
+- model_agnostic_preprocessing
+
+Example 2 (similarity 0.78):
+Run SUMMA preprocessing for Bow River.
+
+Configuration:
+- Domain name: Bow_River
+- Experiment ID: exp_010
+- Pour point: 51.35/-116.02
+- Domain definition method: delineate
+- Time range: 2004-01-01 01:00 to 2004-01-10 23:00
+
+Only perform these steps:
+- validate_config
+- setup_project
+- create_pour_point
+- acquire_attributes
+- define_domain
+- discretize_domain
+- model_agnostic_preprocessing
+- model_specific_preprocessing
+
+Do NOT run the model.
+Return ONLY valid JSON with:
+- config
+- steps
+- needs_user_input
+- notes
+
+---
+User request:
+Calibrate SUMMA for domain BowRiver_cal with experiment cal_001. Pour point 51.35/-116.02. Calibration period 2004-01-05 to 2004-01-19, evaluation period 2004-01-20 to 2004-01-31. Use DE algorithm, KGE metric, 50 iterations, and include calibrate_model in the workflow.
+
+Optional UI inputs (use ONLY if non-empty):

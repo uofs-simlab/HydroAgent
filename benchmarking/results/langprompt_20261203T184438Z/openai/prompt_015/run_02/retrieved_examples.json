@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Prompt 2",
+    "source": "prompts.txt#2",
+    "score": 0.677273483235122,
+    "body": "Run a full hydrological workflow for Bow River with experiment id exp025 from 2004-01-01 01:00 to 2004-01-10 23:00. Use hydrological model FUSE. Delineate the domain using pour point 51.3554/-116.0254 and bounding box 51.76/-116.55/50.95/-115.50. Use semidistributed discretization. Perform setup, create pour point, acquire attributes, define domain, discretize domain, process observed data, acquire forcings, model-agnostic preprocessing, model-specific preprocessing, run the model, and postprocess results. This is a full run, not a dry run.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 13",
+    "source": "prompts.txt#13",
+    "score": 0.6112906873533173,
+    "body": "Run the full Paradise point-scale SUMMA workflow through model execution.\n\nUse domain_name paradise.\nUse experiment_id test_7.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\n\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\n\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nSet DOWNLOAD_SNOTEL to true.\nSet SNOTEL_STATION to 679.\nUse optimization_target swe.\nUse optimization_metric KGE.\nUse calibration_timestep daily.\n\nRun validate_config, setup_project, create_pour_point, acquire_attributes, define_domain, discretize_domain, acquire_forcings, process_observed_data, model_agnostic_preprocessing, model_specific_preprocessing, run_model, and postprocess_results.\n\nDo not run calibrate_model.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 11",
+    "source": "prompts.txt#11",
+    "score": 0.6041466933174932,
+    "body": "Run the Paradise point-scale SUMMA preprocessing workflow.\n\nUse domain_name paradise.\nUse experiment_id test_5.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\n\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\n\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nSet DOWNLOAD_SNOTEL to true.\nSet SNOTEL_STATION to 679.\nUse optimization_target swe.\nUse optimization_metric KGE.\nUse calibration_timestep daily.\n\nRun validate_config, setup_project, create_pour_point, acquire_attributes, define_domain, discretize_domain, acquire_forcings, process_observed_data, model_agnostic_preprocessing, and model_specific_preprocessing.\n\nDo not run run_model.\nDo not run calibrate_model.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 10",
+    "source": "prompts.txt#10",
+    "score": 0.6019705875140415,
+    "body": "Prepare a Paradise SNOTEL observation test.\n\nUse domain_name paradise.\nUse experiment_id test_4.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nSet DOWNLOAD_SNOTEL to true.\nSet SNOTEL_STATION to 679.\nUse optimization_target swe.\nUse optimization_metric KGE.\nUse calibration_timestep daily.\n\nRun validate_config, setup_project, create_pour_point, and process_observed_data.\nDo not run run_model.\nDo not run calibrate_model.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 12",
+    "source": "prompts.txt#12",
+    "score": 0.5939131745873208,
+    "body": "Run SUMMA for the already-preprocessed Paradise point-scale SNOTEL example.\n\nUse domain_name paradise.\nUse experiment_id test_6.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\n\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\n\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nSet DOWNLOAD_SNOTEL to true.\nSet SNOTEL_STATION to 679.\n\nRun validate_config and run_model only.\n\nDo not run calibrate_model.\nDo not run postprocess_results.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  }
+]

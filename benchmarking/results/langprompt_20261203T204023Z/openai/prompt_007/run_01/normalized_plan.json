@@ -1,0 +1,40 @@
+{
+  "config": {
+    "domain_name": "BowRiver_cal",
+    "experiment_id": "cal_001",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "calibration_period": "2004-01-05, 2004-01-19",
+    "evaluation_period": "2004-01-20, 2004-01-31",
+    "optimization_metric": "KGE",
+    "iterative_optimization_algorithm": "DE",
+    "iterations": 50,
+    "extra_config": {
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "cloud"
+    },
+    "data_access": "cloud"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "discretize_domain",
+    "process_observed_data",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model",
+    "calibrate_model",
+    "acquire_attributes"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {},
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "Calibration workflow for SUMMA on domain BowRiver_cal. Extracted domain_name, experiment_id, pour_point_coords, calibration and evaluation periods, DE algorithm, KGE metric, and 50 iterations. experiment_time_start and experiment_time_end were not provided and are required. | Inserted discretize_domain before preprocessing (HRU/GRU shapefiles required). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end | DATA_ACCESS set to cloud for online attribute/forcing acquisition. | Local DEM missing for BowRiver_cal; using online acquisition (DATA_ACCESS cloud)."
+}

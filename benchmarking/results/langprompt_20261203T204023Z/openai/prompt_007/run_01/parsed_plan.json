@@ -1,0 +1,50 @@
+{
+  "config": {
+    "domain_name": "BowRiver_cal",
+    "experiment_id": "cal_001",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": null,
+    "experiment_time_end": null,
+    "spinup_period": null,
+    "calibration_period": "2004-01-05, 2004-01-19",
+    "evaluation_period": "2004-01-20, 2004-01-31",
+    "forcing_dataset": null,
+    "discretization": null,
+    "routing_model": null,
+    "DOWNLOAD_SNOTEL": null,
+    "SNOTEL_STATION": null,
+    "observations_path": null,
+    "optimization_target": null,
+    "optimization_metric": "KGE",
+    "calibration_timestep": null,
+    "iterative_optimization_algorithm": "DE",
+    "iterations": 50,
+    "POPULATION_SIZE": null,
+    "params_to_calibrate": null,
+    "NUM_PROCESSES": null,
+    "MPI_PROCESSES": null,
+    "extra_config": null
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "process_observed_data",
+    "model_agnostic_preprocessing",
+    "model_specific_preprocessing",
+    "run_model",
+    "calibrate_model"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {
+    "routing_model": []
+  },
+  "needs_user_input": [
+    "experiment_time_start",
+    "experiment_time_end"
+  ],
+  "notes": "Calibration workflow for SUMMA on domain BowRiver_cal. Extracted domain_name, experiment_id, pour_point_coords, calibration and evaluation periods, DE algorithm, KGE metric, and 50 iterations. experiment_time_start and experiment_time_end were not provided and are required."
+}

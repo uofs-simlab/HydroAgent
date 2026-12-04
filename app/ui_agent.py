@@ -174,6 +174,7 @@ from server.core.plan_rules import (
 if TYPE_CHECKING:
     from server.llm.prompt_library import (  # noqa: E402
         PromptMatch,
+        align_library_example,
         display_body,
         enrich_planner_request,
         find_similar_prompts,
@@ -185,6 +186,7 @@ else:
     try:
         from server.llm.prompt_library import (  # noqa: E402
             PromptMatch,
+            align_library_example,
             display_body,
             enrich_planner_request,
             find_similar_prompts,
@@ -211,6 +213,15 @@ else:
 
         def save_prompt_to_library(*args, **kwargs) -> bool:
             return False
+
+        def align_library_example(user_request: str, example_body: str) -> dict:
+            return {
+                "matched_steps": [],
+                "matched_prohibitions": [],
+                "conflicts": [],
+                "usable": False,
+                "text": "",
+            }
 
         def enrich_planner_request(
             base_request: str,
@@ -4715,7 +4726,7 @@ def render_prompt_library_panel() -> None:
     st.checkbox(
         "Include similar examples when generating plan",
         key="langprompt_enrich",
-        help="Prepend close matches from the prompt library as reference for the planner.",
+        help="Add only the requested steps and prohibitions that a similar prompt shares with this request.",
     )
 
     if find_clicked or rebuild_clicked:
@@ -4756,6 +4767,15 @@ def render_prompt_library_panel() -> None:
             if len(preview) > 500:
                 preview = preview[:497] + "..."
             st.text(preview)
+            alignment = align_library_example(nl, preview)
+            agreed_steps = ", ".join(alignment["matched_steps"]) or "none"
+            agreed_bans = ", ".join(alignment["matched_prohibitions"]) or "none"
+            conflicts = ", ".join(alignment["conflicts"]) or "none"
+            st.caption(f"Agreed requested steps: {agreed_steps}")
+            st.caption(f"Agreed prohibited steps: {agreed_bans}")
+            st.caption(f"Opposing steps left out of the planner: {conflicts}")
+            if not alignment["usable"]:
+                st.caption("This prompt is not added to the planner. No requested step or prohibition matches.")
             if st.button(
                 "Use this prompt",
                 key=f"langprompt_use_{index}",

@@ -1,0 +1,10 @@
+Similar past workflow requests from the prompt library (reference only; follow the user request below):
+
+Example 1 (similarity 0.80):
+Run a full hydrological workflow for Bow River with experiment id exp025 from 2004-01-01 01:00 to 2004-01-10 23:00. Use hydrological model FUSE. Delineate the domain using pour point 51.3554/-116.0254 and bounding box 51.76/-116.55/50.95/-115.50. Use semidistributed discretization. Perform setup, create pour point, acquire attributes, define domain, discretize domain, process observed data, acquire forcings, model-agnostic preprocessing, model-specific preprocessing, run the model, and postprocess results. This is a full run, not a dry run.
+
+---
+User request:
+Set up a hydrology workflow. Use BOWRiver3 as domain name, experiment semi_distributed_run_1, pour point 51.35/-116.02, and run the model from 2004-01-05 to 2004-01-19.
+
+Optional UI inputs (use ONLY if non-empty):

@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Prompt 8",
+    "source": "prompts.txt#8",
+    "score": 0.7247295736929883,
+    "body": "Prepare a point-scale SUMMA setup for Paradise.\n\nUse domain_name paradise.\nUse experiment_id test_2.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nOnly run validate_config and setup_project.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 12",
+    "source": "prompts.txt#12",
+    "score": 0.7231229930358177,
+    "body": "Run SUMMA for the already-preprocessed Paradise point-scale SNOTEL example.\n\nUse domain_name paradise.\nUse experiment_id test_6.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\n\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\n\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nSet DOWNLOAD_SNOTEL to true.\nSet SNOTEL_STATION to 679.\n\nRun validate_config and run_model only.\n\nDo not run calibrate_model.\nDo not run postprocess_results.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 9",
+    "source": "prompts.txt#9",
+    "score": 0.7036094388809904,
+    "body": "Prepare a config-preservation test for Paradise SUMMA.\n\nUse domain_name paradise.\nUse experiment_id test_3.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nOnly run validate_config and setup_project.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 11",
+    "source": "prompts.txt#11",
+    "score": 0.6928510935615998,
+    "body": "Run the Paradise point-scale SUMMA preprocessing workflow.\n\nUse domain_name paradise.\nUse experiment_id test_5.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\n\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\n\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nSet DOWNLOAD_SNOTEL to true.\nSet SNOTEL_STATION to 679.\nUse optimization_target swe.\nUse optimization_metric KGE.\nUse calibration_timestep daily.\n\nRun validate_config, setup_project, create_pour_point, acquire_attributes, define_domain, discretize_domain, acquire_forcings, process_observed_data, model_agnostic_preprocessing, and model_specific_preprocessing.\n\nDo not run run_model.\nDo not run calibrate_model.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 7",
+    "source": "prompts.txt#7",
+    "score": 0.6891511261106277,
+    "body": "Prepare a SUMMA run for paradise.\n\nUse domain_name paradise.\nUse experiment_id test_1.\nUse pour_point_coords 46.78/-121.75.\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nOnly run validate_config and setup_project.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Prompt 3",
+    "source": "prompts.txt#3",
+    "score": 0.7967864323882676,
+    "body": "Run SUMMA for Bow River at 51.35/-116.02 from 2004-01-01 01:00 to\n2004-01-10 23:00 with experiment id exp_001. Only perform setup and\npreprocessing, no model run.",
+    "sent_to_model": true,
+    "excluded_as_self_match": false,
+    "below_threshold": false
+  },
+  {
+    "title": "Prompt 20",
+    "source": "prompts.txt#20",
+    "score": 0.786942307654292,
+    "body": "Run SUMMA for Bow River at 51.35/-116.02 from 2004-01-01 01:00 to\n2004-01-10 23:00 with experiment id exp_001.",
+    "sent_to_model": true,
+    "excluded_as_self_match": false,
+    "below_threshold": false
+  },
+  {
+    "title": "Prompt 17",
+    "source": "prompts.txt#17",
+    "score": 0.7865194187272051,
+    "body": "Run SUMMA for Bow River at 51.35/-116.02 from 2004-01-01 01:00 to 2004-01-10 23:00 with experiment id exp_001",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": false
+  },
+  {
+    "title": "Prompt 1",
+    "source": "prompts.txt#1",
+    "score": 0.7691949905933939,
+    "body": "Run SUMMA for Bow River from 2004-01-01 01:00 to 2004-01-10 23:00 with experiment id exp_001. The pour point is already selected. Only perform setup and preprocessing, no model run.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": false
+  },
+  {
+    "title": "Prompt 4",
+    "source": "prompts.txt#4",
+    "score": 0.7687073818981508,
+    "body": "Run SUMMA preprocessing for Bow River.\nConfiguration:\n- Domain name: Bow_River\n- Experiment ID: exp_010\n- Pour point: 51.35/-116.02\n- Domain definition method: delineate\n- Time range: 2004-01-01 01:00 to 2004-01-10 23:00\nOnly perform these steps:\n- validate_config\n- setup_project\n- create_pour_point\n- acquire_attributes\n- define_domain\n- discretize_domain\n- model_agnostic_preprocessing",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": false
+  }
+]

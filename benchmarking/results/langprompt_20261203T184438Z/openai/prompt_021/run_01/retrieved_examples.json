@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Prompt 4",
+    "source": "prompts.txt#4",
+    "score": 0.6630433673817646,
+    "body": "Run SUMMA preprocessing for Bow River.\nConfiguration:\n- Domain name: Bow_River\n- Experiment ID: exp_010\n- Pour point: 51.35/-116.02\n- Domain definition method: delineate\n- Time range: 2004-01-01 01:00 to 2004-01-10 23:00\nOnly perform these steps:\n- validate_config\n- setup_project\n- create_pour_point\n- acquire_attributes\n- define_domain\n- discretize_domain\n- model_agnostic_preprocessing",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 13",
+    "source": "prompts.txt#13",
+    "score": 0.6628507979306276,
+    "body": "Run the full Paradise point-scale SUMMA workflow through model execution.\n\nUse domain_name paradise.\nUse experiment_id test_7.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\n\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\n\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nSet DOWNLOAD_SNOTEL to true.\nSet SNOTEL_STATION to 679.\nUse optimization_target swe.\nUse optimization_metric KGE.\nUse calibration_timestep daily.\n\nRun validate_config, setup_project, create_pour_point, acquire_attributes, define_domain, discretize_domain, acquire_forcings, process_observed_data, model_agnostic_preprocessing, model_specific_preprocessing, run_model, and postprocess_results.\n\nDo not run calibrate_model.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 11",
+    "source": "prompts.txt#11",
+    "score": 0.6601732539127467,
+    "body": "Run the Paradise point-scale SUMMA preprocessing workflow.\n\nUse domain_name paradise.\nUse experiment_id test_5.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\n\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\n\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nSet DOWNLOAD_SNOTEL to true.\nSet SNOTEL_STATION to 679.\nUse optimization_target swe.\nUse optimization_metric KGE.\nUse calibration_timestep daily.\n\nRun validate_config, setup_project, create_pour_point, acquire_attributes, define_domain, discretize_domain, acquire_forcings, process_observed_data, model_agnostic_preprocessing, and model_specific_preprocessing.\n\nDo not run run_model.\nDo not run calibrate_model.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 6",
+    "source": "prompts.txt#6",
+    "score": 0.6586797037693428,
+    "body": "Run SUMMA preprocessing for Bow River.\n\nConfiguration:\n- Domain name: Bow_River\n- Experiment ID: exp_010\n- Pour point: 51.35/-116.02\n- Domain definition method: delineate\n- Time range: 2004-01-01 01:00 to 2004-01-10 23:00\n\nOnly perform these steps:\n- validate_config\n- setup_project\n- create_pour_point\n- acquire_attributes\n- define_domain\n- discretize_domain\n- model_agnostic_preprocessing\n- model_specific_preprocessing\n\nDo NOT run the model.\nReturn ONLY valid JSON with:\n- config\n- steps\n- needs_user_input\n- notes",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 16",
+    "source": "prompts.txt#16",
+    "score": 0.622286004315829,
+    "body": "Regenerate the Paradise SNOTEL point-scale SUMMA notebook workflow.\n\nUse domain_name paradise.\nUse experiment_id run_notebook_repro_1.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\n\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\n\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nUse spinup_period 2000-01-01, 2000-01-10.\nUse calibration_period 2000-01-11, 2000-01-20.\nUse evaluation_period 2000-01-21, 2000-01-30.\n\nSet DOWNLOAD_SNOTEL to true.\nSet SNOTEL_STATION to 679.\n\nUse optimization_target swe.\nUse optimization_metric KGE.\nUse calibration_timestep daily.\nUse iterative_optimization_algorithm DE.\nUse iterations 20.\nUse POPULATION_SIZE 10.\nUse NUM_PROCESSES 1.\nUse MPI_PROCESSES 1.\n\nUse params_to_calibrate tempCritRain,tempRangeTimestep,frozenPrecipMultip,albedoMax,albedoMinWinter,albedoDecayRate,k_soil,vGn_n,theta_sat.\n\nRun validate_config, setup_project, create_pour_point, acquire_attributes, define_domain, discretize_domain, acquire_forcings, process_observed_data, model_agnostic_preprocessing, model_specific_preprocessing, run_model, and postprocess_results.\n\nDo not run calibrate_model.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  }
+]

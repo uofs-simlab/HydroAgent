@@ -1,0 +1,61 @@
+{
+  "config": {
+    "domain_name": null,
+    "experiment_id": "exp001",
+    "pour_point_coords": null,
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": null,
+    "experiment_time_end": null,
+    "spinup_period": null,
+    "calibration_period": null,
+    "evaluation_period": null,
+    "forcing_dataset": "ERA5",
+    "discretization": "GRUs",
+    "routing_model": null,
+    "DOWNLOAD_SNOTEL": null,
+    "SNOTEL_STATION": null,
+    "observations_path": null,
+    "optimization_target": null,
+    "optimization_metric": null,
+    "calibration_timestep": null,
+    "iterative_optimization_algorithm": null,
+    "iterations": null,
+    "POPULATION_SIZE": null,
+    "params_to_calibrate": null,
+    "NUM_PROCESSES": null,
+    "MPI_PROCESSES": null,
+    "extra_config": {
+      "DELINEATION_METHOD": "stream_threshold",
+      "STREAM_THRESHOLD": 5000,
+      "MIN_HRU_SIZE": 0,
+      "MIN_GRU_SIZE": 0
+    }
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "acquire_attributes",
+    "define_domain",
+    "discretize_domain",
+    "acquire_forcings",
+    "model_agnostic_preprocessing",
+    "build_model_ready_store",
+    "model_specific_preprocessing",
+    "run_model",
+    "postprocess_results"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {
+    "routing_model": []
+  },
+  "needs_user_input": [
+    "domain_name",
+    "pour_point_coords",
+    "bounding_box_coords",
+    "experiment_time_start",
+    "experiment_time_end"
+  ],
+  "notes": "Run SUMMA semi-distributed (delineate + GRUs) with ERA5 forcing. Extracted hydrological_model, experiment_id, discretization, forcing_dataset, and semi-distributed extra_config defaults (DELINEATION_METHOD, STREAM_THRESHOLD, MIN_HRU_SIZE, MIN_GRU_SIZE). Missing domain_name, pour point, bounding box, and exact experiment start/end times required to proceed."
+}

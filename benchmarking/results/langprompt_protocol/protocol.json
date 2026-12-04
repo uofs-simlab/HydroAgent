@@ -1,0 +1,80 @@
+{
+  "experiment": "langprompt_retrieval_enabled",
+  "status": "prepared_not_launched",
+  "provider": "openai",
+  "model": "gpt-5-mini",
+  "git_revision": "89fcbbcd38638735e257eb186aa016932bb5e941",
+  "condition_A": {
+    "path": "/Users/hivagheisari/Desktop/secondHydro/HydroAgent/repbenchmarking/results/repeat_20261202T181339Z",
+    "role": "condition_A_retrieval_disabled",
+    "regenerated": false,
+    "files_present": true,
+    "provider": "openai",
+    "model": "gpt-5-mini",
+    "n_prompts": 25,
+    "n_repeats": 3,
+    "n_completed_calls": 75,
+    "matches_current_inputs": true,
+    "artifacts": [
+      "raw_response.txt",
+      "parsed_plan.json",
+      "normalized_plan.json",
+      "resolved_plan.json",
+      "config.yaml",
+      "stage_counts.json"
+    ]
+  },
+  "condition_B": {
+    "retrieval": "enabled",
+    "calls": 75,
+    "repeats_per_prompt": 3,
+    "request": "at most two library examples prepended to the benchmark sentence and the empty Optional UI inputs block"
+  },
+  "pilot": {
+    "path": "/Users/hivagheisari/Desktop/secondHydro/HydroAgent/benchmarking/results/langprompt_openai",
+    "paper_result": false,
+    "reason": "The pilot froze the live library, so benchmark copies could be retrieved. It also generated a new retrieval-disabled call and did not save resolved_plan.json."
+  },
+  "library": {
+    "source": "/Users/hivagheisari/Desktop/secondHydro/HydroAgent/prompts/library/prompts.txt",
+    "source_sha256": "80137d763d50adae83ceac705b793d6fb8e5be27df1a2ac5eb97b60661f7bd6f",
+    "cleaned_sha256": "3cfb01cbee41360da05eddd34e3d1536622b5bf11014e08902bf142a4e828ed1",
+    "entries_after_cleaning": 22,
+    "removed_entries": [
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32"
+    ],
+    "removal_rule": "Remove an entry whose text equals a benchmark prompt or contains that prompt.",
+    "live_library_modified": false
+  },
+  "retrieval": {
+    "embedding_model": "text-embedding-3-small",
+    "candidates": 5,
+    "max_examples_sent": 2,
+    "minimum_similarity": 0.75,
+    "record": "retrieved_examples.json stores title, source, score, body, sent_to_model, excluded_as_self_match, and below_threshold."
+  },
+  "inputs": {
+    "prompts_sha256": "562aaa3ce74fe2c9baeffe31cb6f6310e335938fda831f0e3d70268cc4fa1d76",
+    "references_sha256": "b110aeecb5e3d97019a1b88f8dc1d3258aad835af685fde14c6a9aa5cbb23e79",
+    "planner_prompt_sha256": "ed92648f37d37c67dfb48dcc53460bce8199cba51563709b6b32341d9add4c4a"
+  },
+  "saved_files": [
+    "planner_request.txt",
+    "retrieved_examples.json",
+    "raw_response.txt",
+    "parsed_plan.json",
+    "normalized_plan.json",
+    "resolved_plan.json",
+    "config.yaml",
+    "stage_counts.json"
+  ]
+}

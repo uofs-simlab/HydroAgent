@@ -1,0 +1,83 @@
+[
+  {
+    "title": "Prompt 14",
+    "source": "prompts.txt#14",
+    "score": 0.6657159463796076,
+    "body": "Run a small calibration smoke test for the Paradise point-scale SUMMA workflow.\n\nUse domain_name paradise.\nUse experiment_id test_8.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\n\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\n\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\nUse spinup_period 2000-01-01, 2000-01-10.\nUse calibration_period 2000-01-11, 2000-01-20.\nUse evaluation_period 2000-01-21, 2000-01-30.\n\nSet DOWNLOAD_SNOTEL to true.\nSet SNOTEL_STATION to 679.\nUse optimization_target swe.\nUse optimization_metric KGE.\nUse calibration_timestep daily.\nUse iterative_optimization_algorithm DE.\nUse iterations 1.\nUse POPULATION_SIZE 4.\nUse NUM_PROCESSES 1.\nUse MPI_PROCESSES 1.\n\nRun validate_config and calibrate_model only.\n\nDo not run setup_project.\nDo not run run_model.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true,
+    "matched_steps": [
+      "validate_config"
+    ],
+    "matched_prohibitions": [
+      "run_model"
+    ],
+    "conflicts": [],
+    "usable_portion": "Agreed requested steps: validate_config. Agreed prohibited steps: run_model."
+  },
+  {
+    "title": "Prompt 15",
+    "source": "prompts.txt#15",
+    "score": 0.6089751091554672,
+    "body": "Prepare a SUMMA advanced-parameter config-preservation test.\n\nUse domain_name advanced_test.\nUse experiment_id test_9.\nUse hydrological_model SUMMA.\nUse domain_def lumped.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\n\nUse pour_point_coords 51.1722/-115.5717.\nUse bounding_box_coords 51.76/-116.55/50.95/-115.5.\n\nUse experiment_time_start 2004-01-01 01:00.\nUse experiment_time_end 2004-01-31 23:00.\n\nSet DOWNLOAD_FLUXNET to true.\nUse FLUXNET_STATION DK-Sor.\nUse FORCING_MEASUREMENT_HEIGHT 40.\nUse FORCING_TIME_STEP_SIZE 3600.\nUse DREAM_PAIRS 3.\nUse DREAM_CR 0.9.\nUse DREAM_EPS 0.001.\nUse LIKELIHOOD_FUNCTION gaussian.\nUse MODEL_ERROR_BASE 5.\nUse MODEL_ERROR_FRACTION 0.1.\nUse SETTINGS_MIZU_ROUTING_DT 3600.\nUse ROUTING_DELINEATION lumped.\nUse LUMPED_WATERSHED_METHOD TauDEM.\n\nOnly run validate_config and setup_project.\nDo not run run_model.\nDo not run calibrate_model.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true,
+    "matched_steps": [
+      "validate_config"
+    ],
+    "matched_prohibitions": [
+      "run_model"
+    ],
+    "conflicts": [],
+    "usable_portion": "Agreed requested steps: validate_config. Agreed prohibited steps: run_model."
+  },
+  {
+    "title": "Prompt 10",
+    "source": "prompts.txt#10",
+    "score": 0.5967549691655335,
+    "body": "Prepare a Paradise SNOTEL observation test.\n\nUse domain_name paradise.\nUse experiment_id test_4.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nSet DOWNLOAD_SNOTEL to true.\nSet SNOTEL_STATION to 679.\nUse optimization_target swe.\nUse optimization_metric KGE.\nUse calibration_timestep daily.\n\nRun validate_config, setup_project, create_pour_point, and process_observed_data.\nDo not run run_model.\nDo not run calibrate_model.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true,
+    "matched_steps": [
+      "validate_config"
+    ],
+    "matched_prohibitions": [
+      "run_model"
+    ],
+    "conflicts": [],
+    "usable_portion": "Agreed requested steps: validate_config. Agreed prohibited steps: run_model."
+  },
+  {
+    "title": "Prompt 9",
+    "source": "prompts.txt#9",
+    "score": 0.5871315576612305,
+    "body": "Prepare a config-preservation test for Paradise SUMMA.\n\nUse domain_name paradise.\nUse experiment_id test_3.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nOnly run validate_config and setup_project.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true,
+    "matched_steps": [
+      "validate_config"
+    ],
+    "matched_prohibitions": [],
+    "conflicts": [],
+    "usable_portion": "Agreed requested steps: validate_config."
+  },
+  {
+    "title": "Prompt 7",
+    "source": "prompts.txt#7",
+    "score": 0.5744073475902415,
+    "body": "Prepare a SUMMA run for paradise.\n\nUse domain_name paradise.\nUse experiment_id test_1.\nUse pour_point_coords 46.78/-121.75.\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nOnly run validate_config and setup_project.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true,
+    "matched_steps": [
+      "validate_config"
+    ],
+    "matched_prohibitions": [],
+    "conflicts": [],
+    "usable_portion": "Agreed requested steps: validate_config."
+  }
+]

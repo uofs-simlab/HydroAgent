@@ -1,0 +1,16 @@
+Similar past workflow requests from the prompt library (reference only; follow the user request below):
+
+Example 1 (similarity 0.80):
+Run SUMMA for Bow River at 51.35/-116.02 from 2004-01-01 01:00 to
+2004-01-10 23:00 with experiment id exp_001. Only perform setup and
+preprocessing, no model run.
+
+Example 2 (similarity 0.79):
+Run SUMMA for Bow River at 51.35/-116.02 from 2004-01-01 01:00 to
+2004-01-10 23:00 with experiment id exp_001.
+
+---
+User request:
+Run SUMMA for the Bow River basin from 2025 to 2026. Use semi-distributed delineation with GRUs and ERA5 forcing. Experiment id exp001.
+
+Optional UI inputs (use ONLY if non-empty):

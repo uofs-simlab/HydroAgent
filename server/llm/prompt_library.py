@@ -121,6 +121,43 @@ def display_body(match: PromptMatch, *, show_raw: bool = False) -> str:
     return pf._extract_search_text(match.body)
 
 
+def align_library_example(user_request: str, example_body: str) -> dict[str, Any]:
+    """Keep the part of a library prompt that agrees with the user.
+
+    A library prompt often names extra steps, including a prohibition the user
+    did not ask for. Only requested steps and prohibitions present in both texts
+    are usable. A step the library prohibits while the user requests it, or the
+    reverse, is recorded as a conflict and is left out of the planner text.
+    """
+    from server.core.plan_rules import explicit_requested_steps, steps_forbidden_in_request
+
+    user_banned = steps_forbidden_in_request(user_request)
+    example_banned = steps_forbidden_in_request(example_body)
+    user_requested = explicit_requested_steps(user_request, prohibited=user_banned)
+    example_requested = explicit_requested_steps(example_body, prohibited=example_banned)
+    conflicts: list[str] = []
+    for step in user_requested:
+        if step in example_banned and step not in conflicts:
+            conflicts.append(step)
+    for step in example_requested:
+        if step in user_banned and step not in conflicts:
+            conflicts.append(step)
+    matched_steps = [step for step in user_requested if step in example_requested and step not in conflicts]
+    matched_prohibitions = [step for step in user_banned if step in example_banned]
+    lines: list[str] = []
+    if matched_steps:
+        lines.append("Agreed requested steps: " + ", ".join(matched_steps) + ".")
+    if matched_prohibitions:
+        lines.append("Agreed prohibited steps: " + ", ".join(matched_prohibitions) + ".")
+    return {
+        "matched_steps": matched_steps,
+        "matched_prohibitions": matched_prohibitions,
+        "conflicts": conflicts,
+        "usable": bool(matched_steps or matched_prohibitions),
+        "text": " ".join(lines),
+    }
+
+
 def enrich_planner_request(
     base_request: str,
     matches: list[PromptMatch],
@@ -128,23 +165,28 @@ def enrich_planner_request(
     max_examples: int = 2,
     min_score: float = SIMILARITY_ENRICH_THRESHOLD,
 ) -> str:
-    """Prepend similar past prompts as reference examples for the planner."""
-    good = [match for match in matches if match.score >= min_score][:max_examples]
-    if not good:
+    """Prepend the agreeing part of similar prompts, not the whole library text."""
+    chosen: list[tuple[PromptMatch, dict[str, Any]]] = []
+    for match in matches:
+        if match.score < min_score or len(chosen) >= max_examples:
+            continue
+        alignment = align_library_example(base_request, display_body(match))
+        if alignment["usable"]:
+            chosen.append((match, alignment))
+    if not chosen:
         return base_request
 
     lines = [
-        "Similar past workflow requests from the prompt library (reference only; follow the user request below):",
+        "Similar past workflow requests from the prompt library.",
+        "Each example lists only the requested steps and prohibitions that agree with the user request below.",
+        "Ignore every other step in the past request.",
         "",
     ]
-    for index, match in enumerate(good, start=1):
-        preview = display_body(match).strip()
-        if len(preview) > 800:
-            preview = preview[:797] + "..."
+    for index, (match, alignment) in enumerate(chosen, start=1):
         lines.extend(
             [
                 f"Example {index} (similarity {match.score:.2f}):",
-                preview,
+                str(alignment["text"]),
                 "",
             ]
         )

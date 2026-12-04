@@ -1,0 +1,28 @@
+{
+  "config": {
+    "domain_name": "BOWRiver3",
+    "experiment_id": "semi_distributed_run_1",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "extra_config": {
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "cloud"
+    },
+    "data_access": "cloud"
+  },
+  "steps": [
+    "discretize_domain",
+    "run_model",
+    "acquire_attributes"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {},
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "Run-only workflow for domain BOWRiver3 (semi_distributed_run_1). Extracted pour point, time window; defaulted hydrological_model to SUMMA and domain_def to 'delineate'. Bounding box and other advanced settings were not provided. | Inserted discretize_domain before preprocessing (HRU/GRU shapefiles required). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end | DATA_ACCESS set to cloud for online attribute/forcing acquisition. | Local DEM missing for BOWRiver3; using online acquisition (DATA_ACCESS cloud)."
+}

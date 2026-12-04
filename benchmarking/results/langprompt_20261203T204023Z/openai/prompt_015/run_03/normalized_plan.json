@@ -1,0 +1,31 @@
+{
+  "config": {
+    "domain_name": "SprayLakes",
+    "experiment_id": "spray_run_3",
+    "pour_point_coords": "51.05/-115.40",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2008-03-01 01:00",
+    "experiment_time_end": "2008-03-15 23:00",
+    "extra_config": {
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "cloud"
+    },
+    "data_access": "cloud"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project",
+    "create_pour_point",
+    "discretize_domain",
+    "run_model",
+    "acquire_attributes"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {},
+  "needs_user_input": [
+    "bounding_box_coords"
+  ],
+  "notes": "Planned a minimal run-model workflow for SprayLakes (spray_run_3). Extracted domain name, pour point, delineate domain_def, SUMMA model default, and experiment time window (dates expanded to times). No bounding box or forcing/discretization specified; plan includes create_pour_point before running the model. | Inserted discretize_domain before preprocessing (HRU/GRU shapefiles required). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end | DATA_ACCESS set to cloud for online attribute/forcing acquisition. | Local DEM missing for SprayLakes; using online acquisition (DATA_ACCESS cloud)."
+}

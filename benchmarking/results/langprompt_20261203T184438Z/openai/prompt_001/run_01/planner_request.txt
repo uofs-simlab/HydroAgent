@@ -1,0 +1,51 @@
+Similar past workflow requests from the prompt library (reference only; follow the user request below):
+
+Example 1 (similarity 0.84):
+Run SUMMA preprocessing for Bow River.
+Configuration:
+- Domain name: Bow_River
+- Experiment ID: exp_010
+- Pour point: 51.35/-116.02
+- Domain definition method: delineate
+- Time range: 2004-01-01 01:00 to 2004-01-10 23:00
+Only perform these steps:
+- validate_config
+- setup_project
+- create_pour_point
+- acquire_attributes
+- define_domain
+- discretize_domain
+- model_agnostic_preprocessing
+
+Example 2 (similarity 0.83):
+Run SUMMA preprocessing for Bow River.
+
+Configuration:
+- Domain name: Bow_River
+- Experiment ID: exp_010
+- Pour point: 51.35/-116.02
+- Domain definition method: delineate
+- Time range: 2004-01-01 01:00 to 2004-01-10 23:00
+
+Only perform these steps:
+- validate_config
+- setup_project
+- create_pour_point
+- acquire_attributes
+- define_domain
+- discretize_domain
+- model_agnostic_preprocessing
+- model_specific_preprocessing
+
+Do NOT run the model.
+Return ONLY valid JSON with:
+- config
+- steps
+- needs_user_input
+- notes
+
+---
+User request:
+Create a SUMMA workflow for domain BowRiver3 with experiment exp001. Use pour point 51.3500000/-116.0200000, delineate the domain, and run from 2020-01-01 to 2020-12-31. Include setup, preprocessing, model run, and postprocessing.
+
+Optional UI inputs (use ONLY if non-empty):

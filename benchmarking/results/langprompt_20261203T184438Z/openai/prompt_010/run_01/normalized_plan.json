@@ -1,0 +1,29 @@
+{
+  "config": {
+    "domain_name": "Bow_elevation",
+    "experiment_id": "elev_001",
+    "pour_point_coords": "51.35/-116.02",
+    "bounding_box_coords": null,
+    "hydrological_model": "SUMMA",
+    "domain_def": "delineate",
+    "experiment_time_start": "2004-01-05 01:00",
+    "experiment_time_end": "2004-01-19 23:00",
+    "discretization": "elevation",
+    "extra_config": {
+      "DOMAIN_DISCRETIZATION": "elevation",
+      "ELEVATION_BAND_SIZE": 400,
+      "CATCHMENT_SHP_NAME": "Bow_elevation_HRUs_elevation.shp",
+      "domain_name_confirmed": true,
+      "DATA_ACCESS": "LOCAL"
+    },
+    "data_access": "local"
+  },
+  "steps": [
+    "validate_config",
+    "setup_project"
+  ],
+  "prohibited_steps": [],
+  "prohibited_config": {},
+  "needs_user_input": [],
+  "notes": "Elevation-distributed SUMMA setup for domain 'Bow_elevation' (experiment elev_001). Extracted pour point, time window (dates converted to 01:00 / 23:00), discretization=elevation, and extra_config with DOMAIN_DISCRETIZATION, ELEVATION_BAND_SIZE=400, and CATCHMENT_SHP_NAME indicating reuse of existing semi-distributed HRU shapefiles. Plan preserves existing local catchment artifacts (omit re-delineation/discretization if running downstream). | Extracted fields: domain_name, experiment_id, hydrological_model, pour_point_coords, experiment_time_start, experiment_time_end"
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "title": "Prompt 4",
+    "source": "prompts.txt#4",
+    "score": 0.8397212162165003,
+    "body": "Run SUMMA preprocessing for Bow River.\nConfiguration:\n- Domain name: Bow_River\n- Experiment ID: exp_010\n- Pour point: 51.35/-116.02\n- Domain definition method: delineate\n- Time range: 2004-01-01 01:00 to 2004-01-10 23:00\nOnly perform these steps:\n- validate_config\n- setup_project\n- create_pour_point\n- acquire_attributes\n- define_domain\n- discretize_domain\n- model_agnostic_preprocessing",
+    "sent_to_model": true,
+    "excluded_as_self_match": false,
+    "below_threshold": false,
+    "matched_steps": [
+      "run_model",
+      "model_agnostic_preprocessing",
+      "model_specific_preprocessing",
+      "discretize_domain",
+      "setup_project",
+      "define_domain",
+      "create_pour_point"
+    ],
+    "matched_prohibitions": [],
+    "conflicts": [],
+    "usable_portion": "Agreed requested steps: run_model, model_agnostic_preprocessing, model_specific_preprocessing, discretize_domain, setup_project, define_domain, create_pour_point."
+  },
+  {
+    "title": "Prompt 6",
+    "source": "prompts.txt#6",
+    "score": 0.8299555724864445,
+    "body": "Run SUMMA preprocessing for Bow River.\n\nConfiguration:\n- Domain name: Bow_River\n- Experiment ID: exp_010\n- Pour point: 51.35/-116.02\n- Domain definition method: delineate\n- Time range: 2004-01-01 01:00 to 2004-01-10 23:00\n\nOnly perform these steps:\n- validate_config\n- setup_project\n- create_pour_point\n- acquire_attributes\n- define_domain\n- discretize_domain\n- model_agnostic_preprocessing\n- model_specific_preprocessing\n\nDo NOT run the model.\nReturn ONLY valid JSON with:\n- config\n- steps\n- needs_user_input\n- notes",
+    "sent_to_model": true,
+    "excluded_as_self_match": false,
+    "below_threshold": false,
+    "matched_steps": [
+      "model_agnostic_preprocessing",
+      "model_specific_preprocessing",
+      "discretize_domain",
+      "setup_project",
+      "define_domain",
+      "create_pour_point"
+    ],
+    "matched_prohibitions": [],
+    "conflicts": [
+      "run_model"
+    ],
+    "usable_portion": "Agreed requested steps: model_agnostic_preprocessing, model_specific_preprocessing, discretize_domain, setup_project, define_domain, create_pour_point."
+  },
+  {
+    "title": "Prompt 3",
+    "source": "prompts.txt#3",
+    "score": 0.7874794523170718,
+    "body": "Run SUMMA for Bow River at 51.35/-116.02 from 2004-01-01 01:00 to\n2004-01-10 23:00 with experiment id exp_001. Only perform setup and\npreprocessing, no model run.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": false,
+    "matched_steps": [
+      "model_agnostic_preprocessing",
+      "model_specific_preprocessing",
+      "discretize_domain",
+      "setup_project"
+    ],
+    "matched_prohibitions": [],
+    "conflicts": [
+      "run_model"
+    ],
+    "usable_portion": "Agreed requested steps: model_agnostic_preprocessing, model_specific_preprocessing, discretize_domain, setup_project."
+  },
+  {
+    "title": "Prompt 1",
+    "source": "prompts.txt#1",
+    "score": 0.7862140552085589,
+    "body": "Run SUMMA for Bow River from 2004-01-01 01:00 to 2004-01-10 23:00 with experiment id exp_001. The pour point is already selected. Only perform setup and preprocessing, no model run.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": false,
+    "matched_steps": [
+      "model_agnostic_preprocessing",
+      "model_specific_preprocessing",
+      "discretize_domain",
+      "setup_project"
+    ],
+    "matched_prohibitions": [],
+    "conflicts": [
+      "run_model"
+    ],
+    "usable_portion": "Agreed requested steps: model_agnostic_preprocessing, model_specific_preprocessing, discretize_domain, setup_project."
+  },
+  {
+    "title": "Prompt 17",
+    "source": "prompts.txt#17",
+    "score": 0.7590342390656498,
+    "body": "Run SUMMA for Bow River at 51.35/-116.02 from 2004-01-01 01:00 to 2004-01-10 23:00 with experiment id exp_001",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": false,
+    "matched_steps": [
+      "run_model"
+    ],
+    "matched_prohibitions": [],
+    "conflicts": [],
+    "usable_portion": "Agreed requested steps: run_model."
+  }
+]

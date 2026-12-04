@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Prompt 4",
+    "source": "prompts.txt#4",
+    "score": 0.6143437545105673,
+    "body": "Run SUMMA preprocessing for Bow River.\nConfiguration:\n- Domain name: Bow_River\n- Experiment ID: exp_010\n- Pour point: 51.35/-116.02\n- Domain definition method: delineate\n- Time range: 2004-01-01 01:00 to 2004-01-10 23:00\nOnly perform these steps:\n- validate_config\n- setup_project\n- create_pour_point\n- acquire_attributes\n- define_domain\n- discretize_domain\n- model_agnostic_preprocessing",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 6",
+    "source": "prompts.txt#6",
+    "score": 0.5931434332526834,
+    "body": "Run SUMMA preprocessing for Bow River.\n\nConfiguration:\n- Domain name: Bow_River\n- Experiment ID: exp_010\n- Pour point: 51.35/-116.02\n- Domain definition method: delineate\n- Time range: 2004-01-01 01:00 to 2004-01-10 23:00\n\nOnly perform these steps:\n- validate_config\n- setup_project\n- create_pour_point\n- acquire_attributes\n- define_domain\n- discretize_domain\n- model_agnostic_preprocessing\n- model_specific_preprocessing\n\nDo NOT run the model.\nReturn ONLY valid JSON with:\n- config\n- steps\n- needs_user_input\n- notes",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 15",
+    "source": "prompts.txt#15",
+    "score": 0.5793359962182686,
+    "body": "Prepare a SUMMA advanced-parameter config-preservation test.\n\nUse domain_name advanced_test.\nUse experiment_id test_9.\nUse hydrological_model SUMMA.\nUse domain_def lumped.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\n\nUse pour_point_coords 51.1722/-115.5717.\nUse bounding_box_coords 51.76/-116.55/50.95/-115.5.\n\nUse experiment_time_start 2004-01-01 01:00.\nUse experiment_time_end 2004-01-31 23:00.\n\nSet DOWNLOAD_FLUXNET to true.\nUse FLUXNET_STATION DK-Sor.\nUse FORCING_MEASUREMENT_HEIGHT 40.\nUse FORCING_TIME_STEP_SIZE 3600.\nUse DREAM_PAIRS 3.\nUse DREAM_CR 0.9.\nUse DREAM_EPS 0.001.\nUse LIKELIHOOD_FUNCTION gaussian.\nUse MODEL_ERROR_BASE 5.\nUse MODEL_ERROR_FRACTION 0.1.\nUse SETTINGS_MIZU_ROUTING_DT 3600.\nUse ROUTING_DELINEATION lumped.\nUse LUMPED_WATERSHED_METHOD TauDEM.\n\nOnly run validate_config and setup_project.\nDo not run run_model.\nDo not run calibrate_model.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 12",
+    "source": "prompts.txt#12",
+    "score": 0.5763219188437604,
+    "body": "Run SUMMA for the already-preprocessed Paradise point-scale SNOTEL example.\n\nUse domain_name paradise.\nUse experiment_id test_6.\nUse hydrological_model SUMMA.\nUse domain_def point.\nUse discretization GRUs.\nUse forcing_dataset ERA5.\n\nUse pour_point_coords 46.78/-121.75.\nUse bounding_box_coords 46.781/-121.751/46.779/-121.749.\n\nUse experiment_time_start 2000-01-01 01:00.\nUse experiment_time_end 2000-01-30 23:00.\n\nSet DOWNLOAD_SNOTEL to true.\nSet SNOTEL_STATION to 679.\n\nRun validate_config and run_model only.\n\nDo not run calibrate_model.\nDo not run postprocess_results.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  },
+  {
+    "title": "Prompt 1",
+    "source": "prompts.txt#1",
+    "score": 0.5681560751506253,
+    "body": "Run SUMMA for Bow River from 2004-01-01 01:00 to 2004-01-10 23:00 with experiment id exp_001. The pour point is already selected. Only perform setup and preprocessing, no model run.",
+    "sent_to_model": false,
+    "excluded_as_self_match": false,
+    "below_threshold": true
+  }
+]

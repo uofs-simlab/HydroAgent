@@ -1,0 +1,18 @@
+Similar past workflow requests from the prompt library (reference only; follow the user request below):
+
+Example 1 (similarity 0.75):
+Prepare a SUMMA run for paradise.
+
+Use domain_name paradise.
+Use experiment_id test_1.
+Use pour_point_coords 46.78/-121.75.
+Use experiment_time_start 2000-01-01 01:00.
+Use experiment_time_end 2000-01-30 23:00.
+
+Only run validate_config and setup_project.
+
+---
+User request:
+Create a SUMMA plan with domain_name=ElbowRiver_v2, experiment_id=exp_elbow_01, pour point 50.95/-114.55, and experiment window 2015-01-01 to 2015-12-31. Include setup_project, acquire_attributes, define_domain, and run_model.
+
+Optional UI inputs (use ONLY if non-empty):

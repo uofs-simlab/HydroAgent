@@ -1,0 +1,442 @@
+===== SCHEMA_CALL =====
+{
+  "id": "resp_064f22d2e8f766cb006b11d3dacfac87d0ace21723ce512a03",
+  "created_at": 1796330458.0,
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "model": "gpt-5-mini-2025-08-07",
+  "object": "response",
+  "output": [
+    {
+      "id": "rs_064f22d2e8f766cb006b11d3dbc1e487d0b0638c497df6dd43",
+      "summary": [],
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABrEdPwZu5iB2Mib0_mgWKCGRjpc9lSFjPgSd7qQwTPiM8rlBrDqog6eLs3LJGdZhwy9HvmEk_qYmErFRjaAjA1OABtNt2qHlNiRAc5Gktk4LqMWkuOI0I8kV06muxPv_aP3oobEcqdPEOpo8ywvw1fWch-OAmWs8Fwn4KI_9PEDnN1-DVHWIbo_dudVBpNUUiGvCWzvdmbwbRfMD0F2O0gtjAgMUJ3rWmoKZBkVXyX6mO0wEjLnJZa3Aycm8Pnl85ONh742l801wajXiQfS3VYTvRxeCHXeIsTXRO6kiMwLZe3aHZhE26Z2X84hmFat6znXWLQrNDPP3u-3ZiQ-LARxMyLdzicpl54HAXPU1um5gBCCV5PaOzlHpPpaamQJCBo44jmvDM_05Zwq_WymS9PrxFoIAy2nJkIG7zshTRKBARCnapGFFifOcRXmmzb4ZPmjMwLv7omVEShBHpUByZMfV3McahSmkr_nKMV8ea5HYcLybOkF9ZjwjpRVNkWQyLkUQoyBdbKTqNbptYyLqKLnhz-3eJInj0HlAeTlifTcHM_QCNGvgFkM2UjZpvz3QfN_rMR7aS-fZUiufVZ2TnmDfZ5HkuvEqrm60SFvul4Y9C7A9lzicOZdrzsD2_Rkj9P5K3pMG_Ny5YOreMdjGjRyn6FZgdA3AUyXsRjERrqWKeYYAyeCdJHp0jAseb5nQzjGus6k9BwvU-BWyylIbAm1IuVLq3J9_iWMQA3Cx4sacfgQrZVUcOAvSYOFmTkfpzPvHY55UffqWB3MdIPkST_cZuxQSEUNsonAEyE4chG1Mkubwr_Q4NK36AyGr_gmpP3f7H5NNl-e3Bs-9GKmWuBjpeqe0jGkNcPo99oIkDUYR2BOw5KxtKQinUdyJfA1DGGmwmBGap9pm2sFn-bYauFrwvvRkbaJ71u6Kd7U1RpTlPU1QiybNu3GKM7pUbZyQWkTUiZGa3VurZi7TgzBNk5gW9xqYSS45qd64LKDRhq7uEKqbxb14tRtDd6AmGojPBhJin8iUcV49hNkc_6DrX7eRjccoXrvcVz4e9aSiJ4ut6cfE2wzkjvv5vaO2u-qZsambCx8u5qUEbVYleX1oOiiQ8paJge3RULRJJkSub62FP279DmVNK_MJeNoZbhc0AsNkx2bPrpIeEdfGGhegqnUr1BIBi8p2lMI7xxptn715PdOuuLN50YNXeeQT7G1mNCseSrQ4oXTDqyh-S3OXcuzr6BOETcPcBg3e_nMcsf4B5wNwQCfkgtlb1Q7nTXbQOOVJxDtbvpaepsDhZDbBuSsStDCPknxcTracYFCZ6CmAJNvgBzQmq8p2wwMlf8DErTebcoUgjOxW0XyonEzhrxBYhTkRpykrQoOGQRgE5PXd4ySMPyGv8wz2nD3bl9m-EOkXl_AA8bclFH66Hsvtl-v_X_95AUvh-KF1ft2UJeDE8z_TU2oIoIGKuxvui_5INMJGJXvIjMrFJ_OqAL1SZsLz7jzS1l2YSPa5qOAseWjSXrAP2jFjiaj1o0ek-9ogT-i6LcYUthr7uMejaX3Omycvtmt-Td0DdcBKAjjq_jPKMtwK0qRwQSSdxoib4jLJkIrvNdlEiHNdPYLJ7tr9OfG2uDIdFx_7YiwhJPzTKVWquPasGuW7IjGEZQRRByyiVlgH4Sgiez33xWfhOxyJxVcKkpFwbQ9yOk9b3aiQoPBpMR0N9Yuk6c2nKLyqQCHPar-s8KaQq8kKNLSLAdiYa0yYZP7ZgqJJGz0PwqxBRynt0DLzqUsGFGz6jNn2b_xD04lvpCHfrWMVOSrC6g10UaSNUNDSe1piu2LzpqmeuZdXR5u8S8_GrCiaHO2sl8TqRzOIsaYs62Wry-zjKPOJr5EIgkYdFHDwzXjMDEj473kPc4q5y8IkB7COppkcbrMlRT5dMezs40wdSMeDeoRVT3Qa169O_PwKLZUZf8Ds_Hmp1bkKdZ39-5zclY8eAB_A7H2ebkFjYJ1Es9DwLhFx9fHBE5-dAgOfN_fy0aJ5gthQhWlh5q-kXUmgJi7KDlkTir0cv4OHfIJeJhYd5RvvfbDyTaU8tAsbobkhleY3M410-ja9TznVrvTe4wgONEGFqNKlzamsfiY8FUvnQ9DySXT1g8Y6qJoFXLCEue7JyMZ3WSW1q6vQ3mu9-DW0Yg580BngO2L7usWk2fxFPjDHorxWT23GdNXU-th_myT0ZI2WFPr1wgcL2cCnlb9MUQEl8HpuMCkQjlELOQMQBHd4qpjeAo66KLmp3kiWAUCRWdtGpu0uMX6S6vWH-uKmHbjhzYNVha9IiuzVhQtUSzo-YfB8OBjuZxfUwDG2seV3guAbtM9Tfz1Pi0SL5ntZRD5FA7xiY881-mcJMOpd0AHnwAkN4ghjOu4ovwf4JqEEAcsT1Drel9IhrzWC0x8siebtrmDe8DCX_IhNX0xMRZ8T8NbKfFN3Ns8Dg1bBZcaN4Hc6KyT48RyG4xcPqsGTWGNvqER3gVLVl1j0WkH1GfEij-THYKDRZ2x6A7jSa3EZ830puQyPywbVgo-9BVTnWMnfhp5YNzeWwWLdqd3mpRzFfd5wzLM5HnxQXy7K9berkN8OB0xvXMxlBiDXbTKO_X0cjyeUit_2mJBBhwaWu32_i0MtkmhhyAXVwEbn44fCdennBLsfdmxwcaXeNmic8iJCbLGAWN0cyJeaRFV_Jk6UackZvddYnvghHQmDjI4QwZfudWStIYqVEjnkNXgmQWBaW0R54qBfl_FnZWiWi8BzJ3xT9EmVfbAD-mFeG7oMHDpofXKGcl1S1mcIAl3wMi3sB3qwLiXX7bInru3oDLVK4qfHkVZNF-Qb62h0LhHQUtIybARbwnlZ0KRQg48yuHanAj1ObJaIWlvy_tomtUUg_ir4OLIqTk23toVOyhsu6zhsUC9yS69tDGFVTtT-pFFM1Og5gQ00akhKJmvImSBJEY7u-yuGE8woAQDvx60jD3Au4OUDnVIymeSg9K6gFij8C_7eBRywJOmhiE7bmlbtvWg0wNK3qgfg_oAot4XSxLisb7G-u2RHZimYqrDB87v6S9Km505jWsDL1mmuOE7dV5YdYnL_zjNxjbmjmsFtXqngpks1MjidaY7cGfVgpnE2LfuCw3c3cbI-gcNxHgmR2TfmvWG7un-1x0N9e0NL8fyNzq1nteszf9jInv8nQv7G5UO0fivOYyqA9hortAxG1rR_BAH3Q7FfUq0hKVg4Gs3SW9EWJjBQ7KD-7WJBoJdXZBK6MQmJn_aUP8PJVklUuTXAcHFxv2thUeJ_WffqEcUkDpTrNB6PNj_IQudjqDZeMV6XHOFJTIaGdDbMeD_pn1_GSz5KD3hK-m1vgLn6uJj3dffHSpPrUW-n-l763L9LlFn_gxAh5UCaAfVjv_AupamuTP8PrAYVRB2YJPsasqp-RB8UQb3DGzG9ttIM5Gn0kMs35qgPBB3z3-vY4nGaE_m6AY7MZDPMXyUDGVVJfIhV6bUrp1Gl125GqlThlmujGX1ty1sL32tZ7HqFT91-rbmez6Lq1aXDMWg8Z_wdH7kCPd54haeG7vUFXn_FXwNCumhTNTe8N0mEH-gHQOzJtyKHRMjBCeZYAem8dXsrJuZ1xgUr8UDlp-D-FbKkU1kE7RVPHc3-2u6pPVLGl67w2NUnLNTXS0IfHe9k4AWKFt0NaSOsbtLm231xvJPPHD8qBGkGZbHW3IUQoo2EdpuyeVOppSP2lUxGuBkqZNtoNngti8chuk_OU1KhobTTIbzbpJivQwklihqt3RHx_eJ5Q-8oWCYEfYhulN4gUfwJWapbThPqoOvS4UfzQ-QRXuiYLnCf3COv4YbJT8wrZxpt6bOIAakNR5x9kEoGQsA13q-oRYBgfA7gbpTB23R0ob75VgOpwx7xf8Im-wqpm3fXQ4Tj902XbvzC_PjVdqjyCwBQs2TZni-RP8mMVKUHgIsgHnCbecBbIjH9c5iyf2jYRqNeAmbPW9Xro1cExybxEB-vZDxGc_BIweUCBZa8jAqIu9PAiYE0wrNaK9YK_9_BuCoTHp1JJgW88GethLEKXQXVJYq0UzM7uzYhv8yUNDKSAec5zU8pzlcTTAez2ShWDiqI6oyzrf9PMlFZzxhGxq7A7j-pmMxAl43Jk7woAFPmTTLlzpZYqfvoACxs0uaccfO57Io3Rqo5PRKM5idkgtFKMvbvRrig7t9H2QUL5XxXDGGcykm9IXbiQafOAgtk_hvVli-AFrjV6Kv7dGQd1VQa7AfE2IFZ4-Xbn1E3cfkcOnSGSHDnnzUtr93YY6aPqgxaa9v7MQU4ZIiA-xJQK4lcW9C-NCWvLT-zJS-HHrG9o0OWc4oycWiAS6j2_zDfOzkaycwsQ8-ZkygpFrB58JxYPEoYxgJZREXxQXe10SMgcMcGeWyMrr70c5fgTEyiHbmzZSIL9chE4QHlUMX7dICZeytr4sgiBVCxOYo6FKwkofFZ8jzDdc8-MbZG4pfzcUNaqDRyKbNsMGYep5bmihnelT3aipa8FHi9q1eDliKzHVCY-HSGooMDO1W347zw8-ksRt7zp0ta9RCtTNMPNObpt5zgkDrj-7axdgMhbHGEd4S3FP6NUR2zuF_oF696_gXhmEF-wTuSjhOBrBYbs_v6k6PBYGsVO8LL19XlYoUmqdn2xMa4ixABel5yfgEh9ZzPoEwlQbvx0LyD4XknFKqWpK22JwZ6tfBjp0GaB6-lF9V1f8z_pUIBL0UfrYLgZPebb1vZzzu76j_fC0OX4UXrOwhrmoGEvewKEOAg9h_dydAsuNOki4nt2ErNllhjFPF2yW0FjVdrA3m8gs9xNOKT4lSrRWlT6aeyPsHMIz76Bly3jM_2tl5q2tqdr91bBWNM_lwHQ75yPt-YBLLIXmWvWSMNEYDjiw_5-jK0z7aGOkXMUAb4xxzhbEW8V6ltSQ4nDLIDwKPjX4pBsuciSfhHeWtm8QS7rWfTqd_wrvmruQVlcIu1hXeB5fJNDba_aB0qlykc9kSU8mcfxTK-nPJWYcuI0o_g4ymGHKQqvr4YU1hOcSavnYdLeaAYKOH_Mu-SGQiod7yja0d8FdPotaK8toAt6VqsCDdypezT5VgcdxlSiSKTn-fRq43jqBws22BLEWweDrN7D9yH0Z7PnbZMzup6j4Xhp2go0FCLX4s4KR-9toLkcMIyB5jEhgQ893oBjW-WOG4URlqIFn_RfpprbnFRBSgulpbfaj3A7LOdNs1xuPyXh9CedJSJfks3Mu4HCiE3pEJjrYQ7mWMMwaaLPvrst6NMzPt3O_fJNbXkryCbcvstPUtIPgsd7YBE2uglEFO9B1ky8dWe8MPMmUSl65Acez1N0XP1z54uHhhVAcz3y-hCFFhkdmAG1f7wkXV1kOihLJLCpeNJNJAuePe7jPntLxLw0XZVMcvAuv2XKDyA2tWP_SVDlMpgDIl-nmPS6NECIUnkZKwciuPAIZSUFHkjxt2CKmSI-BC0INaG40aPbTGBwMwoRH_yovEfaTxAYbew6v8EXHI__3qUOGf0Ber9V0IJnJ4BpLwkmjr4I5bDk5XcvC-tNpvEvifLHDrYGYm3BaFdy51Z0SN7rh5S4NEC4L0_HsMC0MHUKzPsgkCuWtWKykwqyaNs4yh24QgnNKaXznCQJeQcrZ487-boyydWL1v6g26esDSM59A5uX6X--d9WEWyh7r8f-VVJU8QyphEsjevYyCaIva7GUxYoGAN6i1OhgEKQuX4AZrqHcLDJpeJOF5PXaw7IF84IJev2KclMzBTvqhnE4KU195VW-d0w1ah9TvsXhojeFj-slIJskHSDOX2CQdsQUB1hKOXB0bRJg3-KfgmL6syduJVEbAtgULIGiUkpik3U9vLRvzReFCx6tcgtN_n450c5r7JvmSMXVtZWc_nRoSQ4GBITWqnMTo2FYFJaaax_C7MQuIRnQSCf2RqNzmT8oYSfjKPmHEyON18Se7phgN7JZMgODeCSgCU2-o6Lba4PXckdyLaWF347kK6rfyeQWZbswH9OF0ZcGZHbG-Z-EFOhKu0tQ1-4BgrNPAQ8BczClHyjPh31x8iXU8rYqnCV08iYElKUx-BzLv853vE-rsxqAGmEQHqXnvc2-2X336KXW8rGDzhP7Qi1Fvfx9X2LrLMzx5Kcd-jHLCd7bi9hG_5FTqMScmBsUcYKMremFXrlFOetibSsoSROg4_DskCcNlUhfm1n19VI7kC4f6sz6B6XkfYOzdjTwThJjbkGGCarDMyjxmWwcQx6QGEL-WObYDARsaBgeGmPvVX4kz8DD_UrDhiOu71k2Nsy4R136YuODe4Wk12CWLzCiNGJhvLwvtDX7u4lw-wO0CwA9hr-Un8KY-NEd8bbQVxrOObFTE7VWgTJR2DHzOA0hLiCesROdKEtsb_ejITDg6eMg_IfLdwsj7TGoPXcTQRyA9Sm-HHMcN0NHrrovIrpy8OxUlJI6DcB65pJKifRgD9oCd34iWL0RNc-RCdKLKImUzT2uh0gKRmIad98kWH9Nhdjdn4_Hq6rNfHYGHzb6-sST0T5IDFIKQXyZKZJjM3hxvle3XG1Ti2Us9CH0khp3N4JosrG-9wc5J-mMfjbDcky0fe-nbsoPm1A5HU5bOfmhLOXQEY_t_ZSWfqnAmC5YnEaBUXoKDWZ6iIISl_IIggI7x3yW7U9mC3ntzOSMMp56oz_JGokhTuT-ro7JzXFs32KV4W1JSNcWeR9XAXk3nDEq0gKKm3CvsDk_2BWLEJTlue6-d3Ckc5jyOu51MtPXhYiX9cxI--ZWAOtmE-6DGVhlFKJT-RHaMMelk6nbttaH2-KwlIy3M6mVjpbs9_9VhKtqR9fUJWA530jfTJyF9h3pUGoCBGHm6j6uzr9WZAMqVcnyr3kD-PRszccw4WLFDsUwOovzNReKNfoz0werbPeJtapb-iMJZ98fFeuunzyCF5OKY3XQFzJI6jx2w3gZ75Y2pmlp3yMJMfMDkU1EvpoLBF0ps0ojGpjtM_czf7acxlmneZ6YBJmAJayurgvc3ONDxj49_oUiFEgO2_MuSLHXa7zmXYlG8fNgdjqv4ENf8nD3rIyeIWm3N0PtGECOnCFi6pxIYa486rjWoTVP4pJbGRqhFjdXfQKGk_7BMzof9WxnQty5SddnsV2XPr_ADeCjypGUlVVvkonWPxSLYpvJN6jM1Q5Q0LPKtUeyymnpIswC-zeHIUqaR_9osDjOFVFUz18VBDH2xD18Y31Fx6VUi4IM7SPKUoqb2g9iMnTwTAIrIESWRz8iHY9Stm74jLeJJNyL1qWiypmNw1OWuPVdY0OjrLn_zOG2RpVOjkwrmBpERt21FZ6DhykPIFPtdd2UM7CP8u9KDm-TosvwfvthNj-fbA6fTYnU0BGPHWuuHW9q8KBWytXIXJFzn9w0TbA9lGc6kJafLfsM1DhCnpW6cEOWYCv8ZZvYO6JnFOzQ0JU-WG50im_bAP2_W6oKIsRR4jIFDzrQLBR3t5HKHVgX-MRT4V66_0dMHLlhnDTlKBSVdj8fRRDjauglThYEVxIOwjnPuoOcJHTWRVr8NcVqU0zcWXuwlQ6P6OEo-PZz7E_JB0mFeNNiq6XIVdsRBhEqXVkEqJ4BVZNRkL2KgMFQyR7OlcHjBbyYALnBL-hUGyqq7mH_X7kcW9WyRO8hJENo-wJnvB6nNZcdEkSFd_yP35DSHsLKbblXh0zeqiAP3cTAzUKC6j2jv82yYHu3x1inL1PlMXOl_ieDbTGehQR_4wHOY6ZxbeGuIsTlueEHIm8-cghh1hKWgMEXQzpnlv8jqOjwZLNbD6xryOlu-7CqXZ7V-7hLGbUuFgCYVXgJyG0ZcRFjCx20NZXJT0Xa1G1lOQ6zHEEclLKk7akq7t0-lYxt9nMrB_Aog4lRZ_bIjA50vZ2hgBrmxbZ1TxgJglLjh4H-dk6a4459ZIhWe4IFu5U4PsN0QNNUvOZjpFGAY491dz6Ir-PWgGVsLPZ8zAM7q95rLW-HPyIyyaIX4Ow7WdfkXF9RmURq59IV88pTgfVdqwTXgCrOGQLeUEOKZfyOmxdK1ljh0I1xv9dSCB4XDHPt0VF5OE0fWe3jLPDU3JKDaX5A-B4rKRJVaCFkIVQsqYQeDEoleOeoa5kalhyLDtAZ9H5Vp2goyCbJjmCU_B0FSp2BY16VV-ofSPgHj79jivf8WEuLsMq0JxsuzJlCJ_TO8jlNvS45O62jPVXUgnNp0wZSJffjcE0nyrzPbV7WOsy6AB2CzJjJrd1bXnBPCHc8WdDIKDgGq6EJCi6f9x3ZWfRK9AUX66SYveIyrKCz1u-XoI2TDz5qVupFxfiR0pW4sPgQaT3jYwSVDN-FbcgJKTIK4cymBH7WV-sTwtHU8O17AdwpbPDYB-D-u7R9x8TzXlsnkAIaF3waVpwLN-Bsk3ysKpapQLWGBKjmvtv_k2VI8urt3Bq8mlxXN1Oh45y-VCrIrOQHD8alqGPtRCvohsFJ0bBtp8Qv3aW0Tpbnxy3vJlvbi5dUmOWFQE6Zl6PDe86reORWEqa03i8iPzKNfiXe2hx02J5HnkuWqpbSbaj5rFS_ix0UX5ULCoa4pyF4q6aRh1PpY7b-riYxFhvCZ6omTty6FFv689MCZ6ScDgT4MycmUpjkktYhNt611wUb5_60Ke9u1Spg2SlDYy8KJ-ABryT02mSK4PElwVpE4cAgJ_M6UUoey5W1Ij2S1SBzLejpVvdIge2i5EKpTRfwY_eTdY9v3ZiCeyKGzDM0-9lqUBlCjNos77ndXT9LgCsbYyFpd4Pzi_ycE3RGodgTdB-gyeWKy9BAJrNP_Sz8A27zbftC12DFIb9eUep1kPQGfUjyJvKRbBofbv-z8qnAdQxMWYWStk9CKKez3qRPfZ2aFDyyMSWSSy3x8Mu1wlKxpvlQo7nkLsH63rxQNXOmRR9se4-8ZvSPhT1TF33tScZg9_4Bav7qoGCOulZ_eNYk9_zBINJhn3t8EzaJHcVLsIP-RW4uqcLDtT6P0AJ8LWyte4LItH950NbBmgq1sAPaxBTnwD6rj3hjYGL49ztZYRnuIYVHkAPz9pIGi0fkOllnkz7GDm6WaSrbhLxJvBmOJ8TkZLY4wX5ggkKLgm7gwf-uIyzWIwIJB3KB9lvJqUBGCrso_RHljpZzLt6udCM48efl3_SdX_0kcRn0WNFI--MpMcRjzGHE8qjZgUYV7wgzRfsAPtgvgUi2KAvf-zTWYxinjSs2iFRP_0PYci74YYK2__nzn2noi02LpitaOuBOnmPBOFi0mS30ZuRste0_LkUs_nbBMi_PBZJjJv639UC6n9ItNX6uJhquUqHrhND-xZjqo7zIvFh9ScnNlmD6ZZftfOiMuqBz0lMD0_zOpSRlNh9yjwA0cjOArfr6iNlUcQC6Z-k_aHSx4RnRvR67lmYrY51mkuZnh3eyg0E5WMcXb8ckvS2h88VpqtIFyLtNCkx7Vibq1jJxkBhLWr2CiSxdt5d1Sc6F4XmRgP_1aQqz3Vt9ymJn51ALr4dcdIoWMalGwH0kRQe5lZSssicSy0XbYJzP2RTg5ARbUwDdgo1KwrjWOYApHWzY0-k73SonYxGV3Ay8C_pvLu7K1J8fXekUSC2UF-JFuUY8tJv078vh0BkivuaiLRKvX-DfT1fZobuzySFCecbmuh0u7W1lSKyTlgnqN7_Aq73oScI9S6nUKQ7czVyVyqVZcWgfk2E2PPGPbLPb9dyLzN4Pt_MEr9JDlhwOtRnmoaL9FuvvgML4LGhsTJyOxQD3OAjmPa05aOsg8Pd7i0AGB9mcExmX9vHC832BWzZXDHSxSCzT3554HNDX4BFqKuxGGZmiKzJ9LktFdvDKYo0aKSYmBhrzgXznWA3HsPXVgucXqyZ2yJe3NZOtZq9_DyItLJ5X-BIl4mJS6joyy3M28aYvXedPNml-sB2DzoonbArBO8YuaVw_j9oPwf-Ld7dre36GnA8h4RsOLgb5jA3CKozkvsI2xwlLPYZDIK8Q-RX6XVbO1qlQdV1U50_pGpFlsl6a-S0g0tn5EqEwyXLhqvE5F3DJz7jPu3wML0O__B4YAKPbSKJ-rM7Ep76apcqGlxMlu3pf_N_0X1_Rye3PRoMmtUfMTgIHe9mDiOYZ3JPlmC5I4bigbonrVUA-umTZ8kzTnN-VvXnew5GWRm1TK3Z_vuYZ2pPKRhnz7vGGdnTobuT7WCL-UzRKLex7gxd0kyWKbSKgWZqFRjqI2zcCbhKBZhAQMpGMyd0nrDr5pNLb3ixxYjF3Apvf3d2snDoC9zCL2jNV0F7VMgmUVt-6O2FReX-AyvYBKWAwi_RnulwGvprzrX1ok8yLxZx46eZferAwlIWjkWFiYI7I7X9PTHchSGDytU3B-71gfEA7_SksmihYTUq3ap5SA9SB0ZQ6Ab0mvisDV6i126FbU6wJJSrrlkwVzgL99YxJ5lp4G-7aZmRQB4UgfE9dxbeRSOzcDbUhL4NVGs-BdhpPJ_CKCWihohOmq8w67z12Dgg=",
+      "status": null
+    },
+    {
+      "id": "msg_064f22d2e8f766cb006b11d3e56c0487d09af52fb843713351",
+      "content": [
+        {
+          "annotations": [],
+          "text": "{\n  \"config\": {\n    \"domain_name\": \"BowRiver3\",\n    \"experiment_id\": \"exp001\",\n    \"pour_point_coords\": \"51.3500000/-116.0200000\",\n    \"bounding_box_coords\": null,\n    \"hydrological_model\": \"SUMMA\",\n    \"domain_def\": \"delineate\",\n    \"experiment_time_start\": \"2020-01-01 01:00\",\n    \"experiment_time_end\": \"2020-12-31 23:00\"\n  ,\n  \"spinup_period\": null\n  ,\n  \"calibration_period\": null\n  ,\n  \"evaluation_period\": null\n  ,\n  \"forcing_dataset\": null\n  ,\n  \"discretization\": null\n  ,\n  \"routing_model\": null\n \n  ,\n  \"DOWNLOAD_SNOTEL\": null\n  ,\n  \"SNOTEL_STATION\": null\n  ,\n  \"observations_path\": null\n  ,\n  \"optimization_target\": null\n  ,\n  \"optimization_metric\": null\n  ,\n  \"calibration_timestep\": null\n  ,\n  \"iterative_optimization_algorithm\": null\n  ,\n  \"iterations\": null\n  ,\n  \"POPULATION_SIZE\": null\n  ,\n  \"params_to_calibrate\": null\n  ,\n  \"NUM_PROCESSES\": null\n  ,\n  \"MPI_PROCESSES\": null\n  ,\n  \"extra_config\": null\n  },\n  \"steps\": [\n    \"setup_project\",\n    \"create_pour_point\",\n    \"acquire_attributes\",\n    \"define_domain\",\n    \"discretize_domain\",\n    \"model_agnostic_preprocessing\",\n    \"build_model_ready_store\",\n    \"model_specific_preprocessing\",\n    \"run_model\",\n    \"postprocess_results\"\n  ],\n  \"prohibited_steps\": [],\n  \"prohibited_config\": {\n    \"routing_model\": []\n  },\n  \"needs_user_input\": [\n    \"bounding_box_coords\"\n  ],\n  \"notes\": \"Prepare a SUMMA run for domain BowRiver3 (exp001). Extracted domain_name, experiment_id, pour_point_coords, domain_def=delineate, and experiment time window. Because delineation and attribute acquisition are included, bounding_box_coords is required but not provided; added to needs_user_input. Steps include create_pour_point before define_domain and a full preprocessing \u2192 run \u2192 postprocessing chain.\"\n}",
+          "type": "output_text",
+          "logprobs": []
+        }
+      ],
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "tools": [],
+  "top_p": 1.0,
+  "background": false,
+  "conversation": null,
+  "max_output_tokens": 2500,
+  "max_tool_calls": null,
+  "previous_response_id": null,
+  "prompt": null,
+  "prompt_cache_key": null,
+  "reasoning": {
+    "effort": "low",
+    "generate_summary": null,
+    "summary": null,
+    "context": "current_turn",
+    "mode": "standard"
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "text": {
+    "format": {
+      "name": "symfluence_run_plan",
+      "schema_": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "config": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "domain_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "experiment_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pour_point_coords": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "bounding_box_coords": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hydrological_model": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "domain_def": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "lumped",
+                  "point",
+                  "subset",
+                  "delineate",
+                  null
+                ]
+              },
+              "experiment_time_start": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "experiment_time_end": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "spinup_period": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "calibration_period": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evaluation_period": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "forcing_dataset": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "discretization": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "routing_model": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "DOWNLOAD_SNOTEL": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "SNOTEL_STATION": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "observations_path": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "optimization_target": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "optimization_metric": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "calibration_timestep": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "iterative_optimization_algorithm": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "iterations": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "POPULATION_SIZE": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "params_to_calibrate": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "NUM_PROCESSES": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "MPI_PROCESSES": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "extra_config": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number",
+                    "integer",
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "description": "Explicit SYMFLUENCE YAML parameters from the user that are not first-class config fields."
+              }
+            },
+            "required": [
+              "domain_name",
+              "experiment_id",
+              "pour_point_coords",
+              "bounding_box_coords",
+              "hydrological_model",
+              "domain_def",
+              "experiment_time_start",
+              "experiment_time_end",
+              "spinup_period",
+              "calibration_period",
+              "evaluation_period",
+              "forcing_dataset",
+              "discretization",
+              "routing_model",
+              "DOWNLOAD_SNOTEL",
+              "SNOTEL_STATION",
+              "observations_path",
+              "optimization_target",
+              "optimization_metric",
+              "calibration_timestep",
+              "iterative_optimization_algorithm",
+              "iterations",
+              "POPULATION_SIZE",
+              "params_to_calibrate",
+              "NUM_PROCESSES",
+              "MPI_PROCESSES",
+              "extra_config"
+            ]
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "validate_config",
+                "setup_project",
+                "create_pour_point",
+                "acquire_attributes",
+                "define_domain",
+                "discretize_domain",
+                "process_observed_data",
+                "acquire_forcings",
+                "model_agnostic_preprocessing",
+                "build_model_ready_store",
+                "model_specific_preprocessing",
+                "run_model",
+                "calibrate_model",
+                "run_emulation",
+                "run_benchmarking",
+                "run_decision_analysis",
+                "run_sensitivity_analysis",
+                "postprocess_results",
+                "dry_run"
+              ]
+            },
+            "minItems": 1
+          },
+          "prohibited_steps": {
+            "type": "array",
+            "description": "Workflow steps the user forbids, decided from the meaning of the request. Empty when nothing is forbidden. A step named only inside a prohibition belongs here and must not appear in steps.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "validate_config",
+                "setup_project",
+                "create_pour_point",
+                "acquire_attributes",
+                "define_domain",
+                "discretize_domain",
+                "process_observed_data",
+                "acquire_forcings",
+                "model_agnostic_preprocessing",
+                "build_model_ready_store",
+                "model_specific_preprocessing",
+                "run_model",
+                "calibrate_model",
+                "run_emulation",
+                "run_benchmarking",
+                "run_decision_analysis",
+                "run_sensitivity_analysis",
+                "postprocess_results",
+                "dry_run"
+              ]
+            }
+          },
+          "prohibited_config": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Config values the user forbids. routing_model lists forbidden routing models, such as mizuRoute. Use an empty list when routing is allowed.",
+            "properties": {
+              "routing_model": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "routing_model"
+            ]
+          },
+          "needs_user_input": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "domain_name",
+                "experiment_id",
+                "pour_point_coords",
+                "bounding_box_coords",
+                "hydrological_model",
+                "domain_def",
+                "forcing_dataset",
+                "discretization",
+                "experiment_time_start",
+                "experiment_time_end",
+                "spinup_period",
+                "calibration_period",
+                "evaluation_period",
+                "SNOTEL_STATION"
+              ]
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "config",
+          "steps",
+          "prohibited_steps",
+          "prohibited_config",
+          "needs_user_input",
+          "notes"
+        ]
+      },
+      "type": "json_schema",
+      "description": null,
+      "strict": true
+    },
+    "verbosity": "medium"
+  },
+  "top_logprobs": 0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 5568,
+    "input_tokens_details": {
+      "cached_tokens": 5504,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 1156,
+    "output_tokens_details": {
+      "reasoning_tokens": 640
+    },
+    "total_tokens": 6724
+  },
+  "user": null,
+  "access_programs": null,
+  "billing": {
+    "payer": "developer"
+  },
+  "completed_at": 1796330480,
+  "frequency_penalty": 0.0,
+  "image": {
+    "context_compression": "disabled"
+  },
+  "input_transformations": [],
+  "moderation": null,
+  "presence_penalty": 0.0,
+  "prompt_cache_retention": "in_memory",
+  "store": true,
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  }
+}

@@ -1,0 +1,15 @@
+Similar past workflow requests from the prompt library.
+Each example lists only the requested steps and prohibitions that agree with the user request below.
+Ignore every other step in the past request.
+
+Example 1 (similarity 0.84):
+Agreed requested steps: run_model, model_agnostic_preprocessing, model_specific_preprocessing, discretize_domain, setup_project, define_domain, create_pour_point.
+
+Example 2 (similarity 0.83):
+Agreed requested steps: model_agnostic_preprocessing, model_specific_preprocessing, discretize_domain, setup_project, define_domain, create_pour_point.
+
+---
+User request:
+Create a SUMMA workflow for domain BowRiver3 with experiment exp001. Use pour point 51.3500000/-116.0200000, delineate the domain, and run from 2020-01-01 to 2020-12-31. Include setup, preprocessing, model run, and postprocessing.
+
+Optional UI inputs (use ONLY if non-empty):
