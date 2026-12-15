@@ -1,0 +1,20 @@
+{
+  "config": {
+    "domain_name": "Bow_at_Banff_sd",
+    "experiment_id": "exp_002",
+    "hydrological_model": "SUMMA",
+    "routing_model": "mizuRoute"
+  },
+  "steps": [
+    "model_specific_preprocessing",
+    "run_model"
+  ],
+  "prohibited_steps": [
+    "acquire_attributes",
+    "acquire_forcings",
+    "define_domain",
+    "discretize_domain"
+  ],
+  "needs_user_input": [],
+  "notes": "Correction run. Same domain and existing delineation. Reference SUMMA decisions and mizuRoute runoff settings only."
+}

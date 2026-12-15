@@ -1,0 +1,306 @@
+===== USER PROMPT =====
+Correction of Bow_at_Banff_sd exp_001. Do not acquire data or delineate. Use the existing domain. Set vegeParTbl USGS, num_method homegrown, thCondSnow jrdn1991. SETTINGS_MIZU_ROUTING_VAR averageRoutedRunoff, SETTINGS_MIZU_ROUTING_UNITS m/s, SETTINGS_MIZU_ROUTING_DT 3600, MIZU_FROM_MODEL SUMMA. Experiment id exp_002.
+
+===== RUN PLAN =====
+{
+  "config": {
+    "domain_name": "Bow_at_Banff_sd",
+    "experiment_id": "exp_002",
+    "hydrological_model": "SUMMA",
+    "routing_model": "mizuRoute"
+  },
+  "steps": [
+    "model_specific_preprocessing",
+    "run_model"
+  ],
+  "prohibited_steps": [
+    "acquire_attributes",
+    "acquire_forcings",
+    "define_domain",
+    "discretize_domain"
+  ],
+  "needs_user_input": [],
+  "notes": "Correction run. Same domain and existing delineation. Reference SUMMA decisions and mizuRoute runoff settings only."
+}
+
+Using config: /Users/hivagheisari/Desktop/Hydro-Symf/bow_fixed_experiment/hydroagent_reference_settings/config.yaml
+
+===== STEP: model_specific_preprocessing =====
+$ /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE/examples/02_watershed_modelling/Symfenv/bin/python -m symfluence workflow step model_specific_preprocessing --config /Users/hivagheisari/Desktop/Hydro-Symf/bow_fixed_experiment/hydroagent_reference_settings/config.yaml
+
+Executing step: model_specific_preprocessing
+   Setup model-specific input files and configuration
+Unrecognized configuration key(s) in /Users/hivagheisari/Desktop/Hydro-Symf/bow_fixed_experiment/hydroagent_reference_settings/config.yaml:
+  - DPE_AUTODIFF_LR
+  - DPE_AUTODIFF_STEPS
+  - DPE_EMULATOR_ITERATE  (did you mean 'EMULATION_MAX_ITERATIONS'?)
+  - DPE_EPOCHS  (did you mean 'GNN_EPOCHS'?)
+  - DPE_FD_STEP
+  - DPE_GD_STEP_SIZE  (did you mean 'SA_STEP_SIZE'?)
+  - DPE_HIDDEN_DIMS  (did you mean 'GNN_HIDDEN_SIZE'?)
+  - DPE_ITERATE_CONVERGENCE_TOL  (did you mean 'ABC_CONVERGENCE_THRESHOLD'?)
+  - DPE_ITERATE_MAX_ITERATIONS  (did you mean 'EMULATION_MAX_ITERATIONS'?)
+  - DPE_ITERATE_MIN_IMPROVEMENT
+  - DPE_ITERATE_SAMPLES_PER_CYCLE
+  - DPE_ITERATE_SAMPLING_METHOD  (did you mean 'EMULATION_SAMPLING_METHOD'?)
+  - DPE_ITERATE_SAMPLING_RADIUS
+  - DPE_LEARNING_RATE  (did you mean 'GNN_LEARNING_RATE'?)
+  - DPE_OBJECTIVE_WEIGHTS  (did you mean 'OBJECTIVE_WEIGHTS'?)
+  - DPE_OPTIMIZATION_LR  (did you mean 'OPTIMIZATION_TARGET'?)
+  - DPE_OPTIMIZATION_STEPS  (did you mean 'OPTIMIZATION_TARGET'?)
+  - DPE_OPTIMIZER
+  - DPE_PRETRAIN_NN_HEAD
+  - DPE_TRAINING_CACHE
+  - DPE_TRAINING_SAMPLES  (did you mean 'EMULATION_NUM_SAMPLES'?)
+  - DPE_USE_NN_HEAD
+  - DPE_USE_SUNDIALS
+  - DPE_VALIDATION_SAMPLES  (did you mean 'EMULATION_NUM_SAMPLES'?)
+  - EMULATOR_SETTING  (did you mean 'EMULATION_SEED'?)
+  - FLASH_BATCH_SIZE  (did you mean 'LSTM_BATCH_SIZE'?)
+  - FLASH_DROPOUT  (did you mean 'LSTM_DROPOUT'?)
+  - FLASH_EPOCHS  (did you mean 'LSTM_EPOCHS'?)
+  - FLASH_HIDDEN_SIZE  (did you mean 'LSTM_HIDDEN_SIZE'?)
+  - FLASH_L2_REGULARIZATION  (did you mean 'LSTM_L2_REGULARIZATION'?)
+  - FLASH_LEARNING_PATIENCE  (did you mean 'LSTM_LEARNING_PATIENCE'?)
+  - FLASH_LEARNING_RATE  (did you mean 'LSTM_LEARNING_RATE'?)
+  - FLASH_LOAD  (did you mean 'LSTM_LOAD'?)
+  - FLASH_LOOKBACK  (did you mean 'LSTM_LOOKBACK'?)
+  - FLASH_NUM_LAYERS  (did you mean 'LSTM_NUM_LAYERS'?)
+  - FLASH_USE_ATTENTION  (did you mean 'LSTM_USE_ATTENTION'?)
+  - FLASH_USE_SNOW  (did you mean 'LSTM_USE_SNOW'?)
+  - LARGE_DOMAIN_BATCH_SIZE  (did you mean 'GNN_BATCH_SIZE'?)
+  - LARGE_DOMAIN_EMULATION_ENABLED
+  - LARGE_DOMAIN_EMULATOR_AUTODIFF_STEPS
+  - LARGE_DOMAIN_EMULATOR_EPOCHS
+  - LARGE_DOMAIN_EMULATOR_GRACE_WEIGHT
+  - LARGE_DOMAIN_EMULATOR_MODE
+  - LARGE_DOMAIN_EMULATOR_MODIS_WEIGHT
+  - LARGE_DOMAIN_EMULATOR_OPTIMIZER
+  - LARGE_DOMAIN_EMULATOR_PRETRAIN_NN_HEAD
+  - LARGE_DOMAIN_EMULATOR_SMAP_WEIGHT
+  - LARGE_DOMAIN_EMULATOR_STREAMFLOW_WEIGHT
+  - LARGE_DOMAIN_EMULATOR_TRAINING_SAMPLES
+  - LARGE_DOMAIN_EMULATOR_USE_NN_HEAD
+  - LARGE_DOMAIN_PARAMETER_ENSEMBLE_SIZE  (did you mean 'EMULATION_PARALLEL_ENSEMBLE'?)
+  - LARGE_DOMAIN_TRAINING_EPOCHS
+  - LARGE_DOMAIN_VALIDATION_SPLIT
+Fix the spelling, or list intentional custom keys under ALLOW_UNKNOWN_KEYS to silence this.
+Configuration key 'MPI_PROCESSES' is deprecated, use 'NUM_PROCESSES' instead. Support will be removed in v2.0.
+Configuration key 'INSTALL_PATH_MIZUROUTE' is deprecated, use 'MIZUROUTE_INSTALL_PATH' instead. Support will be removed in v2.0.
+Configuration key 'EXE_NAME_MIZUROUTE' is deprecated, use 'MIZUROUTE_EXE' instead. Support will be removed in v2.0.
+============================================================
+2026-12-15 10:52:30 ● SYMFLUENCE Logging Initialized
+2026-12-15 10:52:30 ● Domain: Bow_at_Banff_sd
+2026-12-15 10:52:30 ● Experiment ID: exp_002
+2026-12-15 10:52:30 ● Log Level: INFO
+2026-12-15 10:52:30 ● Log File: /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/_workLog_Bow_at_Banff_sd/symfluence_general_Bow_at_Banff_sd_20261215_105230.log
+============================================================
+2026-12-15 10:52:31 ● Configuration logged to: /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/_workLog_Bow_at_Banff_sd/config_Bow_at_Banff_sd_20261215_105230.yaml
+2026-12-15 10:52:31 ● SYMFLUENCE initialized
+2026-12-15 10:52:31 ● Config path: /Users/hivagheisari/Desktop/Hydro-Symf/bow_fixed_experiment/hydroagent_reference_settings/config.yaml
+2026-12-15 10:52:32 ● Starting individual step execution: model_specific_preprocessing
+┌──────────────────────────────────────────────────────────┐
+│ Step 1/1: preprocess_models                              │
+│ Preprocessing model-specific input files                 │
+└──────────────────────────────────────────────────────────┘
+2026-12-15 10:52:32 ● Automatically adding MIZUROUTE to workflow (dependency of SUMMA)
+2026-12-15 10:52:32 ● Starting SUMMA spatial preprocessing
+2026-12-15 10:52:32 ● Starting memory-efficient temperature lapse rate and data step application
+2026-12-15 10:52:32 ● Loading topology data...
+2026-12-15 10:52:32 ● Loaded topology data: 102 rows, 0.63 MB
+2026-12-15 10:52:32 ● Columns after rename: ['S_1_GRU_ID', 'S_1_GRU_ar', 'S_1_gru_to', 'S_1_HRU_ID', 'S_1_hru_ty', 'S_1_elev_m', 'S_1_center', 'S_1_cent_1', 'S_1_HRU_ar', 'S_1_ID_t', 'S_1_lat_t', 'S_1_lon_t', 'S_1_order', 'AS1', 'IDS1']
+2026-12-15 10:52:32 ● Sample HRU IDs: [8, 8, 8, 8, 9]
+2026-12-15 10:52:32 ● Found 12 forcing files to process
+2026-12-15 10:52:32 ● Removed stale SUMMA forcing file /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/data/forcing/SUMMA_input/Bow_at_Banff_sd_ERA5_remapped_2004-10-01-00-00-00.nc
+2026-12-15 10:52:32 ● Removed stale SUMMA forcing file /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/data/forcing/SUMMA_input/Bow_at_Banff_sd_ERA5_remapped_2004-05-01-00-00-00.nc
+2026-12-15 10:52:32 ● Removed stale SUMMA forcing file /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/data/forcing/SUMMA_input/Bow_at_Banff_sd_ERA5_remapped_2004-02-01-00-00-00.nc
+2026-12-15 10:52:32 ● Removed stale SUMMA forcing file /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/data/forcing/SUMMA_input/Bow_at_Banff_sd_ERA5_remapped_2004-03-01-00-00-00.nc
+2026-12-15 10:52:32 ● Removed stale SUMMA forcing file /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/data/forcing/SUMMA_input/Bow_at_Banff_sd_ERA5_remapped_2004-04-01-00-00-00.nc
+2026-12-15 10:52:32 ● Removed stale SUMMA forcing file /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/data/forcing/SUMMA_input/Bow_at_Banff_sd_ERA5_remapped_2004-11-01-00-00-00.nc
+2026-12-15 10:52:32 ● Removed stale SUMMA forcing file /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/data/forcing/SUMMA_input/Bow_at_Banff_sd_ERA5_remapped_2004-06-01-00-00-00.nc
+2026-12-15 10:52:32 ● Removed stale SUMMA forcing file /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/data/forcing/SUMMA_input/Bow_at_Banff_sd_ERA5_remapped_2004-01-01-00-00-00.nc
+2026-12-15 10:52:32 ● Removed stale SUMMA forcing file /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/data/forcing/SUMMA_input/Bow_at_Banff_sd_ERA5_remapped_2004-09-01-00-00-00.nc
+2026-12-15 10:52:32 ● Removed stale SUMMA forcing file /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/data/forcing/SUMMA_input/Bow_at_Banff_sd_ERA5_remapped_2004-08-01-00-00-00.nc
+2026-12-15 10:52:32 ● Removed stale SUMMA forcing file /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/data/forcing/SUMMA_input/Bow_at_Banff_sd_ERA5_remapped_2004-12-01-00-00-00.nc
+2026-12-15 10:52:32 ● Removed stale SUMMA forcing file /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/data/forcing/SUMMA_input/Bow_at_Banff_sd_ERA5_remapped_2004-07-01-00-00-00.nc
+2026-12-15 10:52:32 ● Pre-calculating lapse rate corrections (Rate: 6.50 K/km)...
+2026-12-15 10:52:32 ● Prepared lapse corrections for 49 HRUs
+2026-12-15 10:52:32 ● Lapse values HRU IDs: [8, 9, 10, 14, 15, 18, 24, 27, 29, 32, 33, 38, 39, 41, 43, 46, 48, 52, 53, 55, 56, 58, 60, 62, 67, 72, 74, 82, 83, 86, 87, 88, 92, 94, 97, 102, 110, 111, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123]
+2026-12-15 10:52:32 ● Processing files in batches of 12
+2026-12-15 10:52:34 ● Completed processing of 12 ERA5 forcing files with temperature lapsing
+2026-12-15 10:52:34 ● Copying SUMMA base settings
+2026-12-15 10:52:34 ● Set snowIncept=lightSnow from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set compaction=anderson from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set snowLayers=CLM_2010 from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set alb_method=conDecay from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set thCondSnow=jrdn1991 from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set vegeParTbl=USGS from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set soilStress=NoahType from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set stomResist=BallBerry from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set LAI_method=monTable from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set veg_traits=Raupach_BLM1994 from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set canopyEmis=difTrans from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set windPrfile=logBelowCanopy from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set canopySrad=BeersLaw from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set soilCatTbl=ROSETTA from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set f_Richards=mixdform from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set groundwatr=bigBuckt from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set hc_profile=constant from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set bcLowrSoiH=drainage from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set thCondSoil=funcSoilWet from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set spatial_gw=localColumn from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set subRouting=timeDlay from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set num_method=homegrown from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set fDerivMeth=analytic from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set bcUpprTdyn=nrg_flux from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set bcLowrTdyn=zeroFlux from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set bcUpprSoiH=liq_flux from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● Set astability=louisinv from SUMMA_DECISION_OPTIONS
+2026-12-15 10:52:34 ● SUMMA base settings copied to /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/settings/SUMMA
+2026-12-15 10:52:34 ● Creating forcing file list
+2026-12-15 10:52:34 ● Looking for SUMMA forcing files in /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/data/forcing/SUMMA_input with prefix 'Bow_at_Banff_sd_ERA5' and extension '.nc'
+2026-12-15 10:52:34 ● Found 12 unique ERA5 forcing files for SUMMA
+2026-12-15 10:52:34 ● Forcing file list created at /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/settings/SUMMA/forcingFileList.txt with 12 files
+2026-12-15 10:52:34 ● Creating SUMMA file manager
+2026-12-15 10:52:35 ● SUMMA file manager created at /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/settings/SUMMA/fileManager.txt
+2026-12-15 10:52:35 ● Creating attributes file
+2026-12-15 10:52:35 ● Attributes file created at: /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/settings/SUMMA/attributes.nc
+2026-12-15 10:52:35 ● Inserting land class into attributes file
+2026-12-15 10:52:35 ● 0 HRUs were identified as containing only open water. Note that SUMMA skips hydrologic calculations for such HRUs.
+2026-12-15 10:52:35 ● Inserting soil class into attributes file
+2026-12-15 10:52:35 ● Inserting elevation into attributes file
+2026-12-15 10:52:35 ● Calculating and inserting aspect into attributes file
+2026-12-15 10:52:35 ● Calculating aspect from DEM for each HRU
+2026-12-15 10:52:35 ● Successfully inserted aspect data into attributes file
+2026-12-15 10:52:35 ● Calculating and inserting tangent of slope into attributes file
+2026-12-15 10:52:35 ● Calculating tangent of slope from DEM for each HRU
+2026-12-15 10:52:35 ● Successfully inserted tangent of slope data into attributes file
+2026-12-15 10:52:35 ● Creating initial conditions (cold state) file
+2026-12-15 10:52:35 ● Unable to filter forcing HRU IDs against catchment shapefile: 'None of [None] are in the columns'
+2026-12-15 10:52:35 ● Initial conditions file created at: /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/settings/SUMMA/coldState.nc
+2026-12-15 10:52:35 ● Creating trial parameters file
+2026-12-15 10:52:35 ● Unable to filter forcing HRU IDs against catchment shapefile: 'None of [None] are in the columns'
+2026-12-15 10:52:35 ● Trial parameters file created at: /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/settings/SUMMA/trialParams.nc
+2026-12-15 10:52:35 ● SUMMA preprocessing completed successfully
+2026-12-15 10:52:35 ● Copying mizuRoute base settings
+2026-12-15 10:52:35 ● mizuRoute base settings copied
+2026-12-15 10:52:35 ● Creating network topology file
+2026-12-15 10:52:35 ● Loading pour point from /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/shapefiles/pour_point/Bow_at_Banff_sd_pourPoint.shp
+2026-12-15 10:52:35 ● Closest segment to pour point: 123 (distance: 33.4 units)
+2026-12-15 10:52:35 ● Fixed 1 invalid downstream segment references:
+2026-12-15 10:52:35 ●   Segment 123 had invalid downstream ID 124 -> set to -9999 (outlet)
+2026-12-15 10:52:35 ● Network topology file created at /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/settings/mizuRoute/topology.nc
+2026-12-15 10:52:35 ● Should we remap?: False
+2026-12-15 10:52:35 ● Runoff file not found: /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/simulations/exp_002/SUMMA/exp_002_timestep.nc
+2026-12-15 10:52:35 ● mizuRoute spatial preprocessing completed
+2026-12-15 10:52:35 ● Model-specific preprocessing completed
+10:52:35 ●   ✓ Complete: Preprocessing model-specific input files (Duration: 2.86s)
+2026-12-15 10:52:35 ● Run summary created: /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/_workLog_Bow_at_Banff_sd/run_summary_20261215_105235.json
+2026-12-15 10:52:35 ● Run manifest written to: /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/_workLog_Bow_at_Banff_sd/run_manifest.json
+[OK] Step 'model_specific_preprocessing' completed successfully
+
+[return code: 0]
+
+[STEP model_specific_preprocessing] return code: 0
+
+===== STEP: run_model =====
+$ /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE/examples/02_watershed_modelling/Symfenv/bin/python -m symfluence workflow step run_model --config /Users/hivagheisari/Desktop/Hydro-Symf/bow_fixed_experiment/hydroagent_reference_settings/config.yaml
+
+Executing step: run_model
+   Execute the hydrological model simulation
+Unrecognized configuration key(s) in /Users/hivagheisari/Desktop/Hydro-Symf/bow_fixed_experiment/hydroagent_reference_settings/config.yaml:
+  - DPE_AUTODIFF_LR
+  - DPE_AUTODIFF_STEPS
+  - DPE_EMULATOR_ITERATE  (did you mean 'EMULATION_MAX_ITERATIONS'?)
+  - DPE_EPOCHS  (did you mean 'GNN_EPOCHS'?)
+  - DPE_FD_STEP
+  - DPE_GD_STEP_SIZE  (did you mean 'SA_STEP_SIZE'?)
+  - DPE_HIDDEN_DIMS  (did you mean 'GNN_HIDDEN_SIZE'?)
+  - DPE_ITERATE_CONVERGENCE_TOL  (did you mean 'ABC_CONVERGENCE_THRESHOLD'?)
+  - DPE_ITERATE_MAX_ITERATIONS  (did you mean 'EMULATION_MAX_ITERATIONS'?)
+  - DPE_ITERATE_MIN_IMPROVEMENT
+  - DPE_ITERATE_SAMPLES_PER_CYCLE
+  - DPE_ITERATE_SAMPLING_METHOD  (did you mean 'EMULATION_SAMPLING_METHOD'?)
+  - DPE_ITERATE_SAMPLING_RADIUS
+  - DPE_LEARNING_RATE  (did you mean 'GNN_LEARNING_RATE'?)
+  - DPE_OBJECTIVE_WEIGHTS  (did you mean 'OBJECTIVE_WEIGHTS'?)
+  - DPE_OPTIMIZATION_LR  (did you mean 'OPTIMIZATION_TARGET'?)
+  - DPE_OPTIMIZATION_STEPS  (did you mean 'OPTIMIZATION_TARGET'?)
+  - DPE_OPTIMIZER
+  - DPE_PRETRAIN_NN_HEAD
+  - DPE_TRAINING_CACHE
+  - DPE_TRAINING_SAMPLES  (did you mean 'EMULATION_NUM_SAMPLES'?)
+  - DPE_USE_NN_HEAD
+  - DPE_USE_SUNDIALS
+  - DPE_VALIDATION_SAMPLES  (did you mean 'EMULATION_NUM_SAMPLES'?)
+  - EMULATOR_SETTING  (did you mean 'EMULATION_SEED'?)
+  - FLASH_BATCH_SIZE  (did you mean 'LSTM_BATCH_SIZE'?)
+  - FLASH_DROPOUT  (did you mean 'LSTM_DROPOUT'?)
+  - FLASH_EPOCHS  (did you mean 'LSTM_EPOCHS'?)
+  - FLASH_HIDDEN_SIZE  (did you mean 'LSTM_HIDDEN_SIZE'?)
+  - FLASH_L2_REGULARIZATION  (did you mean 'LSTM_L2_REGULARIZATION'?)
+  - FLASH_LEARNING_PATIENCE  (did you mean 'LSTM_LEARNING_PATIENCE'?)
+  - FLASH_LEARNING_RATE  (did you mean 'LSTM_LEARNING_RATE'?)
+  - FLASH_LOAD  (did you mean 'LSTM_LOAD'?)
+  - FLASH_LOOKBACK  (did you mean 'LSTM_LOOKBACK'?)
+  - FLASH_NUM_LAYERS  (did you mean 'LSTM_NUM_LAYERS'?)
+  - FLASH_USE_ATTENTION  (did you mean 'LSTM_USE_ATTENTION'?)
+  - FLASH_USE_SNOW  (did you mean 'LSTM_USE_SNOW'?)
+  - LARGE_DOMAIN_BATCH_SIZE  (did you mean 'GNN_BATCH_SIZE'?)
+  - LARGE_DOMAIN_EMULATION_ENABLED
+  - LARGE_DOMAIN_EMULATOR_AUTODIFF_STEPS
+  - LARGE_DOMAIN_EMULATOR_EPOCHS
+  - LARGE_DOMAIN_EMULATOR_GRACE_WEIGHT
+  - LARGE_DOMAIN_EMULATOR_MODE
+  - LARGE_DOMAIN_EMULATOR_MODIS_WEIGHT
+  - LARGE_DOMAIN_EMULATOR_OPTIMIZER
+  - LARGE_DOMAIN_EMULATOR_PRETRAIN_NN_HEAD
+  - LARGE_DOMAIN_EMULATOR_SMAP_WEIGHT
+  - LARGE_DOMAIN_EMULATOR_STREAMFLOW_WEIGHT
+  - LARGE_DOMAIN_EMULATOR_TRAINING_SAMPLES
+  - LARGE_DOMAIN_EMULATOR_USE_NN_HEAD
+  - LARGE_DOMAIN_PARAMETER_ENSEMBLE_SIZE  (did you mean 'EMULATION_PARALLEL_ENSEMBLE'?)
+  - LARGE_DOMAIN_TRAINING_EPOCHS
+  - LARGE_DOMAIN_VALIDATION_SPLIT
+Fix the spelling, or list intentional custom keys under ALLOW_UNKNOWN_KEYS to silence this.
+Configuration key 'MPI_PROCESSES' is deprecated, use 'NUM_PROCESSES' instead. Support will be removed in v2.0.
+Configuration key 'INSTALL_PATH_MIZUROUTE' is deprecated, use 'MIZUROUTE_INSTALL_PATH' instead. Support will be removed in v2.0.
+Configuration key 'EXE_NAME_MIZUROUTE' is deprecated, use 'MIZUROUTE_EXE' instead. Support will be removed in v2.0.
+============================================================
+2026-12-15 10:52:41 ● SYMFLUENCE Logging Initialized
+2026-12-15 10:52:41 ● Domain: Bow_at_Banff_sd
+2026-12-15 10:52:41 ● Experiment ID: exp_002
+2026-12-15 10:52:41 ● Log Level: INFO
+2026-12-15 10:52:41 ● Log File: /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/_workLog_Bow_at_Banff_sd/symfluence_general_Bow_at_Banff_sd_20261215_105241.log
+============================================================
+2026-12-15 10:52:41 ● Configuration logged to: /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/_workLog_Bow_at_Banff_sd/config_Bow_at_Banff_sd_20261215_105241.yaml
+2026-12-15 10:52:41 ● SYMFLUENCE initialized
+2026-12-15 10:52:41 ● Config path: /Users/hivagheisari/Desktop/Hydro-Symf/bow_fixed_experiment/hydroagent_reference_settings/config.yaml
+2026-12-15 10:52:42 ● Starting individual step execution: run_model
+┌──────────────────────────────────────────────────────────┐
+│ Step 1/1: run_models                                     │
+│ Running hydrological model simulation                    │
+└──────────────────────────────────────────────────────────┘
+2026-12-15 10:52:42 ● Starting model runs
+2026-12-15 10:52:42 ● Automatically adding MIZUROUTE to workflow (dependency of SUMMA)
+2026-12-15 10:52:42 ● Execution workflow order: ['SUMMA', 'MIZUROUTE']
+2026-12-15 10:52:42 ● Running model: SUMMA
+2026-12-15 10:52:42 ● Starting SUMMA model run
+2026-12-15 10:52:42 ● Created directory: /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/simulations/exp_002/SUMMA/logs
+2026-12-15 10:52:54 ● Process completed successfully in 12.2s
+2026-12-15 10:52:54 ● SUMMA run completed successfully
+2026-12-15 10:52:54 ● Running model: MIZUROUTE
+2026-12-15 10:52:54 ● Fixing SUMMA time precision for mizuRoute compatibility (Active models: ['SUMMA'])
+2026-12-15 10:52:54 ● Resolved runoff filepath: /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/simulations/exp_002/SUMMA/exp_002_timestep.nc (Exists: True)
+2026-12-15 10:52:54 ● Applying generic time precision fix for format: generic_since_1990-1-1 0:0:0 (rounding to 'h')
+2026-12-15 10:52:54 ● Time precision fixed successfully
+2026-12-15 10:52:54 ● Updating control file to use dimension 'gru' and variable 'gruId'
+2026-12-15 10:52:55 ● mizuRoute run completed successfully
+10:52:55 ●   ✓ Complete: Running hydrological model simulation (Duration: 13.49s)
+2026-12-15 10:52:55 ● Run summary created: /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/_workLog_Bow_at_Banff_sd/run_summary_20261215_105255.json
+2026-12-15 10:52:55 ● Run manifest written to: /Users/hivagheisari/Desktop/Hydro-Symf/SYMFLUENCE_data/domain_Bow_at_Banff_sd/_workLog_Bow_at_Banff_sd/run_manifest.json
+[OK] Step 'run_model' completed successfully
+
+[return code: 0]
+
+[STEP run_model] return code: 0
