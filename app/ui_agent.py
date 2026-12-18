@@ -88,6 +88,11 @@ from server.core.template import (
 )
 from server.core.validate import validate_spec  # noqa: E402
 from server.core.safe_subprocess import run_command, run_command_stream  # noqa: E402
+from server.core.execution_constraints import (  # noqa: E402
+    ConstraintError,
+    backend_constraint_args,
+    preserve_constraint_intent,
+)
 from server.core.workflow_executor import (  # noqa: E402
     completed_steps_from_log,
     execution_log_path,
@@ -2429,8 +2434,21 @@ def build_spec_dict(plan_cfg: dict | None = None) -> dict:
     return hoist_plan_extra_config_to_spec(spec)
 
 
+def preserve_workspace_constraints(plan: dict | None = None, *requests: str) -> None:
+    run_folder = s(st.session_state.get("run_folder"))
+    if run_folder and run_folder not in RUN_FOLDER_SKIP:
+        pending = st.session_state.get("_pending_nl_transcript")
+        prompt = pending if isinstance(pending, str) else user_prompt_for_metadata()
+        preserve_constraint_intent(
+            RUNS_DIR / run_folder, plan or {}, prompt, *requests,
+            *(s(msg.get("content")) for msg in get_chat_messages() if msg.get("role") == "user"),
+        )
+
+
 def store_run_plan(plan: dict | None) -> None:
     """Persist a compact plan (planner keys only) in session state."""
+    preserve_workspace_constraints(st.session_state.get("run_plan"))
+    preserve_workspace_constraints(plan)
     if plan is None:
         st.session_state.run_plan = None
         return
@@ -5494,18 +5512,17 @@ def apply_loaded_run_to_session(
     st.session_state.run_workspace_locked = True
     st.session_state.assistant_panel_open = True
 
-    if plan:
-        store_run_plan(plan)
-        steps = plan.get("steps")
-        if isinstance(steps, list):
-            st.session_state["_committed_plan_steps"] = list(steps)
-    else:
-        store_run_plan({
-            "config": plan_cfg,
-            "steps": [],
-            "needs_user_input": [],
-            "notes": "Loaded from saved run.",
-        })
+    # Load this run's own intent from disk at dispatch. The previous session's
+    # plan and chat belong to a different workspace.
+    st.session_state.chat_messages = []
+    st.session_state.run_plan = normalize_plan_for_storage(plan or {
+        "config": plan_cfg,
+        "steps": [],
+        "needs_user_input": [],
+        "notes": "Loaded from saved run.",
+    })
+    steps = st.session_state.run_plan.get("steps")
+    st.session_state["_committed_plan_steps"] = list(steps) if isinstance(steps, list) else []
 
     apply_plan_config_to_ui(st.session_state.run_plan)
     reset_map_layer_ui_state()
@@ -5607,9 +5624,8 @@ def load_assistant_run(run_folder: str) -> str | None:
     log_path = run_dir / "logs" / "execution.log"
     execution_log = log_path.read_text(encoding="utf-8") if log_path.exists() else ""
     recovered_prompt = load_user_prompt_from_run_dir(run_dir, execution_log)
-    if recovered_prompt:
-        st.session_state.user_prompt = recovered_prompt
-        st.session_state["_pending_nl_transcript"] = recovered_prompt
+    st.session_state.user_prompt = recovered_prompt
+    st.session_state["_pending_nl_transcript"] = recovered_prompt
 
     apply_loaded_run_to_session(
         run_folder,
@@ -5653,6 +5669,8 @@ def load_symfluence_data_domain(folder_name: str) -> str | None:
     plan_cfg["domain_name"] = basin
     plan_cfg["experiment_id"] = experiment_id
     run_folder = run_folder_for_symfluence_domain(domain_name, experiment_id)
+    st.session_state.user_prompt = ""
+    st.session_state["_pending_nl_transcript"] = ""
     apply_loaded_run_to_session(run_folder, plan_cfg, plan=None, execution_log="")
     return None
 
@@ -5938,6 +5956,7 @@ def save_chat_messages_to_run_folder() -> None:
         return
     outdir = RUNS_DIR / run_folder
     outdir.mkdir(parents=True, exist_ok=True)
+    preserve_workspace_constraints(st.session_state.get("run_plan"))
     (outdir / "chat.json").write_text(
         json.dumps({"messages": get_chat_messages()}, indent=2),
         encoding="utf-8",
@@ -6218,6 +6237,7 @@ def format_plan_assistant_messages(plan: dict) -> list[dict]:
 
 def seed_chat_from_generate_plan(user_prompt: str, plan: dict) -> None:
     """Replace chat history when a new plan is generated from the Prompt tab."""
+    preserve_workspace_constraints(plan, user_prompt)
     messages: list[dict] = []
     prompt_text = s(user_prompt)
     if prompt_text:
@@ -6227,6 +6247,7 @@ def seed_chat_from_generate_plan(user_prompt: str, plan: dict) -> None:
 
 
 def clear_chat_messages(*, clear_plan: bool = False) -> None:
+    preserve_workspace_constraints(st.session_state.get("run_plan"))
     st.session_state.chat_messages = []
     if not clear_plan:
         return
@@ -6748,6 +6769,10 @@ def load_user_prompt_from_run_dir(run_dir: Path, execution_log: str = "") -> str
 def write_run_metadata_files(outdir: Path, plan: dict, spec_dict: dict | None = None) -> None:
     """Persist plan.json (and optional spec.json) under runs/<domain>_<experiment>/."""
     outdir.mkdir(parents=True, exist_ok=True)
+    preserve_constraint_intent(
+        outdir, plan or {}, user_prompt_for_metadata(),
+        *(s(msg.get("content")) for msg in get_chat_messages() if msg.get("role") == "user"),
+    )
     (outdir / "plan.json").write_text(
         json.dumps(normalize_plan_for_storage(plan or {}), indent=2),
         encoding="utf-8",
@@ -7038,6 +7063,17 @@ def execute_single_symfluence_step(step: str, output_box) -> tuple[int, str]:
         return 1, f"Step '{step}' is not marked proven in the assistant yet."
 
     outdir, out_yaml, manual_cfg, _ = build_real_run_files_from_state()
+    try:
+        constraint_args = backend_constraint_args(outdir, st.session_state.get("run_plan") or {}, [step])
+    except ConstraintError as error:
+        log_path = manual_execution_log_path(outdir)
+        ensure_execution_log_preamble(log_path)
+        message = f"\n===== STEP: {step} =====\n{error}\n"
+        append_session_execution_log(message)
+        with log_path.open("a", encoding="utf-8") as log:
+            log.write(message)
+        st.error(str(error))
+        return 1, str(error)
     preflight_error = symfluence_step_preflight_error(step, manual_cfg)
     if preflight_error:
         log_path = manual_execution_log_path(outdir)
@@ -7052,7 +7088,7 @@ def execute_single_symfluence_step(step: str, output_box) -> tuple[int, str]:
 
     log_path = manual_execution_log_path(outdir)
     ensure_execution_log_preamble(log_path)
-    cmd = build_symfluence_step_cmd(step, out_yaml)
+    cmd = build_symfluence_step_cmd(step, out_yaml) + constraint_args
     header = f"\n===== STEP: {step} =====\n$ {' '.join(cmd)}\n\n"
     append_session_execution_log(header)
     with log_path.open("a", encoding="utf-8") as f:
