@@ -13,6 +13,7 @@ from typing import Any
 
 import yaml
 
+from server.core.execution_constraints import ConstraintError, backend_constraint_args
 from server.core.safe_subprocess import launch_detached
 
 from server.core.local_domain import (
@@ -213,6 +214,15 @@ def _symfluence_domain_name(domain_name: str, experiment_id: str) -> str:
     return f"{safe_domain}_{safe_expid}".strip("_")
 
 
+def _verify_model_command(cmd: list[str], config: Path, repo: Path, log: Path) -> int:
+    """Check the effective model list without invoking the requested operation."""
+    before = config.read_bytes()
+    rc, _ = run_cmd_to_log(cmd + ["--verify-execution-prohibitions"], repo, log)
+    if rc == 0 and config.read_bytes() != before:
+        raise ConstraintError("Execution blocked: configuration changed during the prohibition check")
+    return rc
+
+
 def run_workflow_job(run_dir: Path) -> int:
     job_path = workflow_job_path(run_dir)
     if not job_path.exists():
@@ -248,6 +258,23 @@ def run_workflow_job(run_dir: Path) -> int:
 
     exit_code = 0
     try:
+        remaining = [step for step in steps if step not in completed]
+        preview = backend_constraint_args(run_dir, plan, remaining, user_request, routing_only=True)
+        if preview:
+            # If setup or acquisition would run first, detect an already visible
+            # routing conflict now. The backend still checks every actual dispatch.
+            pending = [s for s in remaining if s != "validate_config"]
+            model_steps = {"model_specific_preprocessing", "run_model", "postprocess_results"}
+            first_model = next((s for s in pending if s in model_steps), None)
+            if any(s not in SUPPORTED_STEPS or s == "calibrate_model" for s in pending):
+                raise ConstraintError("Execution blocked: cannot verify every routing step. Clarify the workflow")
+            if first_model and pending[0] != first_model:
+                cmd = build_symfluence_step_cmd(first_model, config_path, symfluence_python) + preview
+                with log_path.open("a", encoding="utf-8") as f:
+                    f.write("\nVerifying routing restrictions before starting the remaining workflow.\n")
+                rc = _verify_model_command(cmd, config_path, symfluence_repo, log_path)
+                if rc:
+                    return rc
         for step in steps:
             if step in completed:
                 continue
@@ -266,7 +293,10 @@ def run_workflow_job(run_dir: Path) -> int:
                     return 1
                 continue
 
+            constraint_args = backend_constraint_args(run_dir, plan, [step], user_request)
             if step not in SUPPORTED_STEPS:
+                if constraint_args:
+                    raise ConstraintError(f"Execution blocked: cannot verify unsupported step {step}. Clarify the workflow")
                 with log_path.open("a", encoding="utf-8") as f:
                     f.write(f"\nSKIP unknown step: {step}\n")
                 continue
@@ -341,6 +371,7 @@ def run_workflow_job(run_dir: Path) -> int:
                     completed.add(step)
                     continue
 
+            cmd = build_symfluence_step_cmd(step, config_path, symfluence_python) + constraint_args
             if step == "model_specific_preprocessing" and symfluence_domain and (
                 domain_has_complete_local_workflow(symfluence_data_dir, symfluence_domain, experiment_id)
                 or domain_has_complete_local_workflow(symfluence_data_dir, basin_domain, experiment_id)
@@ -351,6 +382,14 @@ def run_workflow_job(run_dir: Path) -> int:
                     symfluence_data_dir, basin_domain, routing_delineation=routing
                 )
             ):
+                if constraint_args:
+                    # A read-only backend check protects the local restore.
+                    # The actual dispatch still checks its own resolved list.
+                    with log_path.open("a", encoding="utf-8") as f:
+                        f.write("\nVerifying workflow prohibitions before local artifact restoration.\n")
+                    rc = _verify_model_command(cmd, config_path, symfluence_repo, log_path)
+                    if rc != 0:
+                        return rc
                 restore_domain = symfluence_domain
                 if local_catchment_needs_restore(
                     symfluence_data_dir, restore_domain, routing_delineation=routing
@@ -384,7 +423,6 @@ def run_workflow_job(run_dir: Path) -> int:
                             experiment_id,
                         )
 
-            cmd = build_symfluence_step_cmd(step, config_path, symfluence_python)
             with log_path.open("a", encoding="utf-8") as f:
                 f.write(f"\n===== STEP: {step} =====\n")
                 f.write("$ " + " ".join(cmd) + "\n\n")
@@ -458,6 +496,10 @@ def run_workflow_job(run_dir: Path) -> int:
                     )
                     plan_path.write_text(json.dumps(plan, indent=2), encoding="utf-8")
                     steps = list(plan.get("steps") or [])
+    except ConstraintError as error:
+        with log_path.open("a", encoding="utf-8") as f:
+            f.write(f"\n{error}\n")
+        return 1
     finally:
         pid_path.unlink(missing_ok=True)
 
